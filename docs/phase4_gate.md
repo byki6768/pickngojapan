@@ -16,7 +16,8 @@
 - Enable **Anonymous Sign-ins** in Supabase Auth settings for the preferred Guest path
 - Google OAuth / phone OTP not fully wired (needs provider secrets)
 - Route planner CTA shows Phase 5 placeholder snackbar
-- Event list is empty until path B (approved crawl) loads data
+- ~~Event list empty~~ → pilot events loaded (Hachioji / Shinjuku / Shibuya)
+- MVP polish: event detail + official URL open — see `docs/mvp_flutter_gate.md`
 
 ## Run
 

@@ -103,6 +103,45 @@ class _AreaPickerScreenState extends State<AreaPickerScreen> {
             ),
             const SizedBox(height: 16),
             Text(widget.t('where'), style: Theme.of(context).textTheme.titleMedium),
+            const SizedBox(height: 4),
+            Text(
+              widget.t('pilotAreasHint'),
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                for (final code in const ['Shinjuku-ku', 'Shibuya-ku', 'Hachioji-shi'])
+                  ActionChip(
+                    label: Text(
+                      areas
+                          .firstWhere(
+                            (a) => a.code == code,
+                            orElse: () => TokyoArea(
+                              code: code,
+                              areaType: 'ward',
+                              nameJa: code,
+                              nameEn: code,
+                              nameKo: code,
+                              latitude: 0,
+                              longitude: 0,
+                            ),
+                          )
+                          .localizedName(widget.localeCode),
+                    ),
+                    onPressed: () {
+                      final match = areas.where((a) => a.code == code).toList();
+                      if (match.isEmpty) return;
+                      setState(() {
+                        _leaveAreaToAi = false;
+                        _selected = match.first;
+                      });
+                    },
+                  ),
+              ],
+            ),
             SwitchListTile(
               contentPadding: EdgeInsets.zero,
               title: Text(widget.t('leaveToAi')),
@@ -140,12 +179,14 @@ class _AreaPickerScreenState extends State<AreaPickerScreen> {
               ),
               const SizedBox(height: 8),
               ...filtered.map(
-                (area) => RadioListTile<TokyoArea>(
-                  value: area,
-                  groupValue: _selected,
+                (area) => ListTile(
+                  selected: _selected?.code == area.code,
                   title: Text(area.localizedName(widget.localeCode)),
                   subtitle: Text(area.code),
-                  onChanged: (value) => setState(() => _selected = value),
+                  trailing: _selected?.code == area.code
+                      ? const Icon(Icons.check_circle)
+                      : null,
+                  onTap: () => setState(() => _selected = area),
                 ),
               ),
             ],

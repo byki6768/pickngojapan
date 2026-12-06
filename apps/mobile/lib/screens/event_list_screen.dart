@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import '../models/event_summary.dart';
 import '../models/tokyo_area.dart';
 import '../services/event_service.dart';
+import 'event_detail_screen.dart';
 
 class EventListScreen extends StatefulWidget {
   const EventListScreen({
@@ -41,6 +42,16 @@ class _EventListScreenState extends State<EventListScreen> {
     _future = _load();
   }
 
+  @override
+  void didUpdateWidget(covariant EventListScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.area.code != widget.area.code ||
+        oldWidget.startDate != widget.startDate ||
+        oldWidget.endDate != widget.endDate) {
+      _future = _load();
+    }
+  }
+
   Future<List<EventSummary>> _load() {
     return widget.eventService.searchWithinRadius(
       areaCode: widget.area.code,
@@ -57,8 +68,19 @@ class _EventListScreenState extends State<EventListScreen> {
     });
   }
 
+  void _openDetail(EventSummary event) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => EventDetailScreen(
+          t: widget.t,
+          localeCode: widget.localeCode,
+          event: event,
+        ),
+      ),
+    );
+  }
+
   Widget _actionButtons({required bool participatory}) {
-    // Spec: participatory view places Plan Visit immediately left of Go to Another City.
     final go = OutlinedButton(
       onPressed: widget.onGoToAnotherCity,
       child: Text(widget.t('goToAnotherCity')),
@@ -73,9 +95,9 @@ class _EventListScreenState extends State<EventListScreen> {
     return Row(
       mainAxisAlignment: MainAxisAlignment.end,
       children: [
-        plan,
+        Expanded(child: plan),
         const SizedBox(width: 8),
-        go,
+        Expanded(child: go),
       ],
     );
   }
@@ -162,9 +184,13 @@ class _EventListScreenState extends State<EventListScreen> {
                       '${event.venueNameJa == null ? '' : ' · ${event.venueNameJa}'}'
                       ' · ${km}km',
                     ),
-                    trailing: event.sourceUrl == null
-                        ? null
-                        : const Icon(Icons.open_in_new, size: 18),
+                    trailing: event.isParticipatory
+                        ? Chip(
+                            label: Text(widget.t('participatoryBadge')),
+                            visualDensity: VisualDensity.compact,
+                          )
+                        : const Icon(Icons.chevron_right),
+                    onTap: () => _openDetail(event),
                   );
                 },
               );

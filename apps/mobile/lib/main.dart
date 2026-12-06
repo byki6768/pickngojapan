@@ -13,6 +13,7 @@ import 'screens/event_list_screen.dart';
 import 'services/area_service.dart';
 import 'services/auth_service.dart';
 import 'services/event_service.dart';
+import 'theme/app_theme.dart';
 import 'widgets/language_menu.dart';
 
 Future<void> main() async {
@@ -82,11 +83,24 @@ class _PickNGoTokyoAppState extends State<PickNGoTokyoApp> {
 
   String t(String key) => _strings[key] ?? key;
 
+  Future<void> _signOut() async {
+    await _authService.signOut();
+    setState(() {
+      _step = _AppStep.auth;
+      _selectedArea = null;
+      _startDate = null;
+      _endDate = null;
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
+    final signedIn = widget.supabaseReady && _step != _AppStep.auth;
+
     return MaterialApp(
       title: t('appName'),
       debugShowCheckedModeBanner: false,
+      theme: AppTheme.light(),
       locale: Locale(_localeCode),
       home: Scaffold(
         appBar: AppBar(
@@ -97,6 +111,12 @@ class _PickNGoTokyoAppState extends State<PickNGoTokyoApp> {
               tooltip: t('languageToggle'),
               onSelected: _loadLocale,
             ),
+            if (signedIn)
+              IconButton(
+                tooltip: t('signOut'),
+                onPressed: _signOut,
+                icon: const Icon(Icons.logout),
+              ),
           ],
         ),
         body: !widget.supabaseReady

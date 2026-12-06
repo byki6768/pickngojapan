@@ -1,13 +1,14 @@
-# Pick-N-Go Tokyo — Mobile / Web (Flutter)
+# Pick-N-Go Tokyo — Mobile / Web (Flutter MVP)
 
 Package: `pickngo_tokyo`  
 Default UI locale: **Japanese (`ja`)** with live EN/KO toggle.
 
-## Phase 4 features
+## MVP features
 
-- Auth: Guest (nickname required), email/password scaffold
-- Area picker for 49 Tokyo areas + date range (default tomorrow → +30 days)
+- Guest (72h notice) + email login scaffold
+- Area picker for 49 Tokyo areas + pilot shortcuts (Shinjuku / Shibuya / Hachioji)
 - Event list via `get_events_within_radius` (10km)
+- Event detail + official page open (`url_launcher`)
 - Participatory button placement per spec
 
 ## Run (Chrome)
@@ -17,16 +18,15 @@ cd apps/mobile
 ./scripts/run_chrome.ps1
 ```
 
-Or manually:
+Needs `supabase/.env` with:
 
-```powershell
-flutter run -d chrome `
-  --dart-define=SUPABASE_URL=https://tkbgiirndrzozjyhszmg.supabase.co `
-  --dart-define=SUPABASE_ANON_KEY=YOUR_ANON_KEY
+```
+SUPABASE_URL=https://tkbgiirndrzozjyhszmg.supabase.co
+SUPABASE_ANON_KEY=<legacy anon JWT or publishable key>
 ```
 
 ## Notes
 
 - Prefer enabling **Anonymous Sign-ins** in Supabase Auth for Guest.
 - Never put service-role / Gemini keys in this client.
-- Route planner arrives in Phase 5.
+- Route planner CTA is deferred to Phase 5.
