@@ -4,9 +4,9 @@ import 'package:pickngo_tokyo/main.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  testWidgets('loads Japanese default brand label', (tester) async {
-    await tester.pumpWidget(const PickNGoTokyoApp());
+  testWidgets('shows missing key message without supabase anon key', (tester) async {
+    await tester.pumpWidget(const PickNGoTokyoApp(supabaseReady: false));
     await tester.pumpAndSettle();
-    expect(find.text('Pick-N-Go Tokyo'), findsWidgets);
+    expect(find.textContaining('SUPABASE_ANON_KEY'), findsOneWidget);
   });
 }

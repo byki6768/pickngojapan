@@ -1,4 +1,7 @@
-/// Public Supabase connection settings (no secrets in source).
+/// Public Supabase connection settings.
+///
+/// Pass secrets at run time:
+/// `flutter run --dart-define=SUPABASE_ANON_KEY=...`
 class SupabaseConfig {
   static const String projectUrl = String.fromEnvironment(
     'SUPABASE_URL',

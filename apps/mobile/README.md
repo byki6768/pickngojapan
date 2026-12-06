@@ -3,18 +3,30 @@
 Package: `pickngo_tokyo`  
 Default UI locale: **Japanese (`ja`)** with live EN/KO toggle.
 
-## Run
+## Phase 4 features
+
+- Auth: Guest (nickname required), email/password scaffold
+- Area picker for 49 Tokyo areas + date range (default tomorrow → +30 days)
+- Event list via `get_events_within_radius` (10km)
+- Participatory button placement per spec
+
+## Run (Chrome)
 
 ```powershell
-$env:Path = "C:\dev\flutter\bin;" + $env:Path
 cd apps/mobile
-flutter pub get
-flutter test
-flutter run -d chrome
+./scripts/run_chrome.ps1
+```
+
+Or manually:
+
+```powershell
+flutter run -d chrome `
+  --dart-define=SUPABASE_URL=https://tkbgiirndrzozjyhszmg.supabase.co `
+  --dart-define=SUPABASE_ANON_KEY=YOUR_ANON_KEY
 ```
 
 ## Notes
 
-- Phase 1 ships scaffold + l10n bootstrap only.
-- Core screens (`AuthScreen`, `AreaPickerScreen`, …) arrive in Phase 4.
-- Never put `SUPABASE_SERVICE_ROLE_KEY` or `GEMINI_API_KEY` in this client.
+- Prefer enabling **Anonymous Sign-ins** in Supabase Auth for Guest.
+- Never put service-role / Gemini keys in this client.
+- Route planner arrives in Phase 5.
