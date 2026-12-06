@@ -23,9 +23,10 @@ class RssConnector(BaseConnector):
         return [str(self.config.target_url)]
 
     def fetch(self, target: str) -> str:
-        # Live network fetch is intentionally not implemented in Phase 1.
-        # Tests pass fixture payloads via parse()/run_offline().
-        raise NotImplementedError("Live RSS fetch is disabled until source approval")
+        self.config.ensure_runnable()
+        from pickngo_collector.http_fetch import fetch_approved_url
+
+        return fetch_approved_url(target)
 
     def parse(self, raw: str) -> list[ParsedRecord]:
         root = ET.fromstring(raw)

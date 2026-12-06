@@ -68,3 +68,15 @@ def test_connector_refuses_live_activation_without_approval() -> None:
     )
     with pytest.raises(PermissionError):
         config.ensure_runnable()
+
+
+def test_connector_allows_runnable_when_approved_and_active() -> None:
+    config = ConnectorConfig(
+        source_key="shinjuku_ku_official_site",
+        adapter_type="html",
+        target_url="https://www.city.shinjuku.lg.jp/",
+        permission_status="APPROVED",
+        is_active=True,
+        allowed_fields=["title", "source_url"],
+    )
+    config.ensure_runnable()

@@ -24,7 +24,7 @@
 | :--- | :--- |
 | Migrations | `phase1_core_registry`, `phase2_events_and_rpc`, `phase2_pg_cron_lifecycle` |
 | `tokyo_areas` | **49 rows** (23 wards + 26 cities), RLS on |
-| `crawl_sources` / `crawl_logs` | created, 0 rows, RLS on |
+| `crawl_sources` / `crawl_logs` | created; **3 APPROVED pilots seeded** (Path B), RLS on |
 | `events` / `event_sources` | created, 0 rows, RLS on |
 | `app_users` / `saved_routes` | created, 0 rows, RLS on |
 | RPC | `get_events_within_radius` (default 10km) |
@@ -36,7 +36,12 @@
 - Repo migrations under `supabase/migrations/`
 - Seed file: `supabase/seed/01_tokyo_areas.sql` (already applied remotely)
 
-## Still not done (by design)
+## Path B (2026-12-06)
 
-- No crawl sources APPROVED/activated
-- No production event load yet
+- Human approved Shinjuku / Shibuya / Hachioji pilots → see `docs/path_b_pilot_activation.md`
+- Seed: `supabase/seed/02_pilot_crawl_sources.sql`
+
+## Still not done
+
+- Municipality-specific event parsers / Open Data adapters → populate `events`
+- Production scheduled crawl (GitHub Actions / Cloud Run Jobs)

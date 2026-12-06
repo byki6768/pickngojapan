@@ -4,8 +4,9 @@ Python 3.12 collection service for Pick-N-Go Japan.
 
 Phase 2 status: offline 6-stage pipeline, `deduplicator.py`, GSI geocode
 parser, Gemini ADR-007 boundary, quality grades A–D.
-Live fetches stay disabled until a human sets `permission_status=APPROVED`
-and `is_active=true`. Remote DB apply remains owner-managed (`db_files_only`).
+Live `fetch()` requires `permission_status=APPROVED`, `is_active=true`, and a
+robots.txt allow for `PickNGoTokyoBot/1.0` (min 1.5s delay). Pilots were
+human-approved 2026-12-06 — see `docs/path_b_pilot_activation.md`.
 
 
 ## Local setup

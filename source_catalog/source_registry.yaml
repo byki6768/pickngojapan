@@ -1,5 +1,5 @@
-# Config-driven crawl source registry (bootstrap + Phase 0).
-# Runtime source of truth becomes Supabase crawl_sources after human approval.
+# Config-driven crawl source registry.
+# Runtime source of truth: Supabase crawl_sources (synced after human approval).
 # New sources MUST start as PENDING. Agents must never self-approve.
 
 version: 1
@@ -19,17 +19,31 @@ supabase:
   # Public project URL only — never commit anon/service-role keys.
   project_url: https://tkbgiirndrzozjyhszmg.supabase.co
 
-# Active registry stays empty until humans approve pilots / other sources.
-# Pilot research files live under source_catalog/pilot_sources/ (PENDING).
-sources: []
+# Human-approved pilots (2026-12-06). Image fields excluded (S-009).
+sources:
+  - source_key: shinjuku_ku_official_site
+    path: pilot_sources/shinjuku_ku.yaml
+    tokyo_area_code: Shinjuku-ku
+    permission_status: APPROVED
+    is_active: true
+  - source_key: shibuya_ku_official_portal
+    path: pilot_sources/shibuya_ku.yaml
+    tokyo_area_code: Shibuya-ku
+    permission_status: APPROVED
+    is_active: true
+  - source_key: hachioji_shi_official_site
+    path: pilot_sources/hachioji_shi.yaml
+    tokyo_area_code: Hachioji-shi
+    permission_status: APPROVED
+    is_active: true
 
 pilot_refs:
   - path: pilot_sources/shinjuku_ku.yaml
     tokyo_area_code: Shinjuku-ku
-    permission_status: PENDING
+    permission_status: APPROVED
   - path: pilot_sources/shibuya_ku.yaml
     tokyo_area_code: Shibuya-ku
-    permission_status: PENDING
+    permission_status: APPROVED
   - path: pilot_sources/hachioji_shi.yaml
     tokyo_area_code: Hachioji-shi
-    permission_status: PENDING
+    permission_status: APPROVED

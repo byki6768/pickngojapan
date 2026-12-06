@@ -1,15 +1,23 @@
-# Phase 0 pilot — PENDING human review. Do NOT activate.
+# Phase 0 pilot — human APPROVED 2026-12-06 (Cursor chat).
 source_key: hachioji_shi_official_site
 name: Hachioji City Official Website
 tokyo_area_code: Hachioji-shi
 publisher: Hachioji City (八王子市)
 adapter_type: html
-target_url: https://www.city.hachioji.tokyo.jp/
+target_url: https://www.city.hachioji.tokyo.jp/event/event.html
 priority: 100
-permission_status: PENDING
-is_active: false
+permission_status: APPROVED
+is_active: true
 crawl_interval_hours: 72  # site pages: 3-day cadence (S-003)
-allowed_fields: []
+crawl_mode: structured_fields
+allowed_fields:
+  - title
+  - start_date
+  - end_date
+  - venue_name
+  - source_url
+  - summary
+# image_url intentionally excluded (S-009: hotlink/exclude only)
 
 robots:
   url: https://www.city.hachioji.tokyo.jp/robots.txt
@@ -59,7 +67,10 @@ unanswered_legal_questions:
   - Prefer Open Data event datasets (if any) over HTML calendar parsing?
 
 human_review:
-  reviewed_by: null
-  reviewed_at: null
-  decision: null
-  notes: null
+  reviewed_by: project_owner
+  reviewed_at: "2026-12-06"
+  decision: APPROVED
+  notes: |
+    Human approved all three pilots in Cursor chat ("모두 승인합니다").
+    crawl_mode=structured_fields; no image mirroring.
+    target_url set to allow-listed event calendar listing; skip robots Disallow paths.

@@ -30,7 +30,10 @@ class JsonLdConnector(BaseConnector):
         return [str(self.config.target_url)]
 
     def fetch(self, target: str) -> str:
-        raise NotImplementedError("Live JSON-LD fetch is disabled until source approval")
+        self.config.ensure_runnable()
+        from pickngo_collector.http_fetch import fetch_approved_url
+
+        return fetch_approved_url(target)
 
     def parse(self, raw: str) -> list[ParsedRecord]:
         payloads = _extract_jsonld_payloads(raw)
