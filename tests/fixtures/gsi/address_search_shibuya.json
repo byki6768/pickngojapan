@@ -1,0 +1,12 @@
+[
+  {
+    "geometry": {
+      "coordinates": [139.6977, 35.6636],
+      "type": "Point"
+    },
+    "type": "Feature",
+    "properties": {
+      "title": "東京都渋谷区"
+    }
+  }
+]

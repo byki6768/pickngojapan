@@ -2,10 +2,11 @@
 
 Python 3.12 collection service for Pick-N-Go Japan.
 
-Phase 1 status: `RobotsComplianceChecker`, connector interface, and
-RSS / JSON-LD / HTML adapters (fixture-first). Live fetches stay disabled
-until a human sets `permission_status=APPROVED` and `is_active=true`.
-`deduplicator.py` full merge logic remains Phase 2.
+Phase 2 status: offline 6-stage pipeline, `deduplicator.py`, GSI geocode
+parser, Gemini ADR-007 boundary, quality grades A–D.
+Live fetches stay disabled until a human sets `permission_status=APPROVED`
+and `is_active=true`. Remote DB apply remains owner-managed (`db_files_only`).
+
 
 ## Local setup
 
