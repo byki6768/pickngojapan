@@ -3,6 +3,8 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'screens/system_status_screen.dart';
+
 void main() {
   runApp(const PickNGoTokyoApp());
 }
@@ -15,7 +17,6 @@ class PickNGoTokyoApp extends StatefulWidget {
 }
 
 class _PickNGoTokyoAppState extends State<PickNGoTokyoApp> {
-  /// Default UI locale is Japanese per product invariants.
   String _localeCode = 'ja';
   Map<String, String> _strings = const {};
 
@@ -70,10 +71,16 @@ class _PickNGoTokyoAppState extends State<PickNGoTokyoApp> {
               Text(t('authGuestNotice')),
               const SizedBox(height: 16),
               Text('${t('pickNGo')} / ${t('letsGo')}'),
-              const SizedBox(height: 8),
-              Text(
-                'Phase 1 scaffold — screens arrive in Phase 4.',
-                style: Theme.of(context).textTheme.bodySmall,
+              const SizedBox(height: 24),
+              FilledButton(
+                onPressed: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => SystemStatusScreen(t: t),
+                    ),
+                  );
+                },
+                child: const Text('System status'),
               ),
             ],
           ),
