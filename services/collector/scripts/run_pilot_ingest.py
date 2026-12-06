@@ -1,9 +1,10 @@
-"""Fetch → parse → pipeline one approved pilot; upsert when service-role is set."""
+"""Fetch → parse → pipeline approved pilots; upsert when service-role is set."""
 
 from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 import time
 from pathlib import Path
@@ -23,6 +24,24 @@ from pickngo_collector.store.supabase_events import (  # noqa: E402
 )
 
 
+def _load_dotenv_files() -> None:
+    candidates = [
+        ROOT / "services" / "collector" / ".env",
+        ROOT / "supabase" / ".env",
+    ]
+    for path in candidates:
+        if not path.is_file():
+            continue
+        for line in path.read_text(encoding="utf-8").splitlines():
+            line = line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            key, value = line.split("=", 1)
+            key = key.strip()
+            value = value.strip().strip('"').strip("'")
+            os.environ.setdefault(key, value)
+
+
 def _load_pilot(source_key: str) -> dict:
     pilot_dir = ROOT / "source_catalog" / "pilot_sources"
     for path in pilot_dir.glob("*.yaml"):
@@ -32,33 +51,16 @@ def _load_pilot(source_key: str) -> dict:
     raise SystemExit(f"Pilot YAML not found for source_key={source_key}")
 
 
-def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
-        "--source-key",
-        default="hachioji_shi_official_site",
-        help="Approved pilot source_key",
-    )
-    parser.add_argument(
-        "--source-id",
-        default="",
-        help="Supabase crawl_sources.id (required for upsert / SQL export)",
-    )
-    parser.add_argument(
-        "--sql-out",
-        default="",
-        help="Optional path to write upsert SQL when service-role is unavailable",
-    )
-    parser.add_argument(
-        "--json-out",
-        default="",
-        help="Optional path to write canonical events JSON",
-    )
-    args = parser.parse_args()
-
-    pilot = _load_pilot(args.source_key)
+def _ingest_one(
+    *,
+    source_key: str,
+    source_id: str,
+    sql_out: str,
+    json_out: str,
+) -> int:
+    pilot = _load_pilot(source_key)
     if pilot.get("permission_status") != "APPROVED" or not pilot.get("is_active"):
-        raise SystemExit("Pilot is not APPROVED/active")
+        raise SystemExit(f"{source_key}: not APPROVED/active")
 
     config = ConnectorConfig(
         source_key=pilot["source_key"],
@@ -70,31 +72,59 @@ def main() -> int:
     )
     connector = HtmlConnector(config)
     checker = build_compliance_checker()
-    url = str(config.target_url)
-    decision = checker.can_fetch(url)
-    if not decision.allowed:
-        raise SystemExit(f"robots blocked: {decision.reason}")
 
     started = time.monotonic()
-    raw = connector.fetch(url)
-    result = EventPipeline().run_from_raw(
+    parsed_records = []
+    fetched_pages = 0
+    for url in connector.discover():
+        decision = checker.can_fetch(url)
+        if not decision.allowed:
+            print(f"SKIP blocked {url}: {decision.reason}")
+            continue
+        raw = connector.fetch(url)
+        fetched_pages += 1
+        page_records = connector.parse(raw)
+        print(f"page {url} records={len(page_records)}")
+        parsed_records.extend(page_records)
+
+    # Deduplicate raw parse rows by URL before pipeline (multi-day / multi-page).
+    by_url = {}
+    for record in parsed_records:
+        existing = by_url.get(record.source_url)
+        if existing is None:
+            by_url[record.source_url] = record
+            continue
+        starts = [d for d in (existing.start_date, record.start_date) if d]
+        ends = [d for d in (existing.end_date, record.end_date) if d]
+        existing.start_date = min(starts) if starts else existing.start_date
+        existing.end_date = max(ends) if ends else existing.end_date
+
+    from datetime import datetime, timezone
+
+    from pickngo_collector.models import SourceObservation
+
+    observation = SourceObservation(
         source_key=config.source_key,
+        fetched_at=datetime.now(timezone.utc),
+        raw_payload=f"multi-page:{fetched_pages}",
         adapter_type=config.adapter_type,
-        raw_payload=raw,
-        connector=connector,
+    )
+    result = EventPipeline().run_parsed(
+        observation=observation,
+        parsed=list(by_url.values()),
         source_priority=int(pilot.get("priority") or 100),
         default_area=pilot.get("tokyo_area_code"),
     )
     elapsed_ms = int((time.monotonic() - started) * 1000)
-
     print(
-        f"parsed={result.parsed} validated={result.validated} "
-        f"quarantined={result.quarantined} canonical={result.canonical} "
-        f"ms={elapsed_ms}"
+        f"{source_key}: pages={fetched_pages} parsed={result.parsed} "
+        f"validated={result.validated} quarantined={result.quarantined} "
+        f"canonical={result.canonical} ms={elapsed_ms}"
     )
 
-    if args.json_out:
-        path = Path(args.json_out)
+    if json_out:
+        path = Path(json_out)
+        path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(
             json.dumps(
                 [e.model_dump(mode="json") for e in result.canonical_events],
@@ -105,12 +135,11 @@ def main() -> int:
         )
         print(f"wrote {path}")
 
-    if args.sql_out:
-        if not args.source_id:
+    if sql_out:
+        if not source_id:
             raise SystemExit("--source-id is required with --sql-out")
-        values = events_to_sql_values(
-            result.canonical_events, source_id=args.source_id
-        )
+        values = events_to_sql_values(result.canonical_events, source_id=source_id)
+        hashes = ", ".join(f"'{e.source_url_hash}'" for e in result.canonical_events)
         sql = f"""INSERT INTO public.events (
   source_id, source_url, source_url_hash, title_ja, summary_ja, category_id,
   is_participatory, quality_grade, start_date, end_date, is_date_only,
@@ -134,25 +163,27 @@ ON CONFLICT (source_url_hash) DO UPDATE SET
 INSERT INTO public.event_sources (event_id, source_id, original_url, observed_at)
 SELECT e.id, e.source_id, e.source_url, NOW()
 FROM public.events e
-WHERE e.source_id = '{args.source_id}'
-  AND e.source_url_hash IN ({", ".join("'" + ev.source_url_hash + "'" for ev in result.canonical_events)})
+WHERE e.source_id = '{source_id}'
+  AND e.source_url_hash IN ({hashes})
 ON CONFLICT (event_id, source_id) DO UPDATE SET
   original_url = EXCLUDED.original_url,
   observed_at = EXCLUDED.observed_at;
 """
-        Path(args.sql_out).write_text(sql, encoding="utf-8")
-        print(f"wrote {args.sql_out}")
+        out = Path(sql_out)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(sql, encoding="utf-8")
+        print(f"wrote {out}")
 
     store = EventStore()
     if store.is_configured():
-        if not args.source_id:
+        if not source_id:
             raise SystemExit("--source-id is required for live upsert")
         upsert = store.upsert_canonical_events(
-            result.canonical_events, source_id=args.source_id
+            result.canonical_events, source_id=source_id
         )
         status = "SUCCESS" if not upsert.errors else "PARTIAL"
         store.write_crawl_log(
-            source_id=args.source_id,
+            source_id=source_id,
             status=status,
             fetched_count=result.parsed,
             inserted_count=upsert.inserted_or_updated,
@@ -168,6 +199,58 @@ ON CONFLICT (event_id, source_id) DO UPDATE SET
 
     print("EventStore not configured (no service-role); skipped live upsert")
     return 0
+
+
+def main() -> int:
+    _load_dotenv_files()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--source-key",
+        action="append",
+        dest="source_keys",
+        help="Approved pilot source_key (repeatable). Default: all three pilots.",
+    )
+    parser.add_argument(
+        "--source-id",
+        default="",
+        help="Supabase crawl_sources.id (single-source mode)",
+    )
+    parser.add_argument(
+        "--source-id-map",
+        default="",
+        help="JSON map {source_key: source_id} for multi-source runs",
+    )
+    parser.add_argument("--sql-out-dir", default="", help="Directory for SQL exports")
+    parser.add_argument("--json-out-dir", default="", help="Directory for JSON exports")
+    args = parser.parse_args()
+
+    keys = args.source_keys or [
+        "hachioji_shi_official_site",
+        "shinjuku_ku_official_site",
+        "shibuya_ku_official_portal",
+    ]
+    id_map: dict[str, str] = {}
+    if args.source_id_map:
+        id_map = json.loads(Path(args.source_id_map).read_text(encoding="utf-8"))
+    if args.source_id and len(keys) == 1:
+        id_map[keys[0]] = args.source_id
+
+    exit_code = 0
+    for key in keys:
+        sql_out = ""
+        json_out = ""
+        if args.sql_out_dir:
+            sql_out = str(Path(args.sql_out_dir) / f"{key}.sql")
+        if args.json_out_dir:
+            json_out = str(Path(args.json_out_dir) / f"{key}.json")
+        code = _ingest_one(
+            source_key=key,
+            source_id=id_map.get(key, ""),
+            sql_out=sql_out,
+            json_out=json_out,
+        )
+        exit_code = exit_code or code
+    return exit_code
 
 
 if __name__ == "__main__":

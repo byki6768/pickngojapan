@@ -43,10 +43,12 @@
 
 ## Event load
 
-- Hachioji calendar ingest (2026-12-06): **23** events in `public.events` — see `docs/path_b_hachioji_ingest.md`
+- Hachioji calendar ingest (2026-12-06): **23** events — `docs/path_b_hachioji_ingest.md`
+- Shinjuku + Shibuya ingest (2026-12-06): **36 + 40** events — `docs/path_b_shinjuku_shibuya_ingest.md`
+- Scheduled workflow: `.github/workflows/collector-pilot-ingest.yml` (needs service-role secrets)
 
 ## Still not done
 
-- Shinjuku / Shibuya parsers or Open Data adapters
-- Local `SUPABASE_SERVICE_ROLE_KEY` for unattended PostgREST upsert
-- Production scheduled crawl (GitHub Actions / Cloud Run Jobs)
+- Add `SUPABASE_SERVICE_ROLE_KEY` (+ source id map) to local `.env` and GitHub Actions secrets for unattended upsert
+- Prefer Open Data CSV when Shinjuku/Shibuya download URLs stabilize
+- Venue geocoding for Grade A / Route Planner

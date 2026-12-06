@@ -4,7 +4,7 @@ name: Shibuya City Portal Official Website
 tokyo_area_code: Shibuya-ku
 publisher: Shibuya City (渋谷区)
 adapter_type: html
-target_url: https://www.city.shibuya.tokyo.jp/
+target_url: https://www.city.shibuya.tokyo.jp/contents/event/calendar/
 priority: 100
 permission_status: APPROVED
 is_active: true

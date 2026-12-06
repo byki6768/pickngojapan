@@ -4,7 +4,7 @@ name: Shinjuku City Official Website
 tokyo_area_code: Shinjuku-ku
 publisher: Shinjuku City (新宿区)
 adapter_type: html
-target_url: https://www.city.shinjuku.lg.jp/
+target_url: https://www.city.shinjuku.lg.jp/event/calendar/calendar.php
 priority: 100
 permission_status: APPROVED
 is_active: true

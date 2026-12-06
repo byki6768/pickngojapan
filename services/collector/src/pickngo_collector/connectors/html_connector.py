@@ -11,6 +11,12 @@ from pickngo_collector.connectors.base import (
     ParsedRecord,
 )
 from pickngo_collector.connectors.hachioji_calendar import parse_hachioji_calendar
+from pickngo_collector.connectors.shibuya_events import parse_shibuya_events
+from pickngo_collector.connectors.shinjuku_calendar import parse_shinjuku_calendar
+
+_SHIBUYA_SPORTS_URL = (
+    "https://www.city.shibuya.tokyo.jp/contents/event/sportsnavi/list.html"
+)
 
 
 class _EventListParser(HTMLParser):
@@ -63,7 +69,11 @@ class HtmlConnector(BaseConnector):
             raise ValueError("HtmlConnector requires adapter_type=html")
 
     def discover(self) -> list[str]:
-        return [str(self.config.target_url)]
+        urls = [str(self.config.target_url)]
+        if self.config.source_key.startswith("shibuya"):
+            if _SHIBUYA_SPORTS_URL not in urls:
+                urls.append(_SHIBUYA_SPORTS_URL)
+        return urls
 
     def fetch(self, target: str) -> str:
         self.config.ensure_runnable()
@@ -72,9 +82,16 @@ class HtmlConnector(BaseConnector):
         return fetch_approved_url(target)
 
     def parse(self, raw: str) -> list[ParsedRecord]:
-        hachioji = parse_hachioji_calendar(raw, base_url=str(self.config.target_url))
+        base = str(self.config.target_url)
+        hachioji = parse_hachioji_calendar(raw, base_url=base)
         if hachioji:
             return hachioji
+        shinjuku = parse_shinjuku_calendar(raw, base_url=base)
+        if shinjuku:
+            return shinjuku
+        shibuya = parse_shibuya_events(raw, base_url=base)
+        if shibuya:
+            return shibuya
 
         parser = _EventListParser()
         parser.feed(raw)
