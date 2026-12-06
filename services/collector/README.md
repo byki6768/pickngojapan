@@ -8,6 +8,17 @@ Live `fetch()` requires `permission_status=APPROVED`, `is_active=true`, and a
 robots.txt allow for `PickNGoTokyoBot/1.0` (min 1.5s delay). Pilots were
 human-approved 2026-12-06 — see `docs/path_b_pilot_activation.md`.
 
+### Hachioji ingest
+
+```powershell
+.\.venv\Scripts\python.exe scripts\run_pilot_ingest.py `
+  --source-key hachioji_shi_official_site `
+  --source-id <crawl_sources.id>
+```
+
+Requires `SUPABASE_SERVICE_ROLE_KEY` for live upsert; otherwise use `--sql-out`.
+Details: `docs/path_b_hachioji_ingest.md`.
+
 
 ## Local setup
 

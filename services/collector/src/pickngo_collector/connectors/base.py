@@ -30,6 +30,11 @@ class ParsedRecord(BaseModel):
     source_url: str
     published_at: str | None = None
     summary_ja: str | None = None
+    start_date: str | None = None
+    end_date: str | None = None
+    venue_name_ja: str | None = None
+    category_label: str | None = None
+    is_participatory: bool | None = None
     raw: dict[str, Any] = Field(default_factory=dict)
 
 

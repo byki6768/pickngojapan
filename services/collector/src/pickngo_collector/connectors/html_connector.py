@@ -10,6 +10,7 @@ from pickngo_collector.connectors.base import (
     ConnectorConfig,
     ParsedRecord,
 )
+from pickngo_collector.connectors.hachioji_calendar import parse_hachioji_calendar
 
 
 class _EventListParser(HTMLParser):
@@ -71,6 +72,10 @@ class HtmlConnector(BaseConnector):
         return fetch_approved_url(target)
 
     def parse(self, raw: str) -> list[ParsedRecord]:
+        hachioji = parse_hachioji_calendar(raw, base_url=str(self.config.target_url))
+        if hachioji:
+            return hachioji
+
         parser = _EventListParser()
         parser.feed(raw)
         if parser.records:

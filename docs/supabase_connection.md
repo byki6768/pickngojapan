@@ -41,7 +41,12 @@
 - Human approved Shinjuku / Shibuya / Hachioji pilots → see `docs/path_b_pilot_activation.md`
 - Seed: `supabase/seed/02_pilot_crawl_sources.sql`
 
+## Event load
+
+- Hachioji calendar ingest (2026-12-06): **23** events in `public.events` — see `docs/path_b_hachioji_ingest.md`
+
 ## Still not done
 
-- Municipality-specific event parsers / Open Data adapters → populate `events`
+- Shinjuku / Shibuya parsers or Open Data adapters
+- Local `SUPABASE_SERVICE_ROLE_KEY` for unattended PostgREST upsert
 - Production scheduled crawl (GitHub Actions / Cloud Run Jobs)

@@ -9,6 +9,7 @@
 __pycache__/
 *.py[cod]
 .venv/
+tmp/
 venv/
 .pytest_cache/
 .mypy_cache/

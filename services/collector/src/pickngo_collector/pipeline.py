@@ -188,10 +188,16 @@ class EventPipeline:
         source_priority: int,
         default_area: str | None,
     ) -> EventCandidate:
-        start = self._parse_date(record.published_at)
+        start = self._parse_date(record.start_date) or self._parse_date(record.published_at)
+        end = self._parse_date(record.end_date) or start
         missing: list[str] = []
         if start is None:
             missing.append("start_date")
+        category_id = None
+        if isinstance(record.raw, dict):
+            raw_category = record.raw.get("category_id")
+            if isinstance(raw_category, str):
+                category_id = raw_category
         return EventCandidate(
             source_key=observation.source_key,
             adapter_type=observation.adapter_type,
@@ -199,8 +205,11 @@ class EventPipeline:
             source_url=record.source_url,
             summary_ja=record.summary_ja,
             start_date=start,
-            end_date=start,
+            end_date=end,
             tokyo_area_en=default_area,
+            venue_name_ja=record.venue_name_ja,
+            is_participatory=record.is_participatory,
+            category_id=category_id,
             missing_fields=missing,
             source_priority=source_priority,
         )

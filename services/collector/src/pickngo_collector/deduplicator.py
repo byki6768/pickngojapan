@@ -125,10 +125,14 @@ class EventDeduplicator:
                     return float(value)
             return None
 
-        start = primary.start_date
-        end = primary.end_date or primary.start_date
-        if start is None or end is None:
+        dated_starts = [c.start_date for c in ranked if c.start_date is not None]
+        dated_ends = [
+            (c.end_date or c.start_date) for c in ranked if c.start_date is not None
+        ]
+        if not dated_starts:
             raise ValueError("Canonical event requires start_date/end_date")
+        start = min(dated_starts)
+        end = max(dated_ends)
 
         url = primary.source_url
         return CanonicalEvent(
