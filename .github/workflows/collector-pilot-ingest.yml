@@ -1,0 +1,72 @@
+# Path B+ scheduled pilot ingest (3-day site cadence, S-003).
+# Required GitHub Actions secrets:
+#   SUPABASE_URL
+#   SUPABASE_SERVICE_ROLE_KEY
+# Optional:
+#   CRAWL_SOURCE_ID_MAP_JSON  e.g. {"hachioji_shi_official_site":"<uuid>",...}
+
+name: collector-pilot-ingest
+
+on:
+  schedule:
+    # 03:00 JST every 3 days ≈ 18:00 UTC on days */3
+    - cron: "0 18 */3 * *"
+  workflow_dispatch:
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: services/collector
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install collector
+        run: pip install -e ".[dev]"
+
+      - name: Unit tests (fixture replay)
+        run: python -m pytest ../../tests/unit -q
+
+      - name: Resolve source id map
+        id: ids
+        env:
+          CRAWL_SOURCE_ID_MAP_JSON: ${{ secrets.CRAWL_SOURCE_ID_MAP_JSON }}
+        run: |
+          python - <<'PY'
+          import json, os, pathlib
+          raw = os.environ.get("CRAWL_SOURCE_ID_MAP_JSON", "").strip()
+          path = pathlib.Path("../../tmp/source_id_map.json")
+          path.parent.mkdir(parents=True, exist_ok=True)
+          if raw:
+              path.write_text(raw, encoding="utf-8")
+              print("using secret CRAWL_SOURCE_ID_MAP_JSON")
+          else:
+              path.write_text("{}", encoding="utf-8")
+              print("CRAWL_SOURCE_ID_MAP_JSON missing; upsert will be skipped without ids")
+          PY
+
+      - name: Ingest approved pilots
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          mkdir -p ../../tmp/ingest
+          python scripts/run_pilot_ingest.py \
+            --source-id-map ../../tmp/source_id_map.json \
+            --json-out-dir ../../tmp/ingest \
+            --sql-out-dir ../../tmp/ingest
+
+      - name: Upload ingest artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pilot-ingest-output
+          path: tmp/ingest/
+          if-no-files-found: warn
