@@ -1,0 +1,54 @@
+# Language-independent event taxonomy IDs (docs/02).
+categories:
+  - id: FOOD_DRINK
+    label_ja: グルメ・飲食
+    label_en: Food & Drink
+    label_ko: 음식·음료
+  - id: SHOPPING
+    label_ja: ショッピング・限定
+    label_en: Shopping & Pop-up
+    label_ko: 쇼핑·팝업
+  - id: ART_CULTURE
+    label_ja: アート・文化
+    label_en: Art & Culture
+    label_ko: 예술·문화
+  - id: MUSIC
+    label_ja: 音楽・ライブ
+    label_en: Music & Live
+    label_ko: 음악·공연
+  - id: ENTERTAINMENT
+    label_ja: エンタメ・映画
+    label_en: Entertainment
+    label_ko: 엔터테인먼트
+  - id: SPORTS
+    label_ja: スポーツ
+    label_en: Sports
+    label_ko: 스포츠
+  - id: TECHNOLOGY
+    label_ja: テクノロジー
+    label_en: Technology
+    label_ko: 기술·IT
+  - id: NATURE
+    label_ja: 自然・公園
+    label_en: Nature & Parks
+    label_ko: 자연·공원
+  - id: FESTIVAL
+    label_ja: 祭り・伝統
+    label_en: Festivals & Tradition
+    label_ko: 축제·전통
+  - id: EDUCATION
+    label_ja: 講座・見学
+    label_en: Workshops & Tours
+    label_ko: 강좌·견학
+  - id: LIFESTYLE
+    label_ja: ライフスタイル
+    label_en: Lifestyle
+    label_ko: 라이프스타일
+  - id: COMMUNITY
+    label_ja: 地域交流
+    label_en: Community
+    label_ko: 지역 커뮤니티
+  - id: PUBLIC_SERVICE
+    label_ja: 行政・公共案内
+    label_en: Public Announcements
+    label_ko: 공공·행정 안내

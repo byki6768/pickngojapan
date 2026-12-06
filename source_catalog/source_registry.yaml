@@ -1,0 +1,15 @@
+# Config-driven crawl source registry (bootstrap placeholder).
+# Runtime source of truth is Supabase crawl_sources after human approval.
+# New sources MUST start as PENDING. Agents must never self-approve.
+
+version: 1
+sources: []
+# Example shape (do not activate without human review):
+# - source_key: prtimes_official_rss
+#   name: PR TIMES Official RSS
+#   adapter_type: rss
+#   target_url: https://prtimes.jp/index.rdf
+#   priority: 70
+#   permission_status: PENDING
+#   is_active: false
+#   allowed_fields: []

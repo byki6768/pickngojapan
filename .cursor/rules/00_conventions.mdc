@@ -1,0 +1,15 @@
+---
+description: Global coding conventions for Pick-N-Go Japan / Tokyo
+alwaysApply: true
+---
+
+# Conventions
+
+- Codebase language is **English only** (names, comments, commits, SQL, docs for developers).
+- UI copy lives in `assets/l10n/ja.json`, `en.json`, `ko.json`. Default locale is `ja`.
+- Prefer small vertical slices over large multi-feature PRs.
+- Match existing patterns once packages exist; do not invent parallel frameworks.
+- Use meaningful English identifiers; avoid abbreviations that hide domain meaning.
+- Timezone for event data is `Asia/Tokyo` (JST, +09:00).
+- Keep secrets out of git; use `.env.example` placeholders only.
+- Follow `AGENTS.md` and approved `docs/` specs as the source of truth.

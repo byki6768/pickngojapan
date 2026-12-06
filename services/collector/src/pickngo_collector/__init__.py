@@ -1,0 +1,3 @@
+"""Pick-N-Go Japan event collector package."""
+
+__version__ = "0.1.0"

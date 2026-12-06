@@ -1,0 +1,16 @@
+---
+description: Tokyo domain invariants that must never be violated
+alwaysApply: true
+---
+
+# Domain Invariants
+
+- Target geography is exactly **49 Tokyo areas** (23 wards + 26 cities) via `tokyo_areas.code`.
+- Exclude islands / towns / villages outside the approved 49-area list.
+- Radius search uses PostGIS RPC `get_events_within_radius` with **10,000.0 meters**.
+- Events without validated coordinates may appear in area-matched lists but **must not** enter Route Planning.
+- Initial load horizon is **60 days**; cleanup removes events with `end_date < CURRENT_DATE - INTERVAL '3 days'`.
+- Guest accounts require nickname and auto-delete after **72 hours** (cascade user-owned routes only).
+- Route Planner requires an explicit date range; generate at most **5** distinct theme candidates.
+- Participatory Event List: `[Plan Visit Schedule]` sits immediately left of `[Go to Another City]`, same size, duplicated at top-right and list bottom.
+- Taxonomy uses the 13 language-independent category IDs (`FOOD_DRINK`, `SHOPPING`, … `PUBLIC_SERVICE`).

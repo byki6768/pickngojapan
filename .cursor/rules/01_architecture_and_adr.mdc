@@ -1,0 +1,19 @@
+---
+description: Locked ADRs and Zero-Cost architecture boundaries
+alwaysApply: true
+---
+
+# Architecture & ADRs
+
+Do not reverse these approved decisions without explicit human approval:
+
+- **ADR-001**: Python collector is fully separated from Flutter clients.
+- **ADR-002**: Supabase PostgreSQL (+ PostGIS) is the canonical event store.
+- **ADR-003**: Batch runtime starts on GitHub Actions cron; scale path is Cloud Run Jobs + Scheduler.
+- **ADR-004**: Config-first connectors; custom adapters are exceptional.
+- **ADR-005**: Separate Source Observations, Candidates, and Canonical Events.
+- **ADR-006**: `permission_status` is a blocking gate for public exposure / crawling activation.
+- **ADR-007**: AI enrichment is optional assistive only — never sole authority for dates, coordinates, or permissions.
+- **ADR-008**: OSM map content and Google Maps routing data stay strictly separated (no Google route overlays on OSM).
+
+Zero-Cost defaults: `flutter_map` (OSM), `url_launcher` Google Maps URL schemes, Japan GSI geocoding, GCS for permitted assets only.

@@ -1,0 +1,23 @@
+---
+description: Python collector, robots compliance, and deduplication rules
+globs:
+  - services/collector/**
+  - source_catalog/**
+  - tests/fixtures/**
+---
+
+# Collector & Compliance
+
+- Target Python version: **3.12**.
+- Load crawl targets from `crawl_sources` / `source_catalog`; never hardcode production source URLs.
+- Every network fetch must pass `RobotsComplianceChecker` (`compliance.py`):
+  - Cache and honor `robots.txt` (treat 401/403 as full disallow)
+  - Respect Crawl-delay or enforce >= 1.5s domain spacing
+  - Send `User-Agent: PickNGoTokyoBot/1.0`
+- Implement connectors against the shared interface: `discover`, `fetch`, `parse`, `normalize`.
+- Adapter preference order: open_data_api → jsonld → ics → rss → html → sitemap → browser → ai_assisted.
+- Merges must use `deduplicator.py` (URL hash → Japanese title similarity → SOURCE_PRIORITY merge).
+- Write `crawl_logs` for every run; isolate partial failures per source.
+- New sources are `PENDING` only. Do not set `APPROVED` / activate without human review.
+- Guard Discovery against SSRF (private IPs, loopback, cloud metadata, unsafe redirects).
+- Prefer sanitized fixtures under `tests/fixtures/{rss,jsonld,html,ics}/` for parser tests.

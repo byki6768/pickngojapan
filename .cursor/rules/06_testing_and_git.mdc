@@ -1,0 +1,22 @@
+---
+description: Testing gates, fixture policy, and git safety rules
+alwaysApply: true
+---
+
+# Testing & Git
+
+## Testing
+
+- Prefer fixture-based unit / regression tests over live network calls.
+- Keep sanitized samples in `tests/fixtures/{rss,jsonld,html,ics}/`.
+- Parser changes require Source Replay against existing fixtures.
+- Do not claim tests passed unless they were actually executed; report exact commands and outputs.
+- If the local toolchain is missing (Flutter / Python 3.12 / Supabase CLI), stop and ask — do not fabricate green results.
+
+## Git & Secrets
+
+- Never commit `.env`, credentials, service-role keys, or private GCS keys.
+- Commit messages are English only.
+- Do not amend pushed commits, force-push main/master, or skip hooks unless the human explicitly requests it.
+- Do not run `git config` to change identity; ask which GitHub ID/email to use before every commit.
+- Production deploy and destructive DB operations require explicit human approval.

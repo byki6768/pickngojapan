@@ -1,0 +1,18 @@
+---
+description: Flutter UI, i18n, maps, and user-journey rules
+globs:
+  - apps/mobile/**
+  - apps/admin/**
+---
+
+# Flutter UI & i18n
+
+- Default locale is Japanese (`ja`); every screen must expose a live `ja` / `en` / `ko` toggle.
+- No hardcoded user-facing strings in Dart widgets — use l10n resources.
+- Core screens: `AuthScreen`, `AreaPickerScreen`, `EventListScreen`, `RoutePlannerScreen`, `SystemStatusScreen`.
+- Area picker defaults missing date range to tomorrow + 30 days; Route Planner requires explicit dates.
+- Maps: render with `flutter_map` + OSM tiles; show `© OpenStreetMap contributors`.
+- Navigation: launch free Google Maps URL schemes with `url_launcher` — never draw Google Routes on OSM.
+- Do not ship `GEMINI_API_KEY` or service-role keys in the Flutter bundle; call Edge Function proxies.
+- Guest login requires nickname and must show the 72-hour deletion notice.
+- Design tokens live in a single `lib/theme/app_tokens.dart` (or admin equivalent).

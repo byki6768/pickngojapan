@@ -1,0 +1,22 @@
+---
+description: Supabase schema, RLS, RPC, and lifecycle job rules
+globs:
+  - supabase/**
+---
+
+# Supabase Schema & Security
+
+- All schema changes ship as files under `supabase/migrations/` — no ad-hoc production edits.
+- Core tables: `tokyo_areas`, `crawl_sources`, `events`, `event_sources`, `crawl_logs`, `app_users`, `saved_routes`.
+- Spatial columns use `GEOGRAPHY(Point, 4326)` with GIST indexes.
+- Public radius search goes through `get_events_within_radius` (default radius 10000.0m; default window tomorrow→+30 days).
+- Enable RLS:
+  - Public read for published events / areas / status-safe crawl summaries as specified
+  - User rows (`app_users`, `saved_routes`) limited to owner via `auth.uid()`
+  - `crawl_sources` admin-only for writes / sensitive fields
+- Required `pg_cron` jobs:
+  - cleanup events older than 3 days past `end_date`
+  - cleanup Guest users older than 72 hours (hourly)
+  - cleanup `crawl_logs` older than 30 days
+- Never expose `SUPABASE_SERVICE_ROLE_KEY` to clients.
+- Edge Functions proxy Gemini and other privileged operations.
