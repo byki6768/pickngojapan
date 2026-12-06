@@ -1,15 +1,35 @@
-# Config-driven crawl source registry (bootstrap placeholder).
-# Runtime source of truth is Supabase crawl_sources after human approval.
+# Config-driven crawl source registry (bootstrap + Phase 0).
+# Runtime source of truth becomes Supabase crawl_sources after human approval.
 # New sources MUST start as PENDING. Agents must never self-approve.
 
 version: 1
+
+cadence:
+  # S-003 decision (confirmed 2026-12-06)
+  rss_atom_light_check: daily
+  website_full_recheck: every_3_days
+  default_site_crawl_interval_hours: 72
+  default_rss_crawl_interval_hours: 24
+  notes: >
+    RSS/Atom feeds use a daily light check to reduce item loss.
+    Official municipal/venue HTML calendars use a 3-day recheck aligned
+    with the sliding-window collector batch.
+
+supabase:
+  # Public project URL only — never commit anon/service-role keys.
+  project_url: https://tkbgiirndrzozjyhszmg.supabase.co
+
+# Active registry stays empty until humans approve pilots / other sources.
+# Pilot research files live under source_catalog/pilot_sources/ (PENDING).
 sources: []
-# Example shape (do not activate without human review):
-# - source_key: prtimes_official_rss
-#   name: PR TIMES Official RSS
-#   adapter_type: rss
-#   target_url: https://prtimes.jp/index.rdf
-#   priority: 70
-#   permission_status: PENDING
-#   is_active: false
-#   allowed_fields: []
+
+pilot_refs:
+  - path: pilot_sources/shinjuku_ku.yaml
+    tokyo_area_code: Shinjuku-ku
+    permission_status: PENDING
+  - path: pilot_sources/shibuya_ku.yaml
+    tokyo_area_code: Shibuya-ku
+    permission_status: PENDING
+  - path: pilot_sources/hachioji_shi.yaml
+    tokyo_area_code: Hachioji-shi
+    permission_status: PENDING

@@ -1,6 +1,7 @@
 # Pick-N-Go Tokyo — Mobile / Web (Flutter)
 
-Bootstrap placeholder. Flutter SDK was not installed on the bootstrap machine.
+Bootstrap placeholder. Flutter SDK was still installing / not on PATH during Phase 0
+(`flutter_installing`). Re-run scaffolding when `flutter --version` succeeds.
 
 When Flutter stable is available:
 

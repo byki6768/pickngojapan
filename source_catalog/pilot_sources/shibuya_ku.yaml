@@ -1,0 +1,59 @@
+# Phase 0 pilot — PENDING human review. Do NOT activate.
+source_key: shibuya_ku_official_portal
+name: Shibuya City Portal Official Website
+tokyo_area_code: Shibuya-ku
+publisher: Shibuya City (渋谷区)
+adapter_type: html
+target_url: https://www.city.shibuya.tokyo.jp/
+priority: 100
+permission_status: PENDING
+is_active: false
+crawl_interval_hours: 72  # site pages: 3-day cadence (S-003)
+allowed_fields: []
+
+robots:
+  url: https://www.city.shibuya.tokyo.jp/robots.txt
+  checked_at: "2026-12-06"
+  http_status: 200
+  summary: |
+    User-agent: * Disallow /search/ and
+    /kusei/reikishu/keijijo/kokuji_koukoku.html
+    No Crawl-delay declared. Default collector min interval 1.5s still applies.
+  notes:
+    - "Sitemap available: https://www.city.shibuya.tokyo.jp/sitemap.xml (HTTP 200)"
+
+terms_and_copyright:
+  - title: Site Policy (サイトポリシー)
+    url: https://www.city.shibuya.tokyo.jp/guide/website/list/site_policy.html
+    summary_for_human_review: |
+      Unless otherwise stated, Shibuya City holds copyright on site information/images/figures.
+      Quotation/republication/reproduction requires contacting 広報コミュニケーション課.
+      Republication/reproduction is prohibited by the published policy text.
+      This is a BLOCKING concern for bulk HTML mirroring; indexing strategy needs human legal review.
+  - title: Shibuya Open Data Terms (PDF)
+    url: https://www.city.shibuya.tokyo.jp/assets/data/contents/open-data/opendata_kiyaku.pdf
+    summary_for_human_review: |
+      Open Data site contents may be reused with attribution (government-standard / CC BY compatible).
+      Do not conflate Open Data license with the main portal Site Policy.
+
+candidate_endpoints:
+  - kind: site_home
+    url: https://www.city.shibuya.tokyo.jp/
+    status: reachable_public
+  - kind: site_policy
+    url: https://www.city.shibuya.tokyo.jp/guide/website/list/site_policy.html
+    status: reachable_public
+  - kind: sitemap
+    url: https://www.city.shibuya.tokyo.jp/sitemap.xml
+    status: reachable_public
+
+unanswered_legal_questions:
+  - Does building a searchable event index with title/date/URL + link-out satisfy “contact required before republication”, or is explicit permission mandatory?
+  - Are microCMS-hosted images (images.microcms-assets.io) hotlinkable, or must they be excluded?
+  - Prefer Open Data feeds over portal HTML for participatory events?
+
+human_review:
+  reviewed_by: null
+  reviewed_at: null
+  decision: null
+  notes: null

@@ -70,7 +70,13 @@ Stop and ask before continuing when:
 - Real API keys, production DB access, or production deploy are required
 - Tests cannot be executed in the current environment
 
-## 9. Monorepo Ownership Boundaries
+## 9. Environment notes (non-secret)
+
+- Supabase project URL (public): `https://tkbgiirndrzozjyhszmg.supabase.co`
+- Collector local runtime may use Python 3.13 temporarily; target remains **3.12**
+- Flutter scaffolding is deferred until the Flutter SDK is available on PATH
+
+## 10. Monorepo Ownership Boundaries
 
 | Path | Owner boundary |
 | :--- | :--- |

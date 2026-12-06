@@ -1,0 +1,65 @@
+# Phase 0 pilot — PENDING human review. Do NOT activate.
+source_key: hachioji_shi_official_site
+name: Hachioji City Official Website
+tokyo_area_code: Hachioji-shi
+publisher: Hachioji City (八王子市)
+adapter_type: html
+target_url: https://www.city.hachioji.tokyo.jp/
+priority: 100
+permission_status: PENDING
+is_active: false
+crawl_interval_hours: 72  # site pages: 3-day cadence (S-003)
+allowed_fields: []
+
+robots:
+  url: https://www.city.hachioji.tokyo.jp/robots.txt
+  checked_at: "2026-12-06"
+  http_status: 200
+  summary: |
+    Broad Allow: / with Sitemap declared, plus a long Disallow list.
+    Disallows include /mobile/, /kanri/, many /contents/saiyou/* paths,
+    and numerous individual /event/... HTML paths.
+    Collectors MUST skip any URL explicitly Disallowed even if linked from the calendar.
+  notes:
+    - "Sitemap: https://www.city.hachioji.tokyo.jp/sitemap.xml (HTTP 200)"
+    - "Event calendar page returned HTTP 200: https://www.city.hachioji.tokyo.jp/event/event.html"
+
+terms_and_copyright:
+  - title: Copyright (著作権)
+    url: https://www.city.hachioji.tokyo.jp/987/p012154.html
+    summary_for_human_review: |
+      Site documents/images rights generally belong to Hachioji City (some to original authors).
+      Except where copyright law allows, unauthorized use/copy/republication/sale/modification/
+      print distribution is prohibited without city permission.
+  - title: About this site / linking policy
+    url: https://www.city.hachioji.tokyo.jp/987/p012146.html
+    summary_for_human_review: |
+      Linking is generally free if the site is clearly identified as Hachioji official
+      and not framed as part of another site.
+  - title: Open Data license note
+    url: https://www.city.hachioji.tokyo.jp/contents/open/001/p005861.html
+    summary_for_human_review: |
+      Open Data catalog uses CC BY with attribution. Non-catalog website pages follow
+      the general Copyright page, not automatic CC BY.
+
+candidate_endpoints:
+  - kind: site_home
+    url: https://www.city.hachioji.tokyo.jp/
+    status: reachable_public
+  - kind: event_calendar
+    url: https://www.city.hachioji.tokyo.jp/event/event.html
+    status: reachable_public
+  - kind: sitemap
+    url: https://www.city.hachioji.tokyo.jp/sitemap.xml
+    status: reachable_public
+
+unanswered_legal_questions:
+  - Which event detail URLs are Disallowed in robots.txt, and can we rely only on allow-listed listing pages?
+  - Is storing structured event fields from the calendar page permitted without prior written permission?
+  - Prefer Open Data event datasets (if any) over HTML calendar parsing?
+
+human_review:
+  reviewed_by: null
+  reviewed_at: null
+  decision: null
+  notes: null

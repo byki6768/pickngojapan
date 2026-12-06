@@ -2,6 +2,12 @@
 
 The live Supabase project for Pick-N-Go Japan / Tokyo is prepared by the project owner.
 
+## Linked project (Phase 0 — URL only)
+
+- Project URL: `https://tkbgiirndrzozjyhszmg.supabase.co`
+- Do **not** commit anon keys, service-role keys, or DB passwords.
+- Copy `supabase/.env.example` → `supabase/.env` locally before Phase 1 CLI work.
+
 This folder will hold:
 
 - `migrations/` — schema, PostGIS, RLS, `get_events_within_radius`, pg_cron jobs

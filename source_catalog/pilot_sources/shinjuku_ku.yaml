@@ -1,0 +1,57 @@
+# Phase 0 pilot — PENDING human review. Do NOT activate.
+source_key: shinjuku_ku_official_site
+name: Shinjuku City Official Website
+tokyo_area_code: Shinjuku-ku
+publisher: Shinjuku City (新宿区)
+adapter_type: html
+target_url: https://www.city.shinjuku.lg.jp/
+priority: 100
+permission_status: PENDING
+is_active: false
+crawl_interval_hours: 72  # site pages: 3-day cadence (S-003)
+allowed_fields: []  # unset until human approval
+
+robots:
+  url: https://www.city.shinjuku.lg.jp/robots.txt
+  checked_at: "2026-12-06"
+  http_status: 200
+  summary: |
+    User-agent: * Disallow /koujisoutatsu/ and /kokuji/; Allow: /
+    No Crawl-delay declared. Default collector min interval 1.5s still applies.
+  notes:
+    - Sitemap at /sitemap.xml returned HTTP 404 on 2026-12-06 HEAD check.
+
+terms_and_copyright:
+  - title: About this homepage (copyright section)
+    url: https://www.city.shinjuku.lg.jp/kusei/about.html
+    summary_for_human_review: |
+      Site content copyright belongs to Shinjuku City (some images to original authors).
+      Unauthorized use/republication/secondary use is prohibited.
+      Personal non-commercial reproduction/download is described as allowed.
+      Uses beyond private use/citation require prior inquiry to the responsible division
+      or 区政情報課. Agent must NOT treat this as crawl/republish approval.
+  - title: Shinjuku Open Data Terms of Use (PDF)
+    url: https://www.city.shinjuku.lg.jp/content/000199400.pdf
+    summary_for_human_review: |
+      Applies to the Open Data portal contents (CC BY compatible), NOT automatically
+      to the entire municipal website HTML. Keep open-data vs website policies separate.
+
+candidate_endpoints:
+  - kind: site_home
+    url: https://www.city.shinjuku.lg.jp/
+    status: reachable_public
+  - kind: about_policy
+    url: https://www.city.shinjuku.lg.jp/kusei/about.html
+    status: reachable_public
+
+unanswered_legal_questions:
+  - Does event listing HTML on the main site fall under the general copyright ban on secondary use, or is linking + short factual citation enough for our non-profit index?
+  - Is prior written permission required before storing title/date/venue fields extracted from HTML?
+  - Are official images allowed only as hotlinks, or is any caching prohibited?
+  - Should open-data catalog datasets be preferred over HTML scraping for Shinjuku events?
+
+human_review:
+  reviewed_by: null
+  reviewed_at: null
+  decision: null  # APPROVED | RESTRICTED | BLOCKED
+  notes: null
