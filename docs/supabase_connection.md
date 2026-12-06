@@ -1,35 +1,36 @@
-# Supabase Connection Status (Phase 3)
+# Supabase Connection Status (Phase 3+)
 
-## Target project (from owner)
+## Linked project
 
-- Project URL: `https://tkbgiirndrzozjyhszmg.supabase.co`
-- Project ref: `tkbgiirndrzozjyhszmg`
-- Mode: **db_files_only** (migrations are in repo; remote apply deferred unless owner requests)
+| Field | Value |
+| :--- | :--- |
+| Name | `pickngojapan` |
+| Ref | `tkbgiirndrzozjyhszmg` |
+| URL | `https://tkbgiirndrzozjyhszmg.supabase.co` |
+| Org | `HS Project` (`gucipmizyflcfwonjbwn`) |
+| Region | `ap-northeast-2` |
+| Status | `ACTIVE_HEALTHY` |
+| DB | Postgres 17 |
 
-## Connection attempt result (2026-12-06)
+## Verified via MCP (2026-12-06)
 
-Cursor Supabase MCP is authenticated to organization **`byki0304`** and can see:
+- `list_projects` includes `pickngojapan`
+- `list_tables` → **empty** (migrations not applied yet)
+- `list_migrations` → **empty**
+- Publishable/anon keys retrieved and stored in local `supabase/.env` (gitignored)
 
-| Project | Ref | Region |
-| :--- | :--- | :--- |
-| removebg | `nouwdwoxibvjquiusgej` | eu-west-1 |
-| byki0304's Project | `dwywogfnywoogqmsdlmr` | ap-southeast-1 |
+## Local wiring
 
-`get_project(tkbgiirndrzozjyhszmg)` returned **permission denied**.  
-CLI `supabase projects list` also lacks an access token in this shell.
+- Flutter default URL: `https://tkbgiirndrzozjyhszmg.supabase.co`
+- Repo migrations ready under `supabase/migrations/` (Phase 1–2)
+- Seed ready: `supabase/seed/01_tokyo_areas.sql`
 
-## What was wired locally
+## Next (needs explicit approval)
 
-- Flutter apps default `SUPABASE_URL` → `https://tkbgiirndrzozjyhszmg.supabase.co`
-- `supabase/config.toml` `project_id` → `tkbgiirndrzozjyhszmg`
-- Anon/service-role keys are **not** committed; pass via `--dart-define` / local `.env`
+Previous mode was `db_files_only`. To apply schema remotely:
 
-## Owner actions required to finish connection
+```text
+apply_migrations_now
+```
 
-Choose one:
-
-1. **Re-auth MCP / CLI** with the Supabase account that owns `tkbgiirndrzozjyhszmg`, then ask the agent to link + (optionally) apply migrations.
-2. **Invite `byki0304`** to that project with sufficient permissions, then retry.
-3. **Create a new Pick-N-Go project** under org `byki0304` (confirm cost first) and switch the repo URL.
-
-Until then, apps can show the URL but cannot query tables.
+That will run Phase 1–2 SQL + seed via MCP (`apply_migration` / SQL) without activating crawl sources.

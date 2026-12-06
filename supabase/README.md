@@ -2,11 +2,13 @@
 
 The live Supabase project for Pick-N-Go Japan / Tokyo is prepared by the project owner.
 
-## Linked project (Phase 0 — URL only)
+## Linked project
 
+- Name: `pickngojapan`
 - Project URL: `https://tkbgiirndrzozjyhszmg.supabase.co`
-- Do **not** commit anon keys, service-role keys, or DB passwords.
-- Copy `supabase/.env.example` → `supabase/.env` locally before Phase 1 CLI work.
+- Org: `HS Project` · Region: `ap-northeast-2` · Status: `ACTIVE_HEALTHY`
+- Local secrets: `supabase/.env` (gitignored). Never commit anon/service-role keys.
+- Remote tables/migrations were empty as of last MCP check — apply repo migrations only after explicit approval.
 
 This folder will hold:
 
