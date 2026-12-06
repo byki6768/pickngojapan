@@ -182,19 +182,25 @@ ON CONFLICT (event_id, source_id) DO UPDATE SET
             result.canonical_events, source_id=source_id
         )
         status = "SUCCESS" if not upsert.errors else "PARTIAL"
-        store.write_crawl_log(
-            source_id=source_id,
-            status=status,
-            fetched_count=result.parsed,
-            inserted_count=upsert.inserted_or_updated,
-            merged_count=result.canonical,
-            error_message="; ".join(upsert.errors) or None,
-            duration_ms=elapsed_ms,
-        )
+        try:
+            store.write_crawl_log(
+                source_id=source_id,
+                status=status,
+                fetched_count=result.parsed,
+                inserted_count=upsert.inserted_or_updated,
+                merged_count=result.canonical,
+                error_message="; ".join(upsert.errors) or None,
+                duration_ms=elapsed_ms,
+            )
+        except Exception as exc:  # noqa: BLE001 — logging must not hide upsert result
+            print(f"WARN crawl_logs write failed: {exc}")
         print(
             f"upserted={upsert.inserted_or_updated} links={upsert.source_links} "
             f"errors={len(upsert.errors)}"
         )
+        if upsert.errors:
+            for err in upsert.errors[:5]:
+                print(f"  upsert error: {err}")
         return 1 if upsert.errors else 0
 
     print("EventStore not configured (no service-role); skipped live upsert")
