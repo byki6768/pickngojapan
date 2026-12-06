@@ -10,6 +10,7 @@ import 'models/tokyo_area.dart';
 import 'screens/area_picker_screen.dart';
 import 'screens/auth_screen.dart';
 import 'screens/event_list_screen.dart';
+import 'screens/route_planner_screen.dart';
 import 'services/area_service.dart';
 import 'services/auth_service.dart';
 import 'services/event_service.dart';
@@ -156,8 +157,17 @@ class _PickNGoTokyoAppState extends State<PickNGoTokyoApp> {
                         onGoToAnotherCity: () =>
                             setState(() => _step = _AppStep.areaPicker),
                         onPlanVisitSchedule: () {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(content: Text(t('routePlannerSoon'))),
+                          Navigator.of(context).push(
+                            MaterialPageRoute<void>(
+                              builder: (_) => RoutePlannerScreen(
+                                t: t,
+                                localeCode: _localeCode,
+                                area: _selectedArea!,
+                                initialStart: _startDate!,
+                                initialEnd: _endDate!,
+                                eventService: _eventService,
+                              ),
+                            ),
                           );
                         },
                       );
