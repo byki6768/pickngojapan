@@ -15,22 +15,28 @@
 ## Verified via MCP (2026-12-06)
 
 - `list_projects` includes `pickngojapan`
-- `list_tables` → **empty** (migrations not applied yet)
-- `list_migrations` → **empty**
-- Publishable/anon keys retrieved and stored in local `supabase/.env` (gitignored)
+- Publishable/anon keys stored in local `supabase/.env` (gitignored)
+- **Remote schema applied** (`apply_migrations_now`)
+
+### Applied remote state
+
+| Object | Status |
+| :--- | :--- |
+| Migrations | `phase1_core_registry`, `phase2_events_and_rpc`, `phase2_pg_cron_lifecycle` |
+| `tokyo_areas` | **49 rows** (23 wards + 26 cities), RLS on |
+| `crawl_sources` / `crawl_logs` | created, 0 rows, RLS on |
+| `events` / `event_sources` | created, 0 rows, RLS on |
+| `app_users` / `saved_routes` | created, 0 rows, RLS on |
+| RPC | `get_events_within_radius` (default 10km) |
+| pg_cron | `cleanup-expired-events-3days`, `cleanup-guest-data-72hours`, `cleanup-old-crawl-logs` (active) |
 
 ## Local wiring
 
 - Flutter default URL: `https://tkbgiirndrzozjyhszmg.supabase.co`
-- Repo migrations ready under `supabase/migrations/` (Phase 1–2)
-- Seed ready: `supabase/seed/01_tokyo_areas.sql`
+- Repo migrations under `supabase/migrations/`
+- Seed file: `supabase/seed/01_tokyo_areas.sql` (already applied remotely)
 
-## Next (needs explicit approval)
+## Still not done (by design)
 
-Previous mode was `db_files_only`. To apply schema remotely:
-
-```text
-apply_migrations_now
-```
-
-That will run Phase 1–2 SQL + seed via MCP (`apply_migration` / SQL) without activating crawl sources.
+- No crawl sources APPROVED/activated
+- No production event load yet
