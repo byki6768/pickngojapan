@@ -1,30 +1,20 @@
 # Pick-N-Go Tokyo — Mobile / Web (Flutter)
 
-Bootstrap placeholder. Flutter SDK was still installing / not on PATH during Phase 0
-(`flutter_installing`). Re-run scaffolding when `flutter --version` succeeds.
+Package: `pickngo_tokyo`  
+Default UI locale: **Japanese (`ja`)** with live EN/KO toggle.
 
-When Flutter stable is available:
+## Run
 
 ```powershell
-# From apps/mobile (after flutter create . --project-name pickngo_tokyo --org com.pickngo.tokyo)
+$env:Path = "C:\dev\flutter\bin;" + $env:Path
+cd apps/mobile
 flutter pub get
+flutter test
 flutter run -d chrome
 ```
 
-## Planned layout
+## Notes
 
-```text
-lib/
-  models/
-  screens/     # AuthScreen, AreaPickerScreen, EventListScreen, RoutePlannerScreen, SystemStatusScreen
-  services/
-  widgets/
-  theme/app_tokens.dart
-assets/l10n/
-  ja.json      # default locale
-  en.json
-  ko.json
-```
-
-Default UI locale: **Japanese (`ja`)** with real-time EN/KO toggles on every screen.
-Maps: `flutter_map` (OSM) + `url_launcher` Google Maps URL schemes.
+- Phase 1 ships scaffold + l10n bootstrap only.
+- Core screens (`AuthScreen`, `AreaPickerScreen`, …) arrive in Phase 4.
+- Never put `SUPABASE_SERVICE_ROLE_KEY` or `GEMINI_API_KEY` in this client.

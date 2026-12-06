@@ -1,0 +1,1 @@
+# Intentionally empty body; tests simulate HTTP 403.

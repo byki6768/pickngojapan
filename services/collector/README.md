@@ -2,8 +2,10 @@
 
 Python 3.12 collection service for Pick-N-Go Japan.
 
-Bootstrap status: package skeleton + health checks only.
-Full connectors (`compliance.py`, `deduplicator.py`, adapters) arrive in Phase 1.
+Phase 1 status: `RobotsComplianceChecker`, connector interface, and
+RSS / JSON-LD / HTML adapters (fixture-first). Live fetches stay disabled
+until a human sets `permission_status=APPROVED` and `is_active=true`.
+`deduplicator.py` full merge logic remains Phase 2.
 
 ## Local setup
 

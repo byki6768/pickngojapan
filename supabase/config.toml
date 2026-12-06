@@ -1,0 +1,14 @@
+# Minimal Supabase CLI project config (Phase 1).
+# Remote apply is intentionally deferred (db_files_only).
+
+project_id = "tkbgiirndrzozjyhszmg"
+
+[api]
+enabled = true
+
+[db]
+major_version = 15
+
+[db.seed]
+enabled = true
+sql_paths = ["./seed/*.sql"]

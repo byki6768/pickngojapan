@@ -1,12 +1,20 @@
 # Pick-N-Go Japan — Admin Console (Flutter)
 
-Bootstrap placeholder for the Source Management Admin Console.
+Package: `pickngo_admin`  
+Default UI locale: **Japanese (`ja`)** with live EN/KO toggle.
 
-Flutter SDK was not installed during bootstrap. Create the Flutter project locally once Flutter is available, then implement:
+## Run
 
-- System status dashboard (`crawl_logs` visibility)
-- 8-step Source Onboarding Wizard
-- Source Coverage Map / Performance Analytics (later phases)
+```powershell
+$env:Path = "C:\dev\flutter\bin;" + $env:Path
+cd apps/admin
+flutter pub get
+flutter test
+flutter run -d chrome
+```
 
-Default UI locale: Japanese (`ja`) with EN/KO toggles.
-Never embed `SUPABASE_SERVICE_ROLE_KEY` in the client bundle.
+## Notes
+
+- Phase 1 scaffold only.
+- Source Onboarding Wizard arrives in Phase 3.
+- Do not embed service-role keys in the client bundle.

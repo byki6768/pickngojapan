@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Sample Tokyo Events</title>
+    <link>https://example.com/events</link>
+    <item>
+      <title>渋谷フードフェス</title>
+      <link>https://example.com/events/shibuya-food-fest</link>
+      <description>参加型グルメイベント</description>
+      <pubDate>Mon, 08 Dec 2025 10:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>新宿アート展</title>
+      <link>https://example.com/events/shinjuku-art</link>
+      <description>美術館展示</description>
+      <pubDate>Tue, 09 Dec 2025 11:00:00 +0900</pubDate>
+    </item>
+  </channel>
+</rss>
