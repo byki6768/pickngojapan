@@ -1,0 +1,2 @@
+*.sh text eol=lf
+scripts/vercel_build_flutter_web.sh text eol=lf
