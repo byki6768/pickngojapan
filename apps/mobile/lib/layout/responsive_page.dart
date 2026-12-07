@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 
 import '../theme/app_tokens.dart';
@@ -37,17 +38,57 @@ class ResponsivePage extends StatelessWidget {
           AppLayoutKind.mobilePortrait => const EdgeInsets.all(AppTokens.spaceMd),
         };
 
-    final content = Align(
-      alignment: Alignment.topCenter,
-      child: ConstrainedBox(
-        constraints: BoxConstraints(maxWidth: maxWidth),
-        child: Padding(padding: resolvedPadding, child: child),
+    if (!scrollable) {
+      return Align(
+        alignment: Alignment.topCenter,
+        child: ConstrainedBox(
+          constraints: BoxConstraints(maxWidth: maxWidth),
+          child: Padding(padding: resolvedPadding, child: child),
+        ),
+      );
+    }
+
+    // Do not wrap scroll children in Expand-seeking Align — on unbounded
+    // height that breaks scroll extent on Flutter web.
+    return ScrollConfiguration(
+      behavior: const _AppScrollBehavior(),
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          return Scrollbar(
+            thumbVisibility: true,
+            child: SingleChildScrollView(
+              primary: true,
+              physics: const AlwaysScrollableScrollPhysics(),
+              padding: resolvedPadding,
+              child: Align(
+                alignment: Alignment.topCenter,
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(
+                    maxWidth: maxWidth.isFinite ? maxWidth : constraints.maxWidth,
+                    minWidth: 0,
+                  ),
+                  child: child,
+                ),
+              ),
+            ),
+          );
+        },
       ),
     );
-
-    if (!scrollable) return content;
-    return SingleChildScrollView(child: content);
   }
+}
+
+/// Mouse / trackpad wheel scrolling for Flutter web & desktop.
+class _AppScrollBehavior extends MaterialScrollBehavior {
+  const _AppScrollBehavior();
+
+  @override
+  Set<PointerDeviceKind> get dragDevices => {
+        PointerDeviceKind.touch,
+        PointerDeviceKind.mouse,
+        PointerDeviceKind.trackpad,
+        PointerDeviceKind.stylus,
+      };
 }
 
 /// Two-column body for desktop / landscape; stacked for portrait.

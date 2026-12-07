@@ -67,12 +67,8 @@ class _AreaPickerScreenState extends State<AreaPickerScreen> {
   late bool _leaveAreaToAi;
   late bool _leaveInterestToAi;
   final _interestController = TextEditingController();
-  final _areaScrollController = ScrollController();
   final Set<String> _uxBuckets = {};
   bool _didAutoSubmit = false;
-
-  /// Material desktop default scrollbar thickness is 8; show 2× for the area list.
-  static const double _areaScrollbarThickness = 16;
 
   static const List<AreaPickerScope> _scopeChips = [
     AreaPickerScope.all,
@@ -112,7 +108,6 @@ class _AreaPickerScreenState extends State<AreaPickerScreen> {
   @override
   void dispose() {
     _interestController.dispose();
-    _areaScrollController.dispose();
     super.dispose();
   }
 
@@ -438,7 +433,7 @@ class _AreaPickerScreenState extends State<AreaPickerScreen> {
     ];
   }
 
-  Widget _pillGroupsPane(List<TokyoArea> areas, Map<String, int> counts) {
+  List<Widget> _pillGroupChildren(List<TokyoArea> areas, Map<String, int> counts) {
     final pills = _pillsForScope(areas);
     final groups = _groupsForPills(pills);
     final children = <Widget>[];
@@ -482,50 +477,28 @@ class _AreaPickerScreenState extends State<AreaPickerScreen> {
         ),
       );
     }
+    return children;
+  }
 
+  /// City pills participate in the parent page scroll (no nested ListView).
+  Widget _pillGroupsInPageFlow(List<TokyoArea> areas, Map<String, int> counts) {
     return DecoratedBox(
       decoration: BoxDecoration(
         color: AppTokens.surface,
         border: Border.all(color: const Color(0xFF9AA6AD)),
         borderRadius: BorderRadius.circular(8),
       ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Expanded(
-            child: ScrollConfiguration(
-              behavior:
-                  ScrollConfiguration.of(context).copyWith(scrollbars: false),
-              child: ListView(
-                controller: _areaScrollController,
-                primary: false,
-                padding: const EdgeInsets.fromLTRB(10, 4, 10, 12),
-                physics: const AlwaysScrollableScrollPhysics(),
-                children: children,
-              ),
-            ),
-          ),
-          Material(
-            color: const Color(0xFFD7DEE2),
-            child: SizedBox(
-              width: _areaScrollbarThickness,
-              child: _AreaListScrollRail(
-                controller: _areaScrollController,
-                thickness: _areaScrollbarThickness,
-              ),
-            ),
-          ),
-        ],
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(10, 4, 10, 12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: _pillGroupChildren(areas, counts),
+        ),
       ),
     );
   }
 
-  Widget _whenWhere(
-    List<TokyoArea> areas,
-    Map<String, int> counts, {
-    required bool expandList,
-  }) {
-    final list = !_leaveAreaToAi ? _pillGroupsPane(areas, counts) : null;
+  Widget _whenWhere(List<TokyoArea> areas, Map<String, int> counts) {
     final pinnedTop = <Widget>[
       Text(widget.t('stepExplore'), style: Theme.of(context).textTheme.titleLarge),
       const SizedBox(height: AppTokens.spaceXs),
@@ -547,18 +520,15 @@ class _AreaPickerScreenState extends State<AreaPickerScreen> {
           ]
         : const <Widget>[];
 
-    // Document flow only (no Expanded). Parent page scrolls so search +
-    // city list stay reachable below clear-selection on short viewports.
-    final listHeight = expandList ? 480.0 : 320.0;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         ...pinnedTop,
         ...whereChrome,
         ...search,
-        if (list != null) ...[
+        if (!_leaveAreaToAi) ...[
           const SizedBox(height: AppTokens.spaceXs),
-          SizedBox(height: listHeight, child: list),
+          _pillGroupsInPageFlow(areas, counts),
         ],
       ],
     );
@@ -681,7 +651,7 @@ class _AreaPickerScreenState extends State<AreaPickerScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                _whenWhere(areas, counts, expandList: false),
+                _whenWhere(areas, counts),
                 const SizedBox(height: AppTokens.spaceMd),
                 _what(pinButtonBottom: false, onPick: onPick),
               ],
@@ -695,7 +665,7 @@ class _AreaPickerScreenState extends State<AreaPickerScreen> {
             children: [
               Expanded(
                 flex: kind == AppLayoutKind.desktop ? 58 : 55,
-                child: _whenWhere(areas, counts, expandList: true),
+                child: _whenWhere(areas, counts),
               ),
               const SizedBox(width: AppTokens.spaceLg),
               Expanded(
@@ -729,115 +699,4 @@ class _AreaPickerData {
 
   final List<TokyoArea> areas;
   final Map<String, int> eventCounts;
-}
-
-/// Always-visible vertical scroll rail for the area pill list (Flutter web safe).
-class _AreaListScrollRail extends StatefulWidget {
-  const _AreaListScrollRail({
-    required this.controller,
-    required this.thickness,
-  });
-
-  final ScrollController controller;
-  final double thickness;
-
-  @override
-  State<_AreaListScrollRail> createState() => _AreaListScrollRailState();
-}
-
-class _AreaListScrollRailState extends State<_AreaListScrollRail> {
-  @override
-  void initState() {
-    super.initState();
-    widget.controller.addListener(_onScroll);
-  }
-
-  @override
-  void didUpdateWidget(covariant _AreaListScrollRail oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (oldWidget.controller != widget.controller) {
-      oldWidget.controller.removeListener(_onScroll);
-      widget.controller.addListener(_onScroll);
-    }
-  }
-
-  @override
-  void dispose() {
-    widget.controller.removeListener(_onScroll);
-    super.dispose();
-  }
-
-  void _onScroll() {
-    if (mounted) setState(() {});
-  }
-
-  void _jumpTo(Offset local, double trackHeight) {
-    final c = widget.controller;
-    if (!c.hasClients || trackHeight <= 0) return;
-    final position = c.position;
-    final max = position.maxScrollExtent;
-    if (max <= 0) return;
-    final metrics = position;
-    final viewport = metrics.viewportDimension;
-    final content = max + viewport;
-    final thumbHeight =
-        (viewport / content * trackHeight).clamp(48.0, trackHeight);
-    final travel = trackHeight - thumbHeight;
-    if (travel <= 0) return;
-    final y = (local.dy - thumbHeight / 2).clamp(0.0, travel);
-    c.jumpTo(max * (y / travel));
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final trackHeight = constraints.maxHeight;
-        final c = widget.controller;
-        var thumbTop = 0.0;
-        var thumbHeight = trackHeight;
-        if (c.hasClients && trackHeight > 0) {
-          final position = c.position;
-          final max = position.maxScrollExtent;
-          final viewport = position.viewportDimension;
-          final content = max + viewport;
-          if (content > 0 && max > 0) {
-            thumbHeight =
-                (viewport / content * trackHeight).clamp(48.0, trackHeight);
-            final travel = trackHeight - thumbHeight;
-            thumbTop = travel <= 0 ? 0.0 : (position.pixels / max) * travel;
-          }
-        }
-
-        return GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTapDown: (d) => _jumpTo(d.localPosition, trackHeight),
-          onVerticalDragUpdate: (d) => _jumpTo(d.localPosition, trackHeight),
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              color: const Color(0xFFD7DEE2),
-              borderRadius: BorderRadius.circular(8),
-              border: Border.all(color: const Color(0xFF9AA6AD)),
-            ),
-            child: Stack(
-              children: [
-                Positioned(
-                  top: thumbTop,
-                  left: 1,
-                  right: 1,
-                  height: thumbHeight,
-                  child: const DecoratedBox(
-                    decoration: BoxDecoration(
-                      color: AppTokens.primary,
-                      borderRadius: BorderRadius.all(Radius.circular(7)),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        );
-      },
-    );
-  }
 }
