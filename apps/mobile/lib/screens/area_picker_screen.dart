@@ -547,24 +547,9 @@ class _AreaPickerScreenState extends State<AreaPickerScreen> {
           ]
         : const <Widget>[];
 
-    // Keep where-chrome (incl. clear selection) + search in normal document
-    // flow; only the city pill pane scrolls in the remaining space. Avoids
-    // overlapping Flexible/ListView stacking on desktop/web.
-    if (expandList) {
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          ...pinnedTop,
-          ...whereChrome,
-          ...search,
-          if (list != null) ...[
-            const SizedBox(height: AppTokens.spaceXs),
-            Expanded(child: list),
-          ],
-        ],
-      );
-    }
-
+    // Document flow only (no Expanded). Parent page scrolls so search +
+    // city list stay reachable below clear-selection on short viewports.
+    final listHeight = expandList ? 480.0 : 320.0;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -573,7 +558,7 @@ class _AreaPickerScreenState extends State<AreaPickerScreen> {
         ...search,
         if (list != null) ...[
           const SizedBox(height: AppTokens.spaceXs),
-          SizedBox(height: 320, child: list),
+          SizedBox(height: listHeight, child: list),
         ],
       ],
     );
@@ -687,6 +672,10 @@ class _AreaPickerScreenState extends State<AreaPickerScreen> {
 
         final kind = AppBreakpoints.ofContext(context);
 
+        final onPick = () => _submit(areas, counts);
+
+        // Always use a scrollable page. A stretched Row+Expanded locked the
+        // body to the viewport and hid the city list below the fold.
         if (kind == AppLayoutKind.mobilePortrait) {
           return ResponsivePage(
             child: Column(
@@ -694,18 +683,15 @@ class _AreaPickerScreenState extends State<AreaPickerScreen> {
               children: [
                 _whenWhere(areas, counts, expandList: false),
                 const SizedBox(height: AppTokens.spaceMd),
-                _what(pinButtonBottom: false, onPick: () => _submit(areas, counts)),
+                _what(pinButtonBottom: false, onPick: onPick),
               ],
             ),
           );
         }
 
-        return Padding(
-          padding: EdgeInsets.all(
-            kind == AppLayoutKind.desktop ? AppTokens.spaceLg : AppTokens.spaceMd,
-          ),
+        return ResponsivePage(
           child: Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Expanded(
                 flex: kind == AppLayoutKind.desktop ? 58 : 55,
@@ -714,10 +700,7 @@ class _AreaPickerScreenState extends State<AreaPickerScreen> {
               const SizedBox(width: AppTokens.spaceLg),
               Expanded(
                 flex: kind == AppLayoutKind.desktop ? 42 : 45,
-                child: _what(
-                  pinButtonBottom: true,
-                  onPick: () => _submit(areas, counts),
-                ),
+                child: _what(pinButtonBottom: false, onPick: onPick),
               ),
             ],
           ),
