@@ -42,22 +42,27 @@ jobs:
           import json, os, pathlib, urllib.request
           path = pathlib.Path("../../tmp/source_id_map.json")
           path.parent.mkdir(parents=True, exist_ok=True)
+          id_map = {}
           raw = os.environ.get("CRAWL_SOURCE_ID_MAP_JSON", "").strip()
           if raw:
-              path.write_text(raw, encoding="utf-8")
-              print("using secret map")
-          else:
-              url = os.environ["SUPABASE_URL"].rstrip("/")
-              key = os.environ["SUPABASE_SERVICE_ROLE_KEY"]
-              req = urllib.request.Request(
-                  f"{url}/rest/v1/crawl_sources?select=source_key,id&source_key=eq.gemini_tokyo_daily_discovery",
-                  headers={"apikey": key, "Authorization": f"Bearer {key}"},
-              )
-              with urllib.request.urlopen(req, timeout=30) as resp:
-                  rows = json.loads(resp.read().decode())
-              id_map = {r["source_key"]: r["id"] for r in rows}
-              path.write_text(json.dumps(id_map), encoding="utf-8")
-              print("mapped", id_map)
+              id_map.update(json.loads(raw))
+              print("loaded secret map keys=", sorted(id_map))
+          # Always ensure gemini_tokyo_daily_discovery is present (secret map may be older).
+          url = os.environ["SUPABASE_URL"].rstrip("/")
+          key = os.environ["SUPABASE_SERVICE_ROLE_KEY"]
+          req = urllib.request.Request(
+              f"{url}/rest/v1/crawl_sources?select=source_key,id"
+              f"&source_key=eq.gemini_tokyo_daily_discovery",
+              headers={"apikey": key, "Authorization": f"Bearer {key}"},
+          )
+          with urllib.request.urlopen(req, timeout=30) as resp:
+              rows = json.loads(resp.read().decode())
+          for row in rows:
+              id_map[row["source_key"]] = row["id"]
+          if "gemini_tokyo_daily_discovery" not in id_map:
+              raise SystemExit("gemini_tokyo_daily_discovery missing in crawl_sources")
+          path.write_text(json.dumps(id_map), encoding="utf-8")
+          print("gemini_id_present", bool(id_map.get("gemini_tokyo_daily_discovery")))
           PY
 
       - name: Run Gemini daily discovery

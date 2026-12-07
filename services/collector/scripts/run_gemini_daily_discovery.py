@@ -88,6 +88,21 @@ def main() -> int:
     if not source_id and args.source_id_map:
         id_map = json.loads(Path(args.source_id_map).read_text(encoding="utf-8"))
         source_id = id_map.get(SOURCE_KEY, "")
+    if not source_id:
+        # Fallback: resolve from Supabase crawl_sources by source_key.
+        store_probe = EventStore()
+        if store_probe.is_configured():
+            try:
+                rows = store_probe._request(  # noqa: SLF001 — intentional server helper
+                    "GET",
+                    f"/rest/v1/crawl_sources?select=id&source_key=eq.{SOURCE_KEY}&limit=1",
+                    None,
+                )
+                if isinstance(rows, list) and rows:
+                    source_id = str(rows[0]["id"])
+                    print(f"resolved source_id from DB: {source_id}")
+            except Exception as exc:  # noqa: BLE001
+                print(f"WARN could not resolve source_id from DB: {exc}")
 
     started = time.monotonic()
     discoverer = GeminiDailyDiscoverer(caps=caps)
