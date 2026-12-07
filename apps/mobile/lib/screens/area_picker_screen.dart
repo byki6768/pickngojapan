@@ -547,27 +547,19 @@ class _AreaPickerScreenState extends State<AreaPickerScreen> {
           ]
         : const <Widget>[];
 
+    // Keep where-chrome (incl. clear selection) + search in normal document
+    // flow; only the city pill pane scrolls in the remaining space. Avoids
+    // overlapping Flexible/ListView stacking on desktop/web.
     if (expandList) {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           ...pinnedTop,
-          Flexible(
-            flex: 2,
-            child: ScrollConfiguration(
-              behavior:
-                  ScrollConfiguration.of(context).copyWith(scrollbars: false),
-              child: ListView(
-                padding: EdgeInsets.zero,
-                primary: false,
-                children: whereChrome,
-              ),
-            ),
-          ),
+          ...whereChrome,
           ...search,
           if (list != null) ...[
             const SizedBox(height: AppTokens.spaceXs),
-            Flexible(flex: 5, child: list),
+            Expanded(child: list),
           ],
         ],
       );
