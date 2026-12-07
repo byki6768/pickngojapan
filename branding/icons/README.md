@@ -22,6 +22,8 @@ Run from repo root (requires Pillow):
 python scripts/apply_brand_icons.py
 ```
 
-- Mobile master → `apps/mobile/android/.../mipmap-*/ic_launcher.png` + `apps/mobile/ios/.../AppIcon.appiconset/`
+- Mobile master → Android legacy + adaptive (`mipmap-*`, `mipmap-anydpi-v26`) + iOS `AppIcon.appiconset`
 - Desktop master → `apps/mobile/web/icons/` + `favicon.png` (PWA / browser install)
 - Safari home-screen also uses `apps/mobile/web/icons/apple-touch-icon.png` (from mobile master, 180px)
+
+After regenerating Android icons, uninstall the old app then `flutter clean && flutter run` (hot reload does not update launcher icons).

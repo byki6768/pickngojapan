@@ -1,7 +1,7 @@
 name: pickngo_tokyo
 description: Pick-N-Go Tokyo end-user Flutter app (ja default, en/ko toggles).
 publish_to: "none"
-version: 0.1.0+1
+version: 0.1.0+2
 
 environment:
   sdk: ^3.14.0
