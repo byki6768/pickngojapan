@@ -13,6 +13,7 @@ import '../services/event_service.dart';
 import '../services/route_planner_service.dart';
 import '../services/user_data_service.dart';
 import '../theme/app_tokens.dart';
+import '../widgets/app_date_range_picker.dart';
 import '../widgets/app_hud_actions.dart';
 import '../widgets/hybrid_event_map.dart';
 import '../widgets/language_menu.dart';
@@ -270,7 +271,7 @@ class _RoutePlannerScreenState extends State<RoutePlannerScreen> {
           onPressed: _busy
               ? null
               : () async {
-                  final picked = await showDateRangePicker(
+                  final picked = await showAppDateRangePicker(
                     context: context,
                     firstDate: DateTime.now(),
                     lastDate: DateTime.now().add(const Duration(days: 365)),

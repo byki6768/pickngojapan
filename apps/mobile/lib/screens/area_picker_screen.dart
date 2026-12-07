@@ -6,6 +6,7 @@ import '../models/event_taxonomy.dart';
 import '../models/tokyo_area.dart';
 import '../services/area_service.dart';
 import '../theme/app_tokens.dart';
+import '../widgets/app_date_range_picker.dart';
 import '../widgets/yellow_outline_field.dart';
 
 class AreaPickerResult {
@@ -314,7 +315,7 @@ class _AreaPickerScreenState extends State<AreaPickerScreen> {
         child: InkWell(
           borderRadius: BorderRadius.circular(AppTokens.radiusMd),
           onTap: () async {
-            final picked = await showDateRangePicker(
+            final picked = await showAppDateRangePicker(
               context: context,
               firstDate: DateTime.now(),
               lastDate: DateTime.now().add(const Duration(days: 365)),
