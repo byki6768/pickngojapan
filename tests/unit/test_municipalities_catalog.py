@@ -1,4 +1,4 @@
-"""Phase 0: Tokyo 49-area municipalities catalog invariants."""
+"""Kanto-4 municipalities catalog invariants (ADR-009)."""
 
 from __future__ import annotations
 
@@ -7,14 +7,16 @@ from pathlib import Path
 
 from pickngo_collector.health import (
     EXPECTED_CITY_COUNT,
+    EXPECTED_PICKER_VISIBLE_COUNTS,
+    EXPECTED_PREFECTURE_COUNTS,
     EXPECTED_TOKYO_AREA_COUNT,
     EXPECTED_WARD_COUNT,
     municipalities_csv_path,
 )
 
-# Tokyo mainland bounding box from docs/02
-LAT_MIN, LAT_MAX = 35.50, 35.90
-LNG_MIN, LNG_MAX = 138.90, 139.95
+# Greater Tokyo / Kanto-4 mainland bounding box (approx.).
+LAT_MIN, LAT_MAX = 34.90, 36.40
+LNG_MIN, LNG_MAX = 138.70, 140.95
 
 REQUIRED_COLUMNS = {
     "code",
@@ -24,6 +26,9 @@ REQUIRED_COLUMNS = {
     "name_ko",
     "latitude",
     "longitude",
+    "prefecture_code",
+    "population",
+    "picker_visible",
 }
 
 
@@ -37,14 +42,14 @@ def _load_rows() -> list[dict[str, str]]:
         return list(reader)
 
 
-def test_catalog_has_exactly_49_unique_codes() -> None:
+def test_catalog_has_exactly_145_unique_codes() -> None:
     rows = _load_rows()
     codes = [row["code"] for row in rows]
     assert len(codes) == EXPECTED_TOKYO_AREA_COUNT
     assert len(set(codes)) == EXPECTED_TOKYO_AREA_COUNT
 
 
-def test_catalog_split_is_23_wards_and_26_cities() -> None:
+def test_catalog_split_is_23_wards_and_122_cities() -> None:
     rows = _load_rows()
     wards = [r for r in rows if r["area_type"] == "ward"]
     cities = [r for r in rows if r["area_type"] == "city"]
@@ -52,14 +57,35 @@ def test_catalog_split_is_23_wards_and_26_cities() -> None:
     assert len(cities) == EXPECTED_CITY_COUNT
     assert all(r["code"].endswith("-ku") for r in wards)
     assert all(r["code"].endswith("-shi") for r in cities)
+    assert all(r["prefecture_code"] == "TOKYO" for r in wards)
+
+
+def test_prefecture_and_picker_visible_counts() -> None:
+    rows = _load_rows()
+    by_pref: dict[str, int] = {}
+    visible: dict[str, int] = {}
+    for row in rows:
+        pref = row["prefecture_code"]
+        by_pref[pref] = by_pref.get(pref, 0) + 1
+        if row["picker_visible"].strip().lower() == "true":
+            visible[pref] = visible.get(pref, 0) + 1
+    assert by_pref == EXPECTED_PREFECTURE_COUNTS
+    assert visible == EXPECTED_PICKER_VISIBLE_COUNTS
 
 
 def test_pilot_area_codes_exist() -> None:
     codes = {row["code"] for row in _load_rows()}
-    assert {"Shinjuku-ku", "Shibuya-ku", "Hachioji-shi"}.issubset(codes)
+    assert {
+        "Shinjuku-ku",
+        "Shibuya-ku",
+        "Hachioji-shi",
+        "Yokohama-shi",
+        "Chiba-shi",
+        "Saitama-shi",
+    }.issubset(codes)
 
 
-def test_coordinates_within_tokyo_mainland_bbox() -> None:
+def test_coordinates_within_kanto_bbox() -> None:
     for row in _load_rows():
         lat = float(row["latitude"])
         lng = float(row["longitude"])

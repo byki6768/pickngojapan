@@ -11,9 +11,12 @@ RSS_DIR = ROOT / "source_catalog" / "rss_sources"
 REGISTRY = ROOT / "source_catalog" / "source_registry.yaml"
 
 
-def test_municipalities_still_49() -> None:
+def test_tokyo_slice_still_49_within_kanto_catalog() -> None:
     rows = list(csv.DictReader(MUNICIPALITIES.open(encoding="utf-8")))
-    assert len(rows) == 49
+    tokyo = [r for r in rows if r.get("prefecture_code", "TOKYO") == "TOKYO"]
+    assert len(rows) == 145
+    assert len(tokyo) == 49
+
 
 
 def test_google_news_restricted_for_robots() -> None:

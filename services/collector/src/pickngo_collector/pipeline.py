@@ -9,6 +9,7 @@ from __future__ import annotations
 from datetime import date, datetime, timedelta, timezone
 from urllib.parse import urlparse
 
+from pickngo_collector.category_taxonomy import resolve_category_id
 from pickngo_collector.connectors.base import BaseConnector, ParsedRecord
 from pickngo_collector.deduplicator import EventDeduplicator, SOURCE_PRIORITY
 from pickngo_collector.enrichment.gemini_boundary import GeminiEnrichmentBoundary
@@ -209,10 +210,11 @@ class EventPipeline:
         address = record.venue_name_ja
         latitude = None
         longitude = None
+        raw_category: str | None = None
         if isinstance(record.raw, dict):
-            raw_category = record.raw.get("category_id")
-            if isinstance(raw_category, str):
-                category_id = raw_category
+            maybe_category = record.raw.get("category_id")
+            if isinstance(maybe_category, str):
+                raw_category = maybe_category
             raw_area = record.raw.get("tokyo_area_code")
             if isinstance(raw_area, str) and raw_area.strip():
                 area = raw_area.strip()
@@ -227,6 +229,13 @@ class EventPipeline:
             except (TypeError, ValueError):
                 latitude = None
                 longitude = None
+        if raw_category is None and record.category_label:
+            raw_category = record.category_label
+        category_id = resolve_category_id(
+            raw_category,
+            title_ja=record.title_ja,
+            summary_ja=record.summary_ja,
+        )
         if not address and area:
             # Provisional Tokyo-scoped query string for free GSI geocoding.
             address = f"東京都 {area}"

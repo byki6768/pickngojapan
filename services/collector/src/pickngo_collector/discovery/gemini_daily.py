@@ -1,4 +1,4 @@
-"""Daily Gemini event discovery for Tokyo-49 (ADR-007 amended 2026-12-07)."""
+"""Daily Gemini event discovery for Kanto-4 (ADR-007 / ADR-009)."""
 
 from __future__ import annotations
 
@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
 
+from pickngo_collector.category_taxonomy import resolve_category_id
 from pickngo_collector.connectors.base import ParsedRecord
 from pickngo_collector.discovery.area_map import resolve_tokyo_area_code
 from pickngo_collector.enrichment.gemini_client import (
@@ -84,15 +85,27 @@ class GeminiDailyDiscoverer:
             )
 
         horizon_end = self.today + timedelta(days=60)
-        # Two complementary prompts stay within default cap of 5 while covering wards + cities.
+        # Up to five prompts cover Tokyo wards/cities plus Kanagawa / Chiba / Saitama.
         batches = [
             (
-                "23 special wards",
+                "Tokyo 23 wards",
                 "Focus on Tokyo's 23 special wards (区).",
             ),
             (
-                "26 cities Tama",
+                "Tokyo 26 cities",
                 "Focus on Tokyo's 26 cities (市) in the Tama area.",
+            ),
+            (
+                "Kanagawa 19 cities",
+                "Focus on Kanagawa Prefecture's 19 cities (横浜市, 川崎市, 相模原市, 横須賀市, …).",
+            ),
+            (
+                "Chiba 37 cities",
+                "Focus on Chiba Prefecture's 37 cities (千葉市, 船橋市, 柏市, 市川市, …).",
+            ),
+            (
+                "Saitama 40 cities",
+                "Focus on Saitama Prefecture's 40 cities (さいたま市, 川口市, 所沢市, 越谷市, …).",
             ),
         ][:prompts_budget]
 
@@ -161,9 +174,10 @@ def _build_prompt(
     focus: str,
     max_events: int,
 ) -> str:
-    return f"""You are filling a Tokyo visitor event index (Pick-N-Go Tokyo).
-Find real public events / seasonal attractions visitors can attend in Tokyo
-between {today.isoformat()} and {horizon_end.isoformat()} (inclusive).
+    return f"""You are filling a Greater Tokyo (Kanto-4) visitor event index (Pick-N-Go Tokyo).
+Find real public events / seasonal attractions visitors can attend in Tokyo,
+Kanagawa, Chiba, or Saitama between {today.isoformat()} and {horizon_end.isoformat()}
+(inclusive).
 {focus}
 
 Return JSON ONLY matching:
@@ -174,11 +188,11 @@ Return JSON ONLY matching:
       "summary_ja": "string|null",
       "start_date": "YYYY-MM-DD",
       "end_date": "YYYY-MM-DD|null",
-      "tokyo_area_code": "e.g. Shinjuku-ku or Machida-shi",
+      "tokyo_area_code": "e.g. Shinjuku-ku, Yokohama-shi, Chiba-shi, Saitama-shi",
       "venue_name_ja": "string|null",
       "address_ja": "string|null",
       "source_url": "https official page|null",
-      "category_id": "FESTIVAL|ART_CULTURE|MUSIC|FOOD_DRINK|FAMILY|SEASONAL|OTHER|...",
+      "category_id": "one of FOOD_DRINK,SHOPPING,ART_CULTURE,MUSIC,ENTERTAINMENT,SPORTS,TECHNOLOGY,NATURE,FESTIVAL,EDUCATION,LIFESTYLE,COMMUNITY,PUBLIC_SERVICE",
       "is_participatory": true,
       "confidence": 0.0
     }}
@@ -188,11 +202,16 @@ Return JSON ONLY matching:
 
 Rules:
 - Target AT LEAST 15 and at most {max_events} events when possible.
-- Include winter illuminations, markets, exhibitions, concerts, festivals, museum specials,
+- Include winter illuminations (category_id=NATURE), markets/marche (SHOPPING or FOOD_DRINK),
+  exhibitions, concerts, festivals, museum specials, health/welfare talks (LIFESTYLE),
+  community cleanups (COMMUNITY), ward/city public meetings (PUBLIC_SERVICE),
   New Year shrine events, and major venue programs that typically run in this season.
+- category_id MUST be one of the 13 IDs listed above (never FAMILY, SEASONAL, or OTHER).
 - If an event's exact end date is unknown but it is known to run through this window,
   set a conservative end_date within the window and lower confidence.
-- tokyo_area_code MUST be one of Tokyo's 23 wards or 26 cities (e.g. Shinjuku-ku, Shibuya-ku, Hachioji-shi).
+- tokyo_area_code MUST be a service-area code for Tokyo 23 wards / 26 cities, or a city in
+  Kanagawa (19), Chiba (37), or Saitama (40). Examples: Shinjuku-ku, Hachioji-shi,
+  Yokohama-shi, Kawasaki-shi, Chiba-shi, Funabashi-shi, Saitama-shi, Kawaguchi-shi.
 - Do NOT invent admission fees, opening hours, or travel times.
 - If unsure of an official URL, set source_url to null (do not invent domains).
 - Prefer Japanese official titles (title_ja).
@@ -235,24 +254,30 @@ def _to_parsed_record(item: dict[str, Any], *, today: date) -> ParsedRecord | No
             title_ja=title, start_date=start, area=area or "Tokyo"
         )
     summary = item.get("summary_ja")
+    summary_ja = str(summary).strip() if summary else None
     venue = item.get("venue_name_ja")
     address = item.get("address_ja")
+    category_id = resolve_category_id(
+        str(item.get("category_id") or "") or None,
+        title_ja=title,
+        summary_ja=summary_ja,
+    )
     return ParsedRecord(
         title_ja=title,
         source_url=url,
         published_at=start,
         start_date=start,
         end_date=end,
-        summary_ja=str(summary).strip() if summary else None,
+        summary_ja=summary_ja,
         venue_name_ja=str(venue).strip() if venue else None,
-        category_label=str(item.get("category_id") or "") or None,
+        category_label=category_id,
         is_participatory=item.get("is_participatory")
         if isinstance(item.get("is_participatory"), bool)
         else None,
         raw={
             "tokyo_area_code": area,
             "address": str(address).strip() if address else None,
-            "category_id": item.get("category_id"),
+            "category_id": category_id,
             "confidence": item.get("confidence"),
             "discovery": "gemini_daily",
             "as_of": today.isoformat(),

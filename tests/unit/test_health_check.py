@@ -21,13 +21,13 @@ from pickngo_collector.health import (
 )
 
 
-def test_tokyo_area_catalog_has_exactly_49_codes() -> None:
+def test_service_area_catalog_has_exactly_145_codes() -> None:
     codes = load_municipality_codes()
     assert len(codes) == EXPECTED_TOKYO_AREA_COUNT
     assert len(set(codes)) == EXPECTED_TOKYO_AREA_COUNT
 
 
-def test_tokyo_area_types_match_23_wards_and_26_cities() -> None:
+def test_service_area_types_match_23_wards_and_122_cities() -> None:
     counts = count_areas_by_type()
     assert counts["ward"] == EXPECTED_WARD_COUNT
     assert counts["city"] == EXPECTED_CITY_COUNT

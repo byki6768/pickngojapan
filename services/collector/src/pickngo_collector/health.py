@@ -5,9 +5,22 @@ from __future__ import annotations
 import csv
 from pathlib import Path
 
-EXPECTED_TOKYO_AREA_COUNT = 49
+# ADR-009: Kanto-4 service areas (legacy constant name kept for imports).
+EXPECTED_TOKYO_AREA_COUNT = 145
 EXPECTED_WARD_COUNT = 23
-EXPECTED_CITY_COUNT = 26
+EXPECTED_CITY_COUNT = 122
+EXPECTED_PREFECTURE_COUNTS = {
+    "TOKYO": 49,
+    "KANAGAWA": 19,
+    "CHIBA": 37,
+    "SAITAMA": 40,
+}
+EXPECTED_PICKER_VISIBLE_COUNTS = {
+    "TOKYO": 49,
+    "KANAGAWA": 15,
+    "CHIBA": 17,
+    "SAITAMA": 21,
+}
 DEFAULT_SEARCH_RADIUS_METERS = 10000.0
 GUEST_EXPIRY_HOURS = 72
 EVENT_RETENTION_GRACE_DAYS = 3

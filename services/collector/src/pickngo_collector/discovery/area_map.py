@@ -36,8 +36,15 @@ def resolve_tokyo_area_code(*labels: str | None) -> str | None:
         text = label.strip()
         if text in mapping:
             return mapping[text]
-        # e.g. 東京都新宿区
+        # Prefer longest Japanese municipality label match (e.g. 神奈川県横浜市).
+        best_name = ""
+        best_code: str | None = None
         for name_ja, code in mapping.items():
-            if name_ja.endswith(("区", "市")) and name_ja in text:
-                return code
+            if name_ja.endswith(("区", "市")) and name_ja in text and len(name_ja) > len(
+                best_name
+            ):
+                best_name = name_ja
+                best_code = code
+        if best_code:
+            return best_code
     return None
