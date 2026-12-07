@@ -1,8 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "installCommand": "echo \"Flutter install handled in build script\"",
-  "buildCommand": "bash -lc \"tr -d '\\r' < scripts/vercel_build_flutter_web.sh > /tmp/vercel_flutter_build.sh && bash /tmp/vercel_flutter_build.sh\"",
+  "installCommand": "echo Flutter install handled in Node build script",
+  "buildCommand": "node scripts/vercel_build_flutter_web.mjs",
   "outputDirectory": "apps/mobile/build/web",
   "rewrites": [
     { "source": "/(.*)", "destination": "/index.html" }
