@@ -3,11 +3,11 @@ import 'package:intl/intl.dart';
 
 import '../theme/app_tokens.dart';
 
-/// Opens a fullscreen date-range picker with a light-orange pill **Save** button.
-///
-/// Flutter's stock [showDateRangePicker] hard-codes Save as a plain [TextButton]
-/// (ignores [DatePickerThemeData.confirmButtonStyle]), so this uses a custom
-/// chrome while keeping teal selection colors for the calendar.
+/// Material-like compact calendar width (day cells ~40dp).
+const double _kCalendarMaxWidth = 384;
+
+/// Opens a fullscreen date-range picker with a light-orange pill **Save** button
+/// and a compact vertically scrolling calendar (Material-sized, not full-bleed).
 Future<DateTimeRange?> showAppDateRangePicker({
   required BuildContext context,
   required DateTime firstDate,
@@ -75,17 +75,32 @@ class _AppDateRangePickerPage extends StatefulWidget {
 class _AppDateRangePickerPageState extends State<_AppDateRangePickerPage> {
   DateTime? _start;
   DateTime? _end;
-  late DateTime _visibleMonth;
+  late final List<DateTime> _months;
+  final GlobalKey _initialMonthKey = GlobalKey();
 
   @override
   void initState() {
     super.initState();
     _start = widget.initialDateRange?.start;
     _end = widget.initialDateRange?.end;
-    _visibleMonth = DateTime(
-      (_start ?? widget.firstDate).year,
-      (_start ?? widget.firstDate).month,
-    );
+    _months = _buildMonthList(widget.firstDate, widget.lastDate);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final ctx = _initialMonthKey.currentContext;
+      if (ctx != null) {
+        Scrollable.ensureVisible(ctx, alignment: 0.05);
+      }
+    });
+  }
+
+  List<DateTime> _buildMonthList(DateTime first, DateTime last) {
+    final months = <DateTime>[];
+    var cursor = DateTime(first.year, first.month);
+    final end = DateTime(last.year, last.month);
+    while (!cursor.isAfter(end)) {
+      months.add(cursor);
+      cursor = DateTime(cursor.year, cursor.month + 1);
+    }
+    return months;
   }
 
   bool get _canSave => _start != null && _end != null;
@@ -126,24 +141,23 @@ class _AppDateRangePickerPageState extends State<_AppDateRangePickerPage> {
     });
   }
 
-  void _shiftMonth(int delta) {
-    final next = DateTime(_visibleMonth.year, _visibleMonth.month + delta);
-    final firstMonth = DateTime(widget.firstDate.year, widget.firstDate.month);
-    final lastMonth = DateTime(widget.lastDate.year, widget.lastDate.month);
-    if (next.isBefore(firstMonth) || next.isAfter(lastMonth)) return;
-    setState(() => _visibleMonth = next);
-  }
-
   void _save() {
     if (!_canSave) return;
-    Navigator.of(context).pop(
-      DateTimeRange(start: _start!, end: _end!),
+    Navigator.of(context).pop(DateTimeRange(start: _start!, end: _end!));
+  }
+
+  int get _initialMonthIndex {
+    final anchor = _start ?? widget.firstDate;
+    final i = _months.indexWhere(
+      (m) => m.year == anchor.year && m.month == anchor.month,
     );
+    return i < 0 ? 0 : i;
   }
 
   @override
   Widget build(BuildContext context) {
     final headline = '${_formatDay(_start)} – ${_formatDay(_end)}';
+    final initialIndex = _initialMonthIndex;
 
     return Scaffold(
       backgroundColor: AppTokens.surface,
@@ -208,72 +222,73 @@ class _AppDateRangePickerPageState extends State<_AppDateRangePickerPage> {
           ),
         ),
       ),
-      body: Column(
-        children: [
-          _MonthHeader(
-            month: _visibleMonth,
-            onPrev: () => _shiftMonth(-1),
-            onNext: () => _shiftMonth(1),
+      body: Align(
+        alignment: Alignment.topCenter,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: _kCalendarMaxWidth),
+          child: Column(
+            children: [
+              const _WeekdayRow(),
+              Expanded(
+                child: ListView.builder(
+                  padding: const EdgeInsets.only(bottom: 24),
+                  itemCount: _months.length,
+                  itemBuilder: (context, index) {
+                    return _MonthBlock(
+                      key: index == initialIndex ? _initialMonthKey : null,
+                      month: _months[index],
+                      firstDate: widget.firstDate,
+                      lastDate: widget.lastDate,
+                      start: _start,
+                      end: _end,
+                      onDayTap: _onDayTap,
+                    );
+                  },
+                ),
+              ),
+            ],
           ),
-          Expanded(
-            child: _MonthGrid(
-              month: _visibleMonth,
-              firstDate: widget.firstDate,
-              lastDate: widget.lastDate,
-              start: _start,
-              end: _end,
-              onDayTap: _onDayTap,
-            ),
-          ),
-        ],
+        ),
       ),
     );
   }
 }
 
-class _MonthHeader extends StatelessWidget {
-  const _MonthHeader({
-    required this.month,
-    required this.onPrev,
-    required this.onNext,
-  });
+class _WeekdayRow extends StatelessWidget {
+  const _WeekdayRow();
 
-  final DateTime month;
-  final VoidCallback onPrev;
-  final VoidCallback onNext;
+  static const _labels = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
 
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+      padding: const EdgeInsets.fromLTRB(8, 8, 8, 4),
       child: Row(
         children: [
-          IconButton(
-            onPressed: onPrev,
-            icon: const Icon(Icons.chevron_left),
-          ),
-          Expanded(
-            child: Text(
-              DateFormat.yMMMM().format(month),
-              textAlign: TextAlign.center,
-              style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w700,
-                    color: AppTokens.ink,
+          for (final label in _labels)
+            Expanded(
+              child: SizedBox(
+                height: 32,
+                child: Center(
+                  child: Text(
+                    label,
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          color: AppTokens.muted,
+                          fontWeight: FontWeight.w600,
+                        ),
                   ),
+                ),
+              ),
             ),
-          ),
-          IconButton(
-            onPressed: onNext,
-            icon: const Icon(Icons.chevron_right),
-          ),
         ],
       ),
     );
   }
 }
 
-class _MonthGrid extends StatelessWidget {
-  const _MonthGrid({
+class _MonthBlock extends StatelessWidget {
+  const _MonthBlock({
+    super.key,
     required this.month,
     required this.firstDate,
     required this.lastDate,
@@ -288,8 +303,6 @@ class _MonthGrid extends StatelessWidget {
   final DateTime? start;
   final DateTime? end;
   final ValueChanged<DateTime> onDayTap;
-
-  static const _weekdayLabels = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
 
   bool _inRange(DateTime day) {
     if (start == null || end == null) return false;
@@ -306,88 +319,91 @@ class _MonthGrid extends StatelessWidget {
     final daysInMonth = DateUtils.getDaysInMonth(month.year, month.month);
     final firstWeekday = DateTime(month.year, month.month, 1).weekday % 7;
     final itemCount = firstWeekday + daysInMonth;
+    final rowCount = (itemCount + 6) ~/ 7;
 
-    return Column(
-      children: [
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12),
-          child: Row(
-            children: [
-              for (final label in _weekdayLabels)
-                Expanded(
-                  child: Center(
-                    child: Text(
-                      label,
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                            color: AppTokens.muted,
-                            fontWeight: FontWeight.w600,
-                          ),
-                    ),
+    return Padding(
+      padding: const EdgeInsets.only(top: 12, bottom: 8),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+            child: Text(
+              DateFormat.yMMMM().format(month),
+              style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                    fontWeight: FontWeight.w700,
+                    color: AppTokens.ink,
                   ),
-                ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 8),
-        Expanded(
-          child: GridView.builder(
-            padding: const EdgeInsets.symmetric(horizontal: 12),
-            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 7,
             ),
-            itemCount: itemCount,
-            itemBuilder: (context, index) {
-              if (index < firstWeekday) {
-                return const SizedBox.shrink();
-              }
-              final dayNum = index - firstWeekday + 1;
-              final day = DateTime(month.year, month.month, dayNum);
-              final enabled = !day.isBefore(firstDate) && !day.isAfter(lastDate);
-              final endpoint = _isEndpoint(day);
-              final inRange = _inRange(day);
-
-              final Color? fill = endpoint
-                  ? AppTokens.primary
-                  : inRange
-                      ? AppTokens.primary.withValues(alpha: 0.16)
-                      : null;
-              final Color textColor = !enabled
-                  ? AppTokens.muted.withValues(alpha: 0.35)
-                  : endpoint
-                      ? Colors.white
-                      : AppTokens.ink;
-
-              return InkWell(
-                onTap: enabled ? () => onDayTap(day) : null,
-                customBorder: const CircleBorder(),
-                child: Center(
-                  child: Container(
-                    width: 40,
-                    height: 40,
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      color: fill,
-                      shape: endpoint || inRange
-                          ? (endpoint ? BoxShape.circle : BoxShape.rectangle)
-                          : BoxShape.circle,
-                      borderRadius:
-                          inRange && !endpoint ? BorderRadius.circular(20) : null,
-                    ),
-                    child: Text(
-                      '$dayNum',
-                      style: TextStyle(
-                        color: textColor,
-                        fontWeight:
-                            endpoint ? FontWeight.w700 : FontWeight.w500,
+          ),
+          for (var row = 0; row < rowCount; row++)
+            SizedBox(
+              height: 48,
+              child: Row(
+                children: [
+                  for (var col = 0; col < 7; col++)
+                    Expanded(
+                      child: _dayCell(
+                        index: row * 7 + col,
+                        firstWeekday: firstWeekday,
+                        daysInMonth: daysInMonth,
                       ),
                     ),
-                  ),
-                ),
-              );
-            },
+                ],
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
+  Widget _dayCell({
+    required int index,
+    required int firstWeekday,
+    required int daysInMonth,
+  }) {
+    if (index < firstWeekday) return const SizedBox.shrink();
+    final dayNum = index - firstWeekday + 1;
+    if (dayNum > daysInMonth) return const SizedBox.shrink();
+
+    final day = DateTime(month.year, month.month, dayNum);
+    final enabled = !day.isBefore(firstDate) && !day.isAfter(lastDate);
+    final endpoint = _isEndpoint(day);
+    final inRange = _inRange(day);
+
+    final Color? fill = endpoint
+        ? AppTokens.primary
+        : inRange
+            ? AppTokens.primary.withValues(alpha: 0.16)
+            : null;
+    final Color textColor = !enabled
+        ? AppTokens.muted.withValues(alpha: 0.35)
+        : endpoint
+            ? Colors.white
+            : AppTokens.ink;
+
+    return InkWell(
+      onTap: enabled ? () => onDayTap(day) : null,
+      customBorder: const CircleBorder(),
+      child: Center(
+        child: Container(
+          width: 40,
+          height: 40,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            color: fill,
+            shape: BoxShape.circle,
+          ),
+          child: Text(
+            '$dayNum',
+            style: TextStyle(
+              color: textColor,
+              fontWeight: endpoint ? FontWeight.w700 : FontWeight.w500,
+              fontSize: 14,
+            ),
           ),
         ),
-      ],
+      ),
     );
   }
 }
