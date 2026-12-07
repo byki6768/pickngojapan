@@ -231,12 +231,16 @@ class AuthService {
   /// Google OAuth — requires Dashboard Google provider + redirect URLs.
   /// On web this navigates away; session is restored on return.
   Future<void> signInWithGoogle({required String localeCode}) async {
-    final redirectTo = kIsWeb ? Uri.base.origin : null;
+    // Use the current origin (Vercel or localhost) so Supabase Redirect URLs match.
+    final redirectTo = Uri.base.origin;
     final launched = await _client.auth.signInWithOAuth(
       OAuthProvider.google,
       redirectTo: redirectTo,
-      authScreenLaunchMode: LaunchMode.platformDefault,
-      queryParams: {
+      // Web must full-page redirect; avoid popup launch modes that look "dead".
+      authScreenLaunchMode: kIsWeb
+          ? LaunchMode.platformDefault
+          : LaunchMode.externalApplication,
+      queryParams: const {
         'access_type': 'online',
         'prompt': 'select_account',
       },

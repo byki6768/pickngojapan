@@ -17,7 +17,8 @@ abstract final class AppTokens {
 
   static const Color emailButton = Color(0xFFB8D4F0);
   static const Color phoneButton = Color(0xFFB8E0C8);
-  static const Color googleButton = Color(0xFFFFFFFF);
+  /// Google button fill — slightly cool gray so it reads as active next to tinted buttons.
+  static const Color googleButton = Color(0xFFE8F0FE);
   static const Color guestButton = Color(0xFF14363F);
   static const Color langSelected = Color(0xFFF5D76E);
   static const Color selectedRow = Color(0xFFFFF6D8);

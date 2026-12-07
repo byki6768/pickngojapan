@@ -258,7 +258,9 @@ class _AuthScreenState extends State<AuthScreen> {
         InkOutlineButton(
           label: widget.t('googleLogin'),
           backgroundColor: AppTokens.googleButton,
+          foregroundColor: AppTokens.ink,
           icon: const Icon(Icons.g_mobiledata, size: 28),
+          enabled: !_busy,
           onPressed: _busy ? null : _startGoogleSignIn,
         ),
         const SizedBox(height: AppTokens.spaceSm),
