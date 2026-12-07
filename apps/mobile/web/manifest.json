@@ -1,11 +1,11 @@
 {
-    "name": "pickngo_tokyo",
-    "short_name": "pickngo_tokyo",
+    "name": "Pick-N-Go Tokyo",
+    "short_name": "Pick-N-Go",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#0F4C5C",
+    "theme_color": "#0F4C5C",
+    "description": "Find Kanto events and build visit plans.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

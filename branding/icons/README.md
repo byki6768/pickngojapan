@@ -14,7 +14,14 @@ Brand vibe: deep teal (`#0F4C5C`), cream/lime bubble (`#EFFDDE`), warm yellow en
 - Mobile: `pickngo_tokyo_icon_mobile_1024.png` (+ `.jpg` master)
 - Desktop: `pickngo_tokyo_icon_desktop_512.png` (+ `.jpg` master)
 
-## Next wiring (optional)
+## Wiring
 
-- Flutter mobile: generate platform sizes into `apps/mobile/ios/...` and `android/app/src/main/res/`
-- Web / Vercel PWA: copy resized assets into `apps/mobile/web/icons/`
+Run from repo root (requires Pillow):
+
+```bash
+python scripts/apply_brand_icons.py
+```
+
+- Mobile master → `apps/mobile/android/.../mipmap-*/ic_launcher.png` + `apps/mobile/ios/.../AppIcon.appiconset/`
+- Desktop master → `apps/mobile/web/icons/` + `favicon.png` (PWA / browser install)
+- Safari home-screen also uses `apps/mobile/web/icons/apple-touch-icon.png` (from mobile master, 180px)
