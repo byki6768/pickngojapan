@@ -1,0 +1,17 @@
+**/.venv/
+**/venv/
+**/__pycache__/
+**/.pytest_cache/
+**/.dart_tool/
+**/ios/
+**/android/
+**/windows/
+**/linux/
+**/macos/
+services/collector/
+.source_catalog_backup/
+docs/
+tmp/
+.cursor/
+.github/
+tests/fixtures/

@@ -1,31 +1,29 @@
 import 'package:flutter/material.dart';
 
+import 'locale_toggle.dart';
+
+/// Back-compat wrapper: compact Ja/En/Ko HUD toggle.
 class LanguageMenu extends StatelessWidget {
   const LanguageMenu({
     super.key,
     required this.localeCode,
-    required this.tooltip,
     required this.onSelected,
+    this.onPrimary = true,
   });
 
   final String localeCode;
-  final String tooltip;
   final ValueChanged<String> onSelected;
+  final bool onPrimary;
 
   @override
   Widget build(BuildContext context) {
-    return PopupMenuButton<String>(
-      tooltip: tooltip,
-      initialValue: localeCode,
-      onSelected: onSelected,
-      itemBuilder: (context) => const [
-        PopupMenuItem(value: 'ja', child: Text('日本語')),
-        PopupMenuItem(value: 'en', child: Text('English')),
-        PopupMenuItem(value: 'ko', child: Text('한국어')),
-      ],
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 12),
-        child: Center(child: Text(localeCode.toUpperCase())),
+    return Padding(
+      padding: const EdgeInsets.only(right: 4),
+      child: LocaleToggle(
+        localeCode: localeCode,
+        onSelected: onSelected,
+        style: LocaleToggleStyle.compact,
+        onPrimary: onPrimary,
       ),
     );
   }

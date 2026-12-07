@@ -5,8 +5,8 @@ alwaysApply: true
 
 # Domain Invariants
 
-- Target geography is exactly **49 Tokyo areas** (23 wards + 26 cities) via `tokyo_areas.code`.
-- Exclude islands / towns / villages outside the approved 49-area list.
+- Target geography is **Kanto-4 service areas** (ADR-009): Tokyo 49 + Kanagawa 19 cities + Chiba 37 cities + Saitama 40 cities via `tokyo_areas.code` (+ `prefecture_code`).
+- Area picker pills: all Tokyo-49; other prefectures only cities with **population ≥ 100,000**. Prefecture “all” scopes include sub-100k cities. Exclude towns/villages/islands outside the city lists.
 - Radius search uses PostGIS RPC `get_events_within_radius` with **10,000.0 meters**.
 - Events without validated coordinates may appear in area-matched lists but **must not** enter Route Planning.
 - Initial load horizon is **60 days**; cleanup removes events with `end_date < CURRENT_DATE - INTERVAL '3 days'`.

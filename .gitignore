@@ -17,6 +17,9 @@ venv/
 dist/
 *.egg-info/
 
+# Vercel local Flutter SDK cache (CI clones into this path)
+.vercel-flutter/
+
 # Flutter / Dart
 **/doc/api/
 **/ios/Pods/

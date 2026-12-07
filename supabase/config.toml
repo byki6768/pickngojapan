@@ -12,3 +12,9 @@ major_version = 15
 [db.seed]
 enabled = true
 sql_paths = ["./seed/*.sql"]
+
+[auth]
+# Required for Guest login (nickname + 72h). Enable the same toggle on the remote
+# project: Dashboard → Authentication → Providers → Anonymous.
+enable_signup = true
+enable_anonymous_sign_ins = true

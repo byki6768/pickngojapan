@@ -17,7 +17,7 @@ dependencies:
   url_launcher: ^6.3.1
   flutter_map: ^8.2.1
   latlong2: ^0.9.1
-
+  video_player: ^2.14.1
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -29,3 +29,8 @@ flutter:
     - assets/l10n/ja.json
     - assets/l10n/en.json
     - assets/l10n/ko.json
+    - assets/ai_mockups/screen1_prefs.jpg
+    - assets/ai_mockups/screen2_pick_city.jpg
+    - assets/ai_mockups/screen3_cards.jpg
+    - assets/ai_mockups/screen4_itinerary.jpg
+    - assets/intro/intro.mp4

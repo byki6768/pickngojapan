@@ -33,7 +33,7 @@ Do **not** introduce always-on paid backend servers, paid Google Maps Dynamic Ma
 
 ## 4. Domain Invariants
 
-1. **Tokyo scope**: exactly 49 areas (23 wards + 26 cities) keyed by `tokyo_areas.code`.
+1. **Kanto service scope (ADR-009)**: Tokyo 49 (23 wards + 26 cities) plus Kanagawa 19 / Chiba 37 / Saitama 40 cities, keyed by `tokyo_areas.code`. Picker pills show Tokyo-49 and other-prefecture cities with **population ≥ 100,000** (Kanagawa 15 / Chiba 17 / Saitama 21). Prefecture-wide filters include sub-100k cities. Brand remains **Pick-N-Go Tokyo**.
 2. **Radius search**: `get_events_within_radius` with default `p_radius_meters = 10000.0`.
 3. **Lifecycle**: initial 60-day event load; 3-day sliding-window cleanup (`end_date < CURRENT_DATE - 3 days`); Guest accounts expire after 72 hours.
 4. **Route Planner**: date range is mandatory before `Let's Go`; max **5** route candidates.

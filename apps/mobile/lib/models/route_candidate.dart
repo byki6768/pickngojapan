@@ -68,16 +68,42 @@ class RouteStop {
   final bool usesAreaCentroid;
 }
 
+/// Guide-only lodging candidate (no live inventory / prices — MVP non-goal).
+class LodgingOption {
+  const LodgingOption({
+    required this.id,
+    required this.titleKey,
+    required this.areaCode,
+    required this.areaLabel,
+    required this.latitude,
+    required this.longitude,
+    required this.searchUrl,
+    required this.guideNote,
+  });
+
+  final String id;
+  /// l10n key such as `lodgingNearCenter`, `lodgingNearStation`.
+  final String titleKey;
+  final String areaCode;
+  final String areaLabel;
+  final double latitude;
+  final double longitude;
+  final String searchUrl;
+  final String guideNote;
+}
+
 class LodgingSuggestion {
   const LodgingSuggestion({
     required this.areaLabel,
     required this.guideNote,
     required this.searchUrl,
+    this.options = const [],
   });
 
   final String areaLabel;
   final String guideNote;
   final String searchUrl;
+  final List<LodgingOption> options;
 }
 
 class RouteCandidate {
