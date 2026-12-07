@@ -17,6 +17,21 @@ def _read(kind: str, name: str) -> str:
     return (repo_root() / "tests" / "fixtures" / kind / name).read_text(encoding="utf-8")
 
 
+def test_rss_connector_parses_prtimes_rdf_dates() -> None:
+    config = ConnectorConfig(
+        source_key="prtimes_official_rss",
+        adapter_type="rss",
+        target_url="https://prtimes.jp/index.rdf",
+        permission_status="PENDING",
+        is_active=False,
+    )
+    records = RssConnector(config).parse(_read("rss", "prtimes_sample.rdf"))
+    assert len(records) == 1
+    assert records[0].published_at and records[0].published_at.startswith("2026-12-08")
+    assert records[0].start_date == "2026-12-08"
+    assert "prtimes.jp" in records[0].source_url
+
+
 def test_rss_connector_parses_two_items() -> None:
     config = ConnectorConfig(
         source_key="sample_rss",

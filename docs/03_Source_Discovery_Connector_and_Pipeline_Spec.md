@@ -81,7 +81,7 @@
 
 ## 5. Gemini AI 정제 및 데이터 품질 등급 (A ~ D)
 
-* **AI 정제 경계 (ADR-007)**: Gemini 2.5 Flash는 비정형 일본어 보도자료의 JSON Schema(`EventClassification`) 구조화, `is_participatory` 판별, 13개 카테고리 분류, 영/한 요약 번역에만 사용한다. 날짜, 시간, 좌표, 요금은 절대 AI가 추측·생성하지 않는다.
+* **AI 경계 (ADR-007, 2026-12-07 개정)**: (1) 정제 — JSON Schema 분류·번역 보조. (2) **일일 검색 적재** — Tokyo-49 이벤트 후보를 비용 상한 내에서 저장 가능. 단 파일럿 HTML·PR TIMES·Open Data CSV와 동일 이벤트면 결정론적 출처가 우선. 요금·영업시간·이동시간·`permission_status`는 AI가 발명하지 않는다. 스키마: `schemas/gemini_daily_events.schema.json`.
 * **결정론적 품질 등급**:
   * **Grade A (Route-Ready)**: 확정 날짜/시간 + 검증된 좌표 + 공식 URL + 참여형 확인 → 검색 및 루트 생성 포함.
   * **Grade B (Search-Ready)**: 날짜·지역 확인되었으나 상세 시간 또는 정밀 좌표 보완 필요 → 목록 검색 노출, 루트 제외.

@@ -71,6 +71,24 @@ class EventStore:
             inserted_or_updated=upserted, source_links=links, errors=errors
         )
 
+    def list_events_for_preferential_check(
+        self, *, start_date: str, limit: int = 500
+    ) -> list[dict[str, Any]]:
+        """Load recent/horizon events with source priority for Gemini demotion."""
+        if not self.is_configured():
+            return []
+        path = (
+            "/rest/v1/events"
+            f"?select=id,title_ja,start_date,end_date,source_url_hash,source_id,"
+            f"crawl_sources(source_key,priority)"
+            f"&start_date=gte.{start_date}&limit={limit}"
+        )
+        try:
+            rows = self._request("GET", path, None)
+        except (HTTPError, URLError, RuntimeError):
+            return []
+        return rows if isinstance(rows, list) else []
+
     def write_crawl_log(
         self,
         *,
@@ -138,7 +156,7 @@ class EventStore:
         *,
         headers: dict[str, str] | None = None,
     ) -> Any:
-        body = json.dumps(payload).encode("utf-8")
+        body = None if payload is None else json.dumps(payload).encode("utf-8")
         request_headers = {
             "apikey": self.service_role_key,
             "Authorization": f"Bearer {self.service_role_key}",

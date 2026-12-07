@@ -46,15 +46,23 @@ class RssConnector(BaseConnector):
                 _child_text(item, "pubDate")
                 or _child_text(item, "published")
                 or _child_text(item, "updated")
+                or _child_text(item, "date")  # RSS 1.0 / PR TIMES
+                or _child_text(item, "dc:date")
             )
             if not title or not link:
                 continue
+            # RDF items often put the permalink on rdf:about when <link> is relative.
+            about = item.attrib.get("{http://www.w3.org/1999/02/22-rdf-syntax-ns#}about") or item.attrib.get(
+                "about"
+            )
+            source_url = link.strip() or (about.strip() if about else "")
             records.append(
                 ParsedRecord(
                     title_ja=title.strip(),
-                    source_url=link.strip(),
+                    source_url=source_url,
                     published_at=published.strip() if published else None,
                     summary_ja=summary.strip() if summary else None,
+                    start_date=published.strip()[:10] if published else None,
                     raw={"tag": item.tag},
                 )
             )
@@ -62,8 +70,10 @@ class RssConnector(BaseConnector):
 
 
 def _child_text(node: ET.Element, local_name: str) -> str | None:
+    local = local_name.split(":")[-1]
     for child in list(node):
-        if child.tag == local_name or child.tag.endswith(f"}}{local_name}"):
+        tag = child.tag
+        if tag == local_name or tag == local or tag.endswith(f"}}{local}"):
             return (child.text or "").strip() or None
     return None
 

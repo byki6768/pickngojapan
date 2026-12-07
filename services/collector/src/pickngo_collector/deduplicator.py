@@ -29,13 +29,40 @@ _TITLE_PREFIX_RE = re.compile(
 )
 
 SOURCE_PRIORITY: dict[str, int] = {
+    # Deterministic / official channels (win over Gemini on merge).
     "tokyo_metropolitan_government": 100,
     "municipal_official": 100,
+    "shinjuku_ku_official_site": 100,
+    "shibuya_ku_official_portal": 100,
+    "hachioji_shi_official_site": 100,
     "commercial_official": 90,
-    "prtimes": 70,
+    "prtimes_official_rss": 85,
+    "prtimes": 85,
+    # Open Data CSV (metro + municipal event lists)
+    "opendata": 80,
+    # Restricted / unused discovery channels
     "yahoo_news": 50,
     "google_news": 40,
+    # ADR-007 amended: Gemini daily fill — lowest factual priority
+    "gemini_tokyo_daily_discovery": 20,
+    "gemini": 20,
 }
+
+# crawl_sources.priority defaults aligned with product rules (2026-12-07)
+PILOT_HTML_PRIORITY = 100
+OPENDATA_CSV_PRIORITY = 95
+PRTIMES_PRIORITY = 85
+GEMINI_DAILY_PRIORITY = 20
+
+# Source keys / adapters treated as authoritative vs Gemini
+AUTHORITATIVE_SOURCE_PREFIXES = (
+    "shinjuku_ku_official",
+    "shibuya_ku_official",
+    "hachioji_shi_official",
+    "prtimes",
+    "opendata_",
+    "tokyo_metro",
+)
 
 
 def normalize_url(url: str) -> str:

@@ -1,0 +1,23 @@
+# Alternate channel materialization (2026-12-07)
+source_key: opendata_t131059d0000000001_csv
+name: "イベント一覧 (CSV)"
+tokyo_area_code: Bunkyo-ku
+publisher: "文京区"
+adapter_type: open_data_csv
+target_url: "https://www.city.bunkyo.lg.jp/documents/6059/131059_event.csv"
+priority: 95
+permission_status: RESTRICTED
+is_active: false
+crawl_interval_hours: 72
+allowed_fields:
+  - title
+  - start_date
+  - end_date
+  - venue_name
+  - source_url
+  - summary
+robots_allowed: true
+tos_risk: "Municipal open data via CKAN; verify license per dataset"
+notes: |
+  channel=tokyo_opendata
+  robots_reason=Allowed by robots.txt

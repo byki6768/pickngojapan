@@ -89,7 +89,7 @@ Cursor Agent는 아래 8가지 승인된 아키텍처 결정을 코드 내에서
 * **ADR-004**: 설정 우선(Config-First) 커넥터 프레임워크를 기본으로 하며 커스텀 어댑터는 예외적인 경우에만 작성한다.
 * **ADR-005**: 원시 관측(Source Observations), 후보(Candidates), 정본 이벤트(Canonical Events)를 별도 데이터 계층으로 분리한다.
 * **ADR-006**: 출처 권한 상태(`permission_status`)는 공개 노출을 통제하는 차단 게이트(Blocking Gate)로 동작한다.
-* **ADR-007**: AI 정제는 선택적 보조 수단이며 날짜, 좌표, 권한 상태의 유일한 권위(Sole Authority)가 될 수 없다.
+* **ADR-007** (2026-12-07 개정): Gemini **일일 검색 적재**를 허용하되, 파일럿 HTML·PR TIMES·Open Data CSV와 충돌 시 이들 결정론적 출처가 사실 필드를 우선한다. 요금·영업시간·이동시간·`permission_status`는 AI가 발명하지 않는다. 상세: `docs/adr/ADR-007_gemini_boundaries.md`.
 * **ADR-008**: OpenStreetMap 기반 콘텐츠와 Google Maps 기반 경로/데이터는 각 제공사 약관을 준수하여 엄격히 분리한다.
 
 ---

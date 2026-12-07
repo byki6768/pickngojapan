@@ -38,7 +38,7 @@ Do **not** introduce always-on paid backend servers, paid Google Maps Dynamic Ma
 3. **Lifecycle**: initial 60-day event load; 3-day sliding-window cleanup (`end_date < CURRENT_DATE - 3 days`); Guest accounts expire after 72 hours.
 4. **Route Planner**: date range is mandatory before `Let's Go`; max **5** route candidates.
 5. **Participatory list buttons**: `[Plan Visit Schedule]` immediately left of `[Go to Another City]`, same size, top-right and list bottom.
-6. **AI boundaries (ADR-007)**: Gemini must not invent fees, hours, coordinates, or travel durations. Deterministic backend validation is authoritative.
+6. **AI boundaries (ADR-007, amended 2026-12-07)**: Daily Gemini discovery may write events (content fill) under cost caps. **Pilots / PR TIMES / Open Data CSV win** on factual merge. Gemini must not invent fees, hours, travel durations, or `permission_status`. Details: `docs/adr/ADR-007_gemini_boundaries.md`.
 
 ## 5. Security Boundaries
 

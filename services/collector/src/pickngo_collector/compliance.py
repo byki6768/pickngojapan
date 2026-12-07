@@ -30,6 +30,25 @@ class RobotsDecision:
     allowed: bool
     reason: str
     crawl_delay_seconds: float | None = None
+    robots_url: str | None = None
+    host: str | None = None
+    detail: str | None = None
+
+
+def diagnose_google_news_url(target_url: str) -> str | None:
+    """Explain Google News RSS blocks (advisory only; does not change allow/deny)."""
+    parsed = urlparse(target_url)
+    host = parsed.netloc.lower()
+    if "news.google." not in host:
+        return None
+    path = parsed.path or "/"
+    if path == "/rss" or path.startswith("/rss/"):
+        return (
+            "Google News robots.txt Disallow:/ for User-agent:*; "
+            "Allow lists do not include /rss paths. RSS/search feeds cannot be fetched "
+            "without bypassing robots (forbidden). Prefer Open Data / municipal CSV."
+        )
+    return None
 
 
 @dataclass
@@ -66,6 +85,7 @@ class RobotsComplianceChecker:
 
     def can_fetch(self, target_url: str, *, now: float | None = None) -> RobotsDecision:
         """Return whether crawling target_url is allowed for our User-Agent."""
+        target_url = str(target_url)
         host = urlparse(target_url).netloc.lower()
         entry = self._get_or_fetch_robots(target_url, now=now)
 
@@ -79,16 +99,27 @@ class RobotsComplianceChecker:
         assert entry.parser is not None
         allowed = entry.parser.can_fetch(self.user_agent, target_url)
         delay = self.effective_delay_seconds(host)
+        robots_url = self.robots_url_for(target_url)
+        advisory = diagnose_google_news_url(target_url)
         if not allowed:
+            reason = "Disallow rule matched for User-Agent"
+            if advisory:
+                reason = f"{reason}. {advisory}"
             return RobotsDecision(
                 allowed=False,
-                reason="Disallow rule matched for User-Agent",
+                reason=reason,
                 crawl_delay_seconds=delay,
+                robots_url=robots_url,
+                host=host,
+                detail=advisory,
             )
         return RobotsDecision(
             allowed=True,
             reason="Allowed by robots.txt",
             crawl_delay_seconds=delay,
+            robots_url=robots_url,
+            host=host,
+            detail=advisory,
         )
 
     def effective_delay_seconds(self, host: str) -> float:

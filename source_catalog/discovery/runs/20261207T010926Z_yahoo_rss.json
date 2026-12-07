@@ -1,0 +1,57 @@
+{
+  "ran_at": "2026-12-07T01:09:26.114711Z",
+  "channel": "yahoo_rss",
+  "candidates": [
+    {
+      "channel": "yahoo_rss",
+      "source_key": "yahoo_news_local_category",
+      "title": "Yahoo!ニュース 地域カテゴリ RSS",
+      "adapter_type": "rss",
+      "target_url": "https://news.yahoo.co.jp/rss/categories/local.xml",
+      "tokyo_area_code": null,
+      "publisher": "Yahoo! JAPAN News",
+      "robots_allowed": true,
+      "robots_reason": "Allowed by robots.txt",
+      "tos_risk": "Yahoo!ニュース RSS注意事項: 個人利用のみ。ウェブサイト/アプリ等のプログラム作成・公開、再配信は不可 (https://news.yahoo.co.jp/rss). Robots allow ≠ ToS allow.",
+      "recommended_status": "RESTRICTED",
+      "extra": {
+        "tos_url": "https://news.yahoo.co.jp/rss"
+      }
+    },
+    {
+      "channel": "yahoo_rss",
+      "source_key": "yahoo_news_local_topics",
+      "title": "Yahoo!ニュース・トピックス 地域 RSS",
+      "adapter_type": "rss",
+      "target_url": "https://news.yahoo.co.jp/rss/topics/local.xml",
+      "tokyo_area_code": null,
+      "publisher": "Yahoo! JAPAN News",
+      "robots_allowed": true,
+      "robots_reason": "Allowed by robots.txt",
+      "tos_risk": "Yahoo!ニュース RSS注意事項: 個人利用のみ。ウェブサイト/アプリ等のプログラム作成・公開、再配信は不可 (https://news.yahoo.co.jp/rss). Robots allow ≠ ToS allow.",
+      "recommended_status": "RESTRICTED",
+      "extra": {
+        "tos_url": "https://news.yahoo.co.jp/rss"
+      }
+    },
+    {
+      "channel": "yahoo_rss",
+      "source_key": "yahoo_news_domestic_category",
+      "title": "Yahoo!ニュース 国内カテゴリ RSS",
+      "adapter_type": "rss",
+      "target_url": "https://news.yahoo.co.jp/rss/categories/domestic.xml",
+      "tokyo_area_code": null,
+      "publisher": "Yahoo! JAPAN News",
+      "robots_allowed": true,
+      "robots_reason": "Allowed by robots.txt",
+      "tos_risk": "Yahoo!ニュース RSS注意事項: 個人利用のみ。ウェブサイト/アプリ等のプログラム作成・公開、再配信は不可 (https://news.yahoo.co.jp/rss). Robots allow ≠ ToS allow.",
+      "recommended_status": "RESTRICTED",
+      "extra": {
+        "tos_url": "https://news.yahoo.co.jp/rss"
+      }
+    }
+  ],
+  "notes": [
+    "Yahoo feeds probed for robots only; catalog stays RESTRICTED due to RSS ToS."
+  ]
+}

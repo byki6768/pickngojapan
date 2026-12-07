@@ -1,0 +1,23 @@
+# Alternate channel materialization (2026-12-07)
+source_key: yahoo_news_domestic_category
+name: "Yahoo!ニュース 国内カテゴリ RSS"
+tokyo_area_code: null
+publisher: "Yahoo! JAPAN News"
+adapter_type: rss
+target_url: "https://news.yahoo.co.jp/rss/categories/domestic.xml"
+priority: 50
+permission_status: RESTRICTED
+is_active: false
+crawl_interval_hours: 72
+allowed_fields:
+  - title
+  - start_date
+  - end_date
+  - venue_name
+  - source_url
+  - summary
+robots_allowed: true
+tos_risk: "Yahoo!ニュース RSS注意事項: 個人利用のみ。ウェブサイト/アプリ等のプログラム作成・公開、再配信は不可 (https://news.yahoo.co.jp/rss). Robots allow ≠ ToS allow."
+notes: |
+  channel=yahoo_rss
+  robots_reason=Allowed by robots.txt

@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pickngo.tokyo/schemas/gemini_daily_events.schema.json",
+  "title": "GeminiDailyEventsResponse",
+  "type": "object",
+  "required": ["events"],
+  "additionalProperties": false,
+  "properties": {
+    "events": {
+      "type": "array",
+      "maxItems": 200,
+      "items": {
+        "type": "object",
+        "required": ["title_ja", "start_date", "tokyo_area_code"],
+        "additionalProperties": false,
+        "properties": {
+          "title_ja": { "type": "string", "minLength": 1, "maxLength": 200 },
+          "summary_ja": { "type": ["string", "null"], "maxLength": 2000 },
+          "start_date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+          "end_date": { "type": ["string", "null"], "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+          "tokyo_area_code": {
+            "type": "string",
+            "description": "tokyo_areas.code e.g. Shinjuku-ku"
+          },
+          "venue_name_ja": { "type": ["string", "null"], "maxLength": 200 },
+          "address_ja": { "type": ["string", "null"], "maxLength": 300 },
+          "source_url": {
+            "type": ["string", "null"],
+            "description": "Official page if known; null → stable internal URL"
+          },
+          "category_id": {
+            "type": ["string", "null"],
+            "enum": [
+              "FOOD_DRINK",
+              "SHOPPING",
+              "ART_CULTURE",
+              "MUSIC",
+              "FESTIVAL",
+              "EDUCATION",
+              "TECHNOLOGY",
+              "SPORTS",
+              "FAMILY",
+              "NATURE",
+              "SEASONAL",
+              "PUBLIC_SERVICE",
+              "OTHER",
+              null
+            ]
+          },
+          "is_participatory": { "type": ["boolean", "null"] },
+          "confidence": { "type": ["number", "null"], "minimum": 0, "maximum": 1 }
+        }
+      }
+    },
+    "notes": { "type": ["string", "null"] }
+  }
+}

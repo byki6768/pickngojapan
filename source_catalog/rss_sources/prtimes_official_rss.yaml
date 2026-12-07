@@ -1,0 +1,34 @@
+# APPROVED — Phase 2 PR TIMES official RSS (national feed; area inferred later).
+# Human APPROVED 2026-12-07 (Cursor chat: 모두 승인합니다).
+source_key: prtimes_official_rss
+name: PR TIMES Official RSS
+tokyo_area_code: null
+publisher: PR TIMES
+adapter_type: rss
+channel: prtimes
+target_url: https://prtimes.jp/index.rdf
+priority: 70
+permission_status: APPROVED
+is_active: true
+crawl_interval_hours: 24
+crawl_mode: discovery_rss
+allowed_fields:
+  - title
+  - start_date
+  - end_date
+  - venue_name
+  - source_url
+  - summary
+# image_url intentionally excluded (S-009)
+
+notes: |
+  National press-release RSS. Pipeline should prefer Tokyo-related items when tagging
+  tokyo_area_en; null area rows may quarantine or stay search-only until mapped.
+
+human_review:
+  reviewed_by: project_owner
+  reviewed_at: "2026-12-07"
+  decision: APPROVED
+  notes: |
+    Human approved Google News 49 + PR TIMES in Cursor chat.
+    crawl_mode=discovery_rss; no image mirroring.

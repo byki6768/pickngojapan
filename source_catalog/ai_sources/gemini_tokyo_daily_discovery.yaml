@@ -1,0 +1,24 @@
+# Human-approved 2026-12-07: daily Gemini discovery (ADR-007 amended).
+# Lower priority than pilots / PR TIMES / Open Data CSV.
+source_key: gemini_tokyo_daily_discovery
+name: "Gemini Tokyo daily event discovery"
+tokyo_area_code: null
+publisher: "Pick-N-Go Gemini discovery (server-side)"
+adapter_type: ai_assisted
+target_url: "https://generativelanguage.googleapis.com/v1beta/models"
+priority: 20
+permission_status: APPROVED
+is_active: true
+crawl_interval_hours: 24
+allowed_fields:
+  - title
+  - start_date
+  - end_date
+  - venue_name
+  - source_url
+  - summary
+  - category_id
+notes: |
+  ADR-007 amended 2026-12-07. Daily search fill for content gaps.
+  Preferential merge: pilots / PR TIMES / metro Open Data win on facts.
+  Cost caps via GEMINI_DISCOVERY_* env vars.

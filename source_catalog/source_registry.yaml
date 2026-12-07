@@ -37,6 +37,285 @@ sources:
     permission_status: APPROVED
     is_active: true
 
+# APPROVED RSS (Phase 2). Human approved 2026-12-07.
+  - source_key: google_news_chiyoda_ku
+    path: rss_sources/google_news_chiyoda_ku.yaml
+    tokyo_area_code: Chiyoda-ku
+    permission_status: RESTRICTED
+    is_active: false
+  - source_key: google_news_chuo_ku
+    path: rss_sources/google_news_chuo_ku.yaml
+    tokyo_area_code: Chuo-ku
+    permission_status: RESTRICTED
+    is_active: false
+  - source_key: google_news_minato_ku
+    path: rss_sources/google_news_minato_ku.yaml
+    tokyo_area_code: Minato-ku
+    permission_status: RESTRICTED
+    is_active: false
+  - source_key: google_news_shinjuku_ku
+    path: rss_sources/google_news_shinjuku_ku.yaml
+    tokyo_area_code: Shinjuku-ku
+    permission_status: RESTRICTED
+    is_active: false
+  - source_key: google_news_bunkyo_ku
+    path: rss_sources/google_news_bunkyo_ku.yaml
+    tokyo_area_code: Bunkyo-ku
+    permission_status: RESTRICTED
+    is_active: false
+  - source_key: google_news_taito_ku
+    path: rss_sources/google_news_taito_ku.yaml
+    tokyo_area_code: Taito-ku
+    permission_status: RESTRICTED
+    is_active: false
+  - source_key: google_news_sumida_ku
+    path: rss_sources/google_news_sumida_ku.yaml
+    tokyo_area_code: Sumida-ku
+    permission_status: RESTRICTED
+    is_active: false
+  - source_key: google_news_koto_ku
+    path: rss_sources/google_news_koto_ku.yaml
+    tokyo_area_code: Koto-ku
+    permission_status: RESTRICTED
+    is_active: false
+  - source_key: google_news_shinagawa_ku
+    path: rss_sources/google_news_shinagawa_ku.yaml
+    tokyo_area_code: Shinagawa-ku
+    permission_status: RESTRICTED
+    is_active: false
+  - source_key: google_news_meguro_ku
+    path: rss_sources/google_news_meguro_ku.yaml
+    tokyo_area_code: Meguro-ku
+    permission_status: RESTRICTED
+    is_active: false
+  - source_key: google_news_ota_ku
+    path: rss_sources/google_news_ota_ku.yaml
+    tokyo_area_code: Ota-ku
+    permission_status: RESTRICTED
+    is_active: false
+  - source_key: google_news_setagaya_ku
+    path: rss_sources/google_news_setagaya_ku.yaml
+    tokyo_area_code: Setagaya-ku
+    permission_status: RESTRICTED
+    is_active: false
+  - source_key: google_news_shibuya_ku
+    path: rss_sources/google_news_shibuya_ku.yaml
+    tokyo_area_code: Shibuya-ku
+    permission_status: RESTRICTED
+    is_active: false
+  - source_key: google_news_nakano_ku
+    path: rss_sources/google_news_nakano_ku.yaml
+    tokyo_area_code: Nakano-ku
+    permission_status: RESTRICTED
+    is_active: false
+  - source_key: google_news_suginami_ku
+    path: rss_sources/google_news_suginami_ku.yaml
+    tokyo_area_code: Suginami-ku
+    permission_status: RESTRICTED
+    is_active: false
+  - source_key: google_news_toshima_ku
+    path: rss_sources/google_news_toshima_ku.yaml
+    tokyo_area_code: Toshima-ku
+    permission_status: RESTRICTED
+    is_active: false
+  - source_key: google_news_kita_ku
+    path: rss_sources/google_news_kita_ku.yaml
+    tokyo_area_code: Kita-ku
+    permission_status: RESTRICTED
+    is_active: false
+  - source_key: google_news_arakawa_ku
+    path: rss_sources/google_news_arakawa_ku.yaml
+    tokyo_area_code: Arakawa-ku
+    permission_status: RESTRICTED
+    is_active: false
+  - source_key: google_news_itabashi_ku
+    path: rss_sources/google_news_itabashi_ku.yaml
+    tokyo_area_code: Itabashi-ku
+    permission_status: RESTRICTED
+    is_active: false
+  - source_key: google_news_nerima_ku
+    path: rss_sources/google_news_nerima_ku.yaml
+    tokyo_area_code: Nerima-ku
+    permission_status: RESTRICTED
+    is_active: false
+  - source_key: google_news_adachi_ku
+    path: rss_sources/google_news_adachi_ku.yaml
+    tokyo_area_code: Adachi-ku
+    permission_status: RESTRICTED
+    is_active: false
+  - source_key: google_news_katsushika_ku
+    path: rss_sources/google_news_katsushika_ku.yaml
+    tokyo_area_code: Katsushika-ku
+    permission_status: RESTRICTED
+    is_active: false
+  - source_key: google_news_edogawa_ku
+    path: rss_sources/google_news_edogawa_ku.yaml
+    tokyo_area_code: Edogawa-ku
+    permission_status: RESTRICTED
+    is_active: false
+  - source_key: google_news_hachioji_shi
+    path: rss_sources/google_news_hachioji_shi.yaml
+    tokyo_area_code: Hachioji-shi
+    permission_status: RESTRICTED
+    is_active: false
+  - source_key: google_news_tachikawa_shi
+    path: rss_sources/google_news_tachikawa_shi.yaml
+    tokyo_area_code: Tachikawa-shi
+    permission_status: RESTRICTED
+    is_active: false
+  - source_key: google_news_musashino_shi
+    path: rss_sources/google_news_musashino_shi.yaml
+    tokyo_area_code: Musashino-shi
+    permission_status: RESTRICTED
+    is_active: false
+  - source_key: google_news_mitaka_shi
+    path: rss_sources/google_news_mitaka_shi.yaml
+    tokyo_area_code: Mitaka-shi
+    permission_status: RESTRICTED
+    is_active: false
+  - source_key: google_news_ome_shi
+    path: rss_sources/google_news_ome_shi.yaml
+    tokyo_area_code: Ome-shi
+    permission_status: RESTRICTED
+    is_active: false
+  - source_key: google_news_fuchu_shi
+    path: rss_sources/google_news_fuchu_shi.yaml
+    tokyo_area_code: Fuchu-shi
+    permission_status: RESTRICTED
+    is_active: false
+  - source_key: google_news_akishima_shi
+    path: rss_sources/google_news_akishima_shi.yaml
+    tokyo_area_code: Akishima-shi
+    permission_status: RESTRICTED
+    is_active: false
+  - source_key: google_news_chofu_shi
+    path: rss_sources/google_news_chofu_shi.yaml
+    tokyo_area_code: Chofu-shi
+    permission_status: RESTRICTED
+    is_active: false
+  - source_key: google_news_machida_shi
+    path: rss_sources/google_news_machida_shi.yaml
+    tokyo_area_code: Machida-shi
+    permission_status: RESTRICTED
+    is_active: false
+  - source_key: google_news_koganei_shi
+    path: rss_sources/google_news_koganei_shi.yaml
+    tokyo_area_code: Koganei-shi
+    permission_status: RESTRICTED
+    is_active: false
+  - source_key: google_news_kodaira_shi
+    path: rss_sources/google_news_kodaira_shi.yaml
+    tokyo_area_code: Kodaira-shi
+    permission_status: RESTRICTED
+    is_active: false
+  - source_key: google_news_hino_shi
+    path: rss_sources/google_news_hino_shi.yaml
+    tokyo_area_code: Hino-shi
+    permission_status: RESTRICTED
+    is_active: false
+  - source_key: google_news_higashimurayama_shi
+    path: rss_sources/google_news_higashimurayama_shi.yaml
+    tokyo_area_code: Higashimurayama-shi
+    permission_status: RESTRICTED
+    is_active: false
+  - source_key: google_news_kokubunji_shi
+    path: rss_sources/google_news_kokubunji_shi.yaml
+    tokyo_area_code: Kokubunji-shi
+    permission_status: RESTRICTED
+    is_active: false
+  - source_key: google_news_kunitachi_shi
+    path: rss_sources/google_news_kunitachi_shi.yaml
+    tokyo_area_code: Kunitachi-shi
+    permission_status: RESTRICTED
+    is_active: false
+  - source_key: google_news_fussa_shi
+    path: rss_sources/google_news_fussa_shi.yaml
+    tokyo_area_code: Fussa-shi
+    permission_status: RESTRICTED
+    is_active: false
+  - source_key: google_news_komae_shi
+    path: rss_sources/google_news_komae_shi.yaml
+    tokyo_area_code: Komae-shi
+    permission_status: RESTRICTED
+    is_active: false
+  - source_key: google_news_higashiyamato_shi
+    path: rss_sources/google_news_higashiyamato_shi.yaml
+    tokyo_area_code: Higashiyamato-shi
+    permission_status: RESTRICTED
+    is_active: false
+  - source_key: google_news_kiyose_shi
+    path: rss_sources/google_news_kiyose_shi.yaml
+    tokyo_area_code: Kiyose-shi
+    permission_status: RESTRICTED
+    is_active: false
+  - source_key: google_news_higashikurume_shi
+    path: rss_sources/google_news_higashikurume_shi.yaml
+    tokyo_area_code: Higashikurume-shi
+    permission_status: RESTRICTED
+    is_active: false
+  - source_key: google_news_musashimurayama_shi
+    path: rss_sources/google_news_musashimurayama_shi.yaml
+    tokyo_area_code: Musashimurayama-shi
+    permission_status: RESTRICTED
+    is_active: false
+  - source_key: google_news_tama_shi
+    path: rss_sources/google_news_tama_shi.yaml
+    tokyo_area_code: Tama-shi
+    permission_status: RESTRICTED
+    is_active: false
+  - source_key: google_news_inagi_shi
+    path: rss_sources/google_news_inagi_shi.yaml
+    tokyo_area_code: Inagi-shi
+    permission_status: RESTRICTED
+    is_active: false
+  - source_key: google_news_hamura_shi
+    path: rss_sources/google_news_hamura_shi.yaml
+    tokyo_area_code: Hamura-shi
+    permission_status: RESTRICTED
+    is_active: false
+  - source_key: google_news_akiruno_shi
+    path: rss_sources/google_news_akiruno_shi.yaml
+    tokyo_area_code: Akiruno-shi
+    permission_status: RESTRICTED
+    is_active: false
+  - source_key: google_news_nishitokyo_shi
+    path: rss_sources/google_news_nishitokyo_shi.yaml
+    tokyo_area_code: Nishitokyo-shi
+    permission_status: RESTRICTED
+    is_active: false
+  - source_key: prtimes_official_rss
+    path: rss_sources/prtimes_official_rss.yaml
+    tokyo_area_code: null
+    permission_status: APPROVED
+    is_active: true
+
+# Alternate channels (2026-12-07): Open Data CSV APPROVED; Yahoo RESTRICTED (ToS).
+  - source_key: opendata_t000003d0000000027_csv
+    path: opendata_sources/opendata_t000003d0000000027_csv.yaml
+    tokyo_area_code: null
+    permission_status: APPROVED
+    is_active: true
+  - source_key: yahoo_news_domestic_category
+    path: yahoo_sources/yahoo_news_domestic_category.yaml
+    tokyo_area_code: null
+    permission_status: RESTRICTED
+    is_active: false
+  - source_key: yahoo_news_local_category
+    path: yahoo_sources/yahoo_news_local_category.yaml
+    tokyo_area_code: null
+    permission_status: RESTRICTED
+    is_active: false
+  - source_key: yahoo_news_local_topics
+    path: yahoo_sources/yahoo_news_local_topics.yaml
+    tokyo_area_code: null
+    permission_status: RESTRICTED
+    is_active: false
+  - source_key: gemini_tokyo_daily_discovery
+    path: ai_sources/gemini_tokyo_daily_discovery.yaml
+    tokyo_area_code: null
+    permission_status: APPROVED
+    is_active: true
+
 pilot_refs:
   - path: pilot_sources/shinjuku_ku.yaml
     tokyo_area_code: Shinjuku-ku
@@ -47,3 +326,10 @@ pilot_refs:
   - path: pilot_sources/hachioji_shi.yaml
     tokyo_area_code: Hachioji-shi
     permission_status: APPROVED
+
+rss_status: prtimes_approved_google_news_restricted_robots
+alternate_channels: tokyo_opendata_csv_approved_yahoo_restricted
+notes: >
+  49 Google News area feeds remain RESTRICTED (robots Disallow /rss).
+  Open Data event CSVs APPROVED; Yahoo RSS catalogued RESTRICTED (ToS).
+  49 Google News area feeds + 1 PR TIMES feed start as PENDING.

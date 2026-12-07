@@ -84,23 +84,25 @@ class EventPipeline:
                 source_priority=priority,
                 default_area=default_area,
             )
-            classification = self.enricher.enrich_offline(candidate)
+            classification = self.enricher.enrich(candidate)
             candidate = self.enricher.apply(candidate, classification)
-            if self.geocoder and candidate.address and candidate.latitude is None:
-                geo = self.geocoder.geocode(candidate.address)
-                if geo is not None:
-                    candidate.latitude = geo.latitude
-                    candidate.longitude = geo.longitude
             candidates.append(candidate)
 
+        # Validate (incl. 60-day horizon) before GSI geocode so bulk Open Data
+        # CSVs do not issue thousands of lookups for expired rows.
         validated: list[ValidatedCandidate] = []
         quarantined: list[ValidatedCandidate] = []
         for candidate in candidates:
             item = self.validate_candidate(candidate)
-            if item.is_valid:
-                validated.append(item)
-            else:
+            if not item.is_valid:
                 quarantined.append(item)
+                continue
+            if self.geocoder and item.address and item.latitude is None:
+                geo = self.geocoder.geocode(item.address)
+                if geo is not None:
+                    item.latitude = geo.latitude
+                    item.longitude = geo.longitude
+            validated.append(item)
 
         canonical = self.deduplicator.deduplicate(list(validated))
         graded: list[CanonicalEvent] = []
@@ -150,6 +152,15 @@ class EventPipeline:
                 quarantine_reason="end_date_before_start_date",
             )
 
+        # Sliding cleanup window: drop events that already ended 3+ days ago.
+        retention_floor = self.today - timedelta(days=3)
+        if end < retention_floor:
+            return ValidatedCandidate(
+                **data,
+                is_valid=False,
+                quarantine_reason="ended_before_retention_window",
+            )
+
         horizon_end = self.today + timedelta(days=INITIAL_LOAD_DAYS)
         if candidate.start_date > horizon_end:
             return ValidatedCandidate(
@@ -194,10 +205,31 @@ class EventPipeline:
         if start is None:
             missing.append("start_date")
         category_id = None
+        area = default_area
+        address = record.venue_name_ja
+        latitude = None
+        longitude = None
         if isinstance(record.raw, dict):
             raw_category = record.raw.get("category_id")
             if isinstance(raw_category, str):
                 category_id = raw_category
+            raw_area = record.raw.get("tokyo_area_code")
+            if isinstance(raw_area, str) and raw_area.strip():
+                area = raw_area.strip()
+            raw_address = record.raw.get("address")
+            if isinstance(raw_address, str) and raw_address.strip():
+                address = raw_address.strip()
+            try:
+                if record.raw.get("latitude") not in (None, ""):
+                    latitude = float(str(record.raw.get("latitude")))
+                if record.raw.get("longitude") not in (None, ""):
+                    longitude = float(str(record.raw.get("longitude")))
+            except (TypeError, ValueError):
+                latitude = None
+                longitude = None
+        if not address and area:
+            # Provisional Tokyo-scoped query string for free GSI geocoding.
+            address = f"東京都 {area}"
         return EventCandidate(
             source_key=observation.source_key,
             adapter_type=observation.adapter_type,
@@ -206,8 +238,11 @@ class EventPipeline:
             summary_ja=record.summary_ja,
             start_date=start,
             end_date=end,
-            tokyo_area_en=default_area,
+            tokyo_area_en=area,
             venue_name_ja=record.venue_name_ja,
+            address=address,
+            latitude=latitude,
+            longitude=longitude,
             is_participatory=record.is_participatory,
             category_id=category_id,
             missing_fields=missing,
@@ -224,6 +259,24 @@ class EventPipeline:
             return date.fromisoformat(text[:10])
         except ValueError:
             pass
+        # Municipal Open Data often uses YYYY/M/D or YYYY/MM/DD
+        for fmt in ("%Y/%m/%d", "%Y/%-m/%-d", "%Y-%m-%d", "%Y%m%d"):
+            try:
+                # %-m is Unix-only; emulate flexible slash dates below.
+                if fmt == "%Y/%-m/%-d":
+                    continue
+                stamp = text[:10] if fmt != "%Y%m%d" else text[:8]
+                return datetime.strptime(stamp, fmt).date()
+            except ValueError:
+                continue
+        slash = text.replace(".", "/").split(" ")[0]
+        parts = slash.split("/")
+        if len(parts) == 3 and all(p.isdigit() for p in parts):
+            try:
+                year, month, day = (int(parts[0]), int(parts[1]), int(parts[2]))
+                return date(year, month, day)
+            except ValueError:
+                pass
         # RFC 2822-ish: "Mon, 08 Dec 2025 10:00:00 +0900"
         months = {
             "Jan": 1,
@@ -251,5 +304,8 @@ class EventPipeline:
 
     @staticmethod
     def _looks_like_url(url: str) -> bool:
+        # Allow stable internal discovery URLs (Gemini daily fill).
+        if url.startswith("https://pickngo.internal/"):
+            return True
         parsed = urlparse(url)
         return parsed.scheme in {"http", "https"} and bool(parsed.netloc)

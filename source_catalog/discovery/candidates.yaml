@@ -1,0 +1,1258 @@
+version: 1
+updated_at: '2026-12-07T01:09:34.423320+00:00'
+candidates:
+- channel: tokyo_opendata
+  source_key: opendata_t000002d0000000029_csv
+  title: 家庭等における青少年の携帯電話・スマートフォン等の利用等に関する調査（平成28年度） (CSV)
+  adapter_type: open_data_csv
+  target_url: https://www.seikatubunka.metro.tokyo.lg.jp/tomin_anzen/about/jouhoukoukai-portal/opendata/28kateikeitaichousa/files/0000002023/28kateikeitaichousa-zenbun_269.csv
+  tokyo_area_code: null
+  publisher: 東京都都民安全総合対策本部
+  robots_allowed: true
+  robots_reason: Allowed by robots.txt
+  tos_risk: Municipal open data via CKAN; verify license per dataset
+  recommended_status: APPROVED
+  extra:
+    package_name: t000002d0000000029
+    format: CSV
+    resource_id: 9415df76-36f1-40ea-8d44-f762329d2db4
+- channel: tokyo_opendata
+  source_key: opendata_t000002d0000000030_csv
+  title: 家庭等における青少年の携帯電話・スマートフォン等の利用等に関する調査 (CSV)
+  adapter_type: open_data_csv
+  target_url: https://www.opendata.metro.tokyo.lg.jp/seisyounen/29kateikeitaichousa_zenbun_192.csv
+  tokyo_area_code: null
+  publisher: 東京都都民安全総合対策本部
+  robots_allowed: true
+  robots_reason: Allowed by robots.txt
+  tos_risk: Municipal open data via CKAN; verify license per dataset
+  recommended_status: APPROVED
+  extra:
+    package_name: t000002d0000000030
+    format: CSV
+    resource_id: a4940a1e-95ad-454e-83a1-38c328e218f7
+- channel: tokyo_opendata
+  source_key: opendata_t000003d0000000027_csv
+  title: 東京都イベント一覧 (CSV)
+  adapter_type: open_data_csv
+  target_url: https://www.opendata.metro.tokyo.lg.jp/suisyoudataset/130001_event.csv
+  tokyo_area_code: null
+  publisher: 東京都総務局
+  robots_allowed: true
+  robots_reason: Allowed by robots.txt
+  tos_risk: Municipal open data via CKAN; verify license per dataset
+  recommended_status: APPROVED
+  extra:
+    package_name: t000003d0000000027
+    format: CSV
+    resource_id: 08920071-6868-4697-81cc-980006569d4f
+- channel: tokyo_opendata
+  source_key: opendata_t000003d1700000054_csv
+  title: 東京の防災プラン進捗レポート2017 【第2部】◆ 震災対策（区部・多摩地域における地震）_６．　帰宅困難者による混乱防止 (CSV)
+  adapter_type: open_data_csv
+  target_url: https://www.bousai.metro.tokyo.lg.jp/content/opendata/csv/2017_2_056.csv
+  tokyo_area_code: null
+  publisher: 東京都総務局
+  robots_allowed: true
+  robots_reason: Allowed by robots.txt
+  tos_risk: Municipal open data via CKAN; verify license per dataset
+  recommended_status: APPROVED
+  extra:
+    package_name: t000003d1700000054
+    format: CSV
+    resource_id: 45d6f4d8-e5f6-473e-b209-eb5ac12a1a5f
+- channel: tokyo_opendata
+  source_key: opendata_t000003d2000000449_csv
+  title: 令和４年度東京都生活応援事業 (CSV)
+  adapter_type: open_data_csv
+  target_url: https://www.opendata.metro.tokyo.lg.jp/soumu/6_31_list.csv
+  tokyo_area_code: null
+  publisher: 東京都総務局
+  robots_allowed: true
+  robots_reason: Allowed by robots.txt
+  tos_risk: Municipal open data via CKAN; verify license per dataset
+  recommended_status: APPROVED
+  extra:
+    package_name: t000003d2000000449
+    format: CSV
+    resource_id: aed34108-c098-4a32-9d75-68f0807e7973
+- channel: tokyo_opendata
+  source_key: opendata_t000006d0000000006_csv
+  title: Tokyo Tokyo FESTIVAL スペシャル13イベント一覧 (CSV)
+  adapter_type: open_data_csv
+  target_url: https://www.opendata.metro.tokyo.lg.jp/seikatubunka/ttf-koubo/TTFSP13_even_2019.csv
+  tokyo_area_code: null
+  publisher: 東京都生活文化局
+  robots_allowed: true
+  robots_reason: Allowed by robots.txt
+  tos_risk: Municipal open data via CKAN; verify license per dataset
+  recommended_status: APPROVED
+  extra:
+    package_name: t000006d0000000006
+    format: CSV
+    resource_id: eebb5ddb-a041-488a-8c20-1934c8ba9dae
+- channel: tokyo_opendata
+  source_key: opendata_t000006d2000000006_csv
+  title: 「東京都女性活躍推進白書」を策定しました！_第１部　ライフイベントから見た女性の現状と課題 (CSV)
+  adapter_type: open_data_csv
+  target_url: https://www.opendata.metro.tokyo.lg.jp/seikatubunka/R3/hakusho-1_55.csv
+  tokyo_area_code: null
+  publisher: 東京都生活文化局
+  robots_allowed: true
+  robots_reason: Allowed by robots.txt
+  tos_risk: Municipal open data via CKAN; verify license per dataset
+  recommended_status: APPROVED
+  extra:
+    package_name: t000006d2000000006
+    format: CSV
+    resource_id: 63c782c1-5c1b-4c38-8435-aed174b6ccb4
+- channel: tokyo_opendata
+  source_key: opendata_t000006d2000000010_csv
+  title: 「都民のスポーツ活動・パラリンピックに関する世論調査」結果_調査結果の全文（PDF：3,063KB） (CSV)
+  adapter_type: open_data_csv
+  target_url: https://www.opendata.metro.tokyo.lg.jp/seikatubunka/R3/sport_paralympic_144.csv
+  tokyo_area_code: null
+  publisher: 東京都生活文化局
+  robots_allowed: true
+  robots_reason: Allowed by robots.txt
+  tos_risk: Municipal open data via CKAN; verify license per dataset
+  recommended_status: APPROVED
+  extra:
+    package_name: t000006d2000000010
+    format: CSV
+    resource_id: 606f3923-9b02-47ed-ae06-53773f5d4fe3
+- channel: tokyo_opendata
+  source_key: opendata_t000007d1800000001_csv
+  title: 東京都スポーツ推進総合計画（平成30（2018）年３月） (CSV)
+  adapter_type: open_data_csv
+  target_url: https://www.sports-tokyo-info.metro.tokyo.lg.jp/policyinformation/council/master_plan/doc/zenbun_75.csv
+  tokyo_area_code: null
+  publisher: 東京都オリンピック・パラリンピック準備局
+  robots_allowed: true
+  robots_reason: Allowed by robots.txt
+  tos_risk: Municipal open data via CKAN; verify license per dataset
+  recommended_status: APPROVED
+  extra:
+    package_name: t000007d1800000001
+    format: CSV
+    resource_id: 2cdde145-c629-4eb9-a111-d85c8ddaaa77
+- channel: tokyo_opendata
+  source_key: opendata_t000054d0000000076_csv
+  title: 調査報告書（全文） (CSV)
+  adapter_type: open_data_csv
+  target_url: https://www.fukushi.metro.tokyo.lg.jp/documents/d/fukushi/01_tougou_255
+  tokyo_area_code: null
+  publisher: 東京都福祉局
+  robots_allowed: true
+  robots_reason: Allowed by robots.txt
+  tos_risk: Municipal open data via CKAN; verify license per dataset
+  recommended_status: APPROVED
+  extra:
+    package_name: t000054d0000000076
+    format: CSV
+    resource_id: 9c6e6a07-a17d-4fed-9827-07085c17bfb5
+- channel: tokyo_opendata
+  source_key: opendata_t000056d0000000004_xlsx
+  title: スポーツを通じた健康増進事業における体力測定データ (XLSX)
+  adapter_type: open_data_csv
+  target_url: https://data.storage.data.metro.tokyo.lg.jp/sports/AllData2024_2025_Cleaning_260821.xlsx
+  tokyo_area_code: null
+  publisher: 東京都スポーツ推進本部
+  robots_allowed: false
+  robots_reason: robots.txt HTTP 403 treated as full disallow
+  tos_risk: Municipal open data via CKAN; verify license per dataset
+  recommended_status: PENDING
+  extra:
+    package_name: t000056d0000000004
+    format: XLSX
+    resource_id: c78355c0-e88a-4ca6-8b2f-cd6aac4d0f6f
+- channel: tokyo_opendata
+  source_key: opendata_t001001d0000000001_csv
+  title: 東京ビッグサイトのイベント情報 (CSV)
+  adapter_type: open_data_csv
+  target_url: https://www.opendata.metro.tokyo.lg.jp/tokyobigsight/tokyobigsighteventinformation.csv
+  tokyo_area_code: null
+  publisher: 東京ビッグサイト
+  robots_allowed: true
+  robots_reason: Allowed by robots.txt
+  tos_risk: Municipal open data via CKAN; verify license per dataset
+  recommended_status: APPROVED
+  extra:
+    package_name: t001001d0000000001
+    format: CSV
+    resource_id: f0e7ed41-5fc8-49bf-9ef8-104739957686
+- channel: tokyo_opendata
+  source_key: opendata_t131016d2025000001_csv
+  title: 地域のイベント会場（貸出可能施設）一覧 (CSV)
+  adapter_type: open_data_csv
+  target_url: https://www.opendata.metro.tokyo.lg.jp/chiyoda/131016_chiyodaku_chiikinoeventspace.csv
+  tokyo_area_code: Chiyoda-ku
+  publisher: 千代田区
+  robots_allowed: true
+  robots_reason: Allowed by robots.txt
+  tos_risk: Municipal open data via CKAN; verify license per dataset
+  recommended_status: APPROVED
+  extra:
+    package_name: t131016d2025000001
+    format: CSV
+    resource_id: 17bffae7-6acd-4eb1-924e-9c960a219a3a
+- channel: tokyo_opendata
+  source_key: opendata_t131024d0000000041_csv
+  title: イベント一覧 (CSV)
+  adapter_type: open_data_csv
+  target_url: https://www.city.chuo.lg.jp/documents/984/event.csv
+  tokyo_area_code: Chuo-ku
+  publisher: 中央区
+  robots_allowed: true
+  robots_reason: Allowed by robots.txt
+  tos_risk: Municipal open data via CKAN; verify license per dataset
+  recommended_status: APPROVED
+  extra:
+    package_name: t131024d0000000041
+    format: CSV
+    resource_id: 564dd260-2b55-4c81-ab49-f4852dbff285
+- channel: tokyo_opendata
+  source_key: opendata_t131024d2025000001_csv
+  title: 地域のイベント会場（貸出可能施設）一覧 (CSV)
+  adapter_type: open_data_csv
+  target_url: https://www.opendata.metro.tokyo.lg.jp/chuo/131024_chuoku_chiikinoeventspace.csv
+  tokyo_area_code: Chuo-ku
+  publisher: 中央区
+  robots_allowed: true
+  robots_reason: Allowed by robots.txt
+  tos_risk: Municipal open data via CKAN; verify license per dataset
+  recommended_status: APPROVED
+  extra:
+    package_name: t131024d2025000001
+    format: CSV
+    resource_id: 0182d7e1-877f-4dd3-ad9b-c59f5e4559b6
+- channel: tokyo_opendata
+  source_key: opendata_t131032d0000000003_csv
+  title: 港区イベント情報 (CSV)
+  adapter_type: open_data_csv
+  target_url: https://opendata.city.minato.tokyo.jp/dataset/abb98f48-76fb-4013-9d7e-d3028830e7f2/resource/53b60f4a-f39e-41f2-b7a6-41f5c7ab23d3/download/minatokueventjoho.csv
+  tokyo_area_code: Minato-ku
+  publisher: 港区
+  robots_allowed: true
+  robots_reason: Allowed by robots.txt
+  tos_risk: Municipal open data via CKAN; verify license per dataset
+  recommended_status: APPROVED
+  extra:
+    package_name: t131032d0000000003
+    format: CSV
+    resource_id: f48f469c-06c2-4fd4-9d7e-98db3c0dd219
+- channel: tokyo_opendata
+  source_key: opendata_t131032d0000000279_csv
+  title: 施設予約システム対象施設一覧 (CSV)
+  adapter_type: open_data_csv
+  target_url: https://opendata.city.minato.tokyo.jp/dataset/e1aae75a-8067-4f70-9358-cf1644d946a9/resource/c1f61a00-8d5e-490b-829b-dba622259451/download/131032_minatoku_shisetsuyoyaku.csv
+  tokyo_area_code: Minato-ku
+  publisher: 港区
+  robots_allowed: true
+  robots_reason: Allowed by robots.txt
+  tos_risk: Municipal open data via CKAN; verify license per dataset
+  recommended_status: APPROVED
+  extra:
+    package_name: t131032d0000000279
+    format: CSV
+    resource_id: 4821a9e2-b7b1-4290-be7f-522a9f589b30
+- channel: tokyo_opendata
+  source_key: opendata_t131041d0000000122_csv
+  title: 新宿区の新宿区のイベント情報一覧 (CSV)
+  adapter_type: open_data_csv
+  target_url: https://www.city.shinjuku.lg.jp/content/000399973.csv
+  tokyo_area_code: Shinjuku-ku
+  publisher: 新宿区
+  robots_allowed: true
+  robots_reason: Allowed by robots.txt
+  tos_risk: Municipal open data via CKAN; verify license per dataset
+  recommended_status: APPROVED
+  extra:
+    package_name: t131041d0000000122
+    format: CSV
+    resource_id: cbb91065-52b7-4b6c-a567-68defe5ae1ea
+- channel: tokyo_opendata
+  source_key: opendata_t131041d2025000001_csv
+  title: 地域のイベント会場（貸出可能施設）一覧 (CSV)
+  adapter_type: open_data_csv
+  target_url: https://www.opendata.metro.tokyo.lg.jp/shinjyuku/131041_shinjukuku_chiikinoeventspace.csv
+  tokyo_area_code: Shinjuku-ku
+  publisher: 新宿区
+  robots_allowed: true
+  robots_reason: Allowed by robots.txt
+  tos_risk: Municipal open data via CKAN; verify license per dataset
+  recommended_status: APPROVED
+  extra:
+    package_name: t131041d2025000001
+    format: CSV
+    resource_id: 425bcf7f-7c13-46be-9e50-ef0375bab12f
+- channel: tokyo_opendata
+  source_key: opendata_t131059d0000000001_csv
+  title: イベント一覧 (CSV)
+  adapter_type: open_data_csv
+  target_url: https://www.city.bunkyo.lg.jp/documents/6059/131059_event.csv
+  tokyo_area_code: Bunkyo-ku
+  publisher: 文京区
+  robots_allowed: true
+  robots_reason: Allowed by robots.txt
+  tos_risk: Municipal open data via CKAN; verify license per dataset
+  recommended_status: APPROVED
+  extra:
+    package_name: t131059d0000000001
+    format: CSV
+    resource_id: 3567ff4c-2aee-48dc-92e0-df4528e1011f
+- channel: tokyo_opendata
+  source_key: opendata_t131059d0000000001_xlsx
+  title: イベント一覧 (XLSX)
+  adapter_type: open_data_csv
+  target_url: https://www.city.bunkyo.lg.jp/documents/6059/131059_event.xlsx
+  tokyo_area_code: Bunkyo-ku
+  publisher: 文京区
+  robots_allowed: true
+  robots_reason: Allowed by robots.txt
+  tos_risk: Municipal open data via CKAN; verify license per dataset
+  recommended_status: PENDING
+  extra:
+    package_name: t131059d0000000001
+    format: XLSX
+    resource_id: ae888e1e-324d-4250-8101-d5a42196bc33
+- channel: tokyo_opendata
+  source_key: opendata_t131059d2025000001_csv
+  title: 地域のイベント会場（貸出可能施設）一覧 (CSV)
+  adapter_type: open_data_csv
+  target_url: https://www.opendata.metro.tokyo.lg.jp/bunkyo/131059_bunkyoku_chiikinoeventspace.csv
+  tokyo_area_code: Bunkyo-ku
+  publisher: 文京区
+  robots_allowed: true
+  robots_reason: Allowed by robots.txt
+  tos_risk: Municipal open data via CKAN; verify license per dataset
+  recommended_status: APPROVED
+  extra:
+    package_name: t131059d2025000001
+    format: CSV
+    resource_id: 97db6e13-7a32-44dc-8d7f-1479d1b8b76f
+- channel: tokyo_opendata
+  source_key: opendata_t131075d0000000016_xlsx
+  title: 行政基礎資料集（令和2年度版） 11 観光 (XLSX)
+  adapter_type: open_data_csv
+  target_url: https://www.city.sumida.lg.jp/kuseijoho/sumida_info/opendata/opendata_ichiran/gyoseikisosiryo/20200401/11_kankou.files/11-4.xlsx
+  tokyo_area_code: Sumida-ku
+  publisher: 墨田区
+  robots_allowed: true
+  robots_reason: Allowed by robots.txt
+  tos_risk: Municipal open data via CKAN; verify license per dataset
+  recommended_status: PENDING
+  extra:
+    package_name: t131075d0000000016
+    format: XLSX
+    resource_id: 79d86ecf-4d5c-4ae7-b772-86f8f177758a
+- channel: tokyo_opendata
+  source_key: opendata_t131075d0000000029_xlsx
+  title: 行政基礎資料集（令和元年度版） 11 観光 (XLSX)
+  adapter_type: open_data_csv
+  target_url: https://www.city.sumida.lg.jp/kuseijoho/sumida_info/opendata/opendata_ichiran/gyoseikisosiryo/20190401/11_kankou.files/11-4.xlsx
+  tokyo_area_code: Sumida-ku
+  publisher: 墨田区
+  robots_allowed: true
+  robots_reason: Allowed by robots.txt
+  tos_risk: Municipal open data via CKAN; verify license per dataset
+  recommended_status: PENDING
+  extra:
+    package_name: t131075d0000000029
+    format: XLSX
+    resource_id: f54fb8d2-7076-4acb-b16b-3220ead4c2be
+- channel: tokyo_opendata
+  source_key: opendata_t131075d0000000042_xlsx
+  title: 行政基礎資料集（平成30年4月1日基準） 11 観光 (XLSX)
+  adapter_type: open_data_csv
+  target_url: https://www.city.sumida.lg.jp/kuseijoho/sumida_info/opendata/opendata_ichiran/gyoseikisosiryo/20180401/11_kankou.files/11-4.xlsx
+  tokyo_area_code: Sumida-ku
+  publisher: 墨田区
+  robots_allowed: true
+  robots_reason: Allowed by robots.txt
+  tos_risk: Municipal open data via CKAN; verify license per dataset
+  recommended_status: PENDING
+  extra:
+    package_name: t131075d0000000042
+    format: XLSX
+    resource_id: 7f56b0b7-8eed-4889-8a78-c1c2ea98902e
+- channel: tokyo_opendata
+  source_key: opendata_t131075d0000000055_xlsx
+  title: 行政基礎資料集（平成29年4月1日基準） 11 観光 (XLSX)
+  adapter_type: open_data_csv
+  target_url: https://www.city.sumida.lg.jp/kuseijoho/sumida_info/opendata/opendata_ichiran/gyoseikisosiryo/20170401/11_kankou.files/11-4.xlsx
+  tokyo_area_code: Sumida-ku
+  publisher: 墨田区
+  robots_allowed: true
+  robots_reason: Allowed by robots.txt
+  tos_risk: Municipal open data via CKAN; verify license per dataset
+  recommended_status: PENDING
+  extra:
+    package_name: t131075d0000000055
+    format: XLSX
+    resource_id: 3b7766ea-5286-4c10-abff-c7c880ba8d80
+- channel: tokyo_opendata
+  source_key: opendata_t131075d0000000072_csv
+  title: 行政基礎資料集（平成28年4月1日基準） 観光 (CSV)
+  adapter_type: open_data_csv
+  target_url: https://www.city.sumida.lg.jp/kuseijoho/sumida_info/opendata/opendata_ichiran/gyoseikisosiryo/20160401/11.files/11-4.csv
+  tokyo_area_code: Sumida-ku
+  publisher: 墨田区
+  robots_allowed: true
+  robots_reason: Allowed by robots.txt
+  tos_risk: Municipal open data via CKAN; verify license per dataset
+  recommended_status: APPROVED
+  extra:
+    package_name: t131075d0000000072
+    format: CSV
+    resource_id: 861b8408-e9a2-4297-a380-8825d0be6616
+- channel: tokyo_opendata
+  source_key: opendata_t131075d0000000089_xls
+  title: 行政基礎資料集（平成27年4月1日基準） 観光 (XLS)
+  adapter_type: open_data_csv
+  target_url: https://www.city.sumida.lg.jp/kuseijoho/sumida_info/opendata/opendata_ichiran/gyoseikisosiryo/20150401/kanko.files/11-4.xls
+  tokyo_area_code: Sumida-ku
+  publisher: 墨田区
+  robots_allowed: true
+  robots_reason: Allowed by robots.txt
+  tos_risk: Municipal open data via CKAN; verify license per dataset
+  recommended_status: PENDING
+  extra:
+    package_name: t131075d0000000089
+    format: XLS
+    resource_id: 404a5955-ce7c-474b-8aa7-29c69874a31f
+- channel: tokyo_opendata
+  source_key: opendata_t131075d0000000098_csv
+  title: イベント・講座情報 (CSV)
+  adapter_type: open_data_csv
+  target_url: https://www.city.sumida.lg.jp/opendata/event_open.csv
+  tokyo_area_code: Sumida-ku
+  publisher: 墨田区
+  robots_allowed: true
+  robots_reason: Allowed by robots.txt
+  tos_risk: Municipal open data via CKAN; verify license per dataset
+  recommended_status: APPROVED
+  extra:
+    package_name: t131075d0000000098
+    format: CSV
+    resource_id: ef373520-a052-4001-b816-257dc14d79c7
+- channel: tokyo_opendata
+  source_key: opendata_t131075d0000000129_xlsx
+  title: 行政基礎資料集（令和3年度版） 11 観光 (XLSX)
+  adapter_type: open_data_csv
+  target_url: https://www.city.sumida.lg.jp/kuseijoho/sumida_info/opendata/opendata_ichiran/gyoseikisosiryo/20210401/11_kankou.files/11-4.xlsx
+  tokyo_area_code: Sumida-ku
+  publisher: 墨田区
+  robots_allowed: true
+  robots_reason: Allowed by robots.txt
+  tos_risk: Municipal open data via CKAN; verify license per dataset
+  recommended_status: PENDING
+  extra:
+    package_name: t131075d0000000129
+    format: XLSX
+    resource_id: c20fdcb7-b877-40b7-8cb8-bea8704b470b
+- channel: tokyo_opendata
+  source_key: opendata_t131075d0000000136_csv
+  title: イベント一覧 (CSV)
+  adapter_type: open_data_csv
+  target_url: https://www.opendata.metro.tokyo.lg.jp/sumida/131075_event.csv
+  tokyo_area_code: Sumida-ku
+  publisher: 墨田区
+  robots_allowed: true
+  robots_reason: Allowed by robots.txt
+  tos_risk: Municipal open data via CKAN; verify license per dataset
+  recommended_status: APPROVED
+  extra:
+    package_name: t131075d0000000136
+    format: CSV
+    resource_id: 379f2cd8-0def-4705-8f5f-f812cb6a610a
+- channel: tokyo_opendata
+  source_key: opendata_t131083d0000000017_csv
+  title: イベント一覧 (CSV)
+  adapter_type: open_data_csv
+  target_url: https://www.opendata.metro.tokyo.lg.jp/koto/131083_012_event.csv
+  tokyo_area_code: Koto-ku
+  publisher: 江東区
+  robots_allowed: true
+  robots_reason: Allowed by robots.txt
+  tos_risk: Municipal open data via CKAN; verify license per dataset
+  recommended_status: APPROVED
+  extra:
+    package_name: t131083d0000000017
+    format: CSV
+    resource_id: 9a987a3d-3b24-4612-a88f-c71f445d1f73
+- channel: tokyo_opendata
+  source_key: opendata_t131083d2025000001_csv
+  title: 地域のイベント会場（貸出可能施設）一覧 (CSV)
+  adapter_type: open_data_csv
+  target_url: https://www.opendata.metro.tokyo.lg.jp/koto/131083_kotoku_chiikinoeventspace.csv
+  tokyo_area_code: Koto-ku
+  publisher: 江東区
+  robots_allowed: true
+  robots_reason: Allowed by robots.txt
+  tos_risk: Municipal open data via CKAN; verify license per dataset
+  recommended_status: APPROVED
+  extra:
+    package_name: t131083d2025000001
+    format: CSV
+    resource_id: 581af96b-00e5-4655-86c1-d3821beecb12
+- channel: tokyo_opendata
+  source_key: opendata_t131091d2025000001_csv
+  title: 地域のイベント会場（貸出可能施設）一覧 (CSV)
+  adapter_type: open_data_csv
+  target_url: https://www.opendata.metro.tokyo.lg.jp/shinagawa/131091_shinagawaku_chiikinoeventspace.csv
+  tokyo_area_code: Shinagawa-ku
+  publisher: 品川区
+  robots_allowed: true
+  robots_reason: Allowed by robots.txt
+  tos_risk: Municipal open data via CKAN; verify license per dataset
+  recommended_status: APPROVED
+  extra:
+    package_name: t131091d2025000001
+    format: CSV
+    resource_id: dc5c5500-60c6-4c24-8a3a-8b72339d6e42
+- channel: tokyo_opendata
+  source_key: opendata_t131113d2025000001_csv
+  title: 地域のイベント会場（貸出可能施設）一覧 (CSV)
+  adapter_type: open_data_csv
+  target_url: https://www.opendata.metro.tokyo.lg.jp/ota/131113_otaku_chiikinoeventspace.csv
+  tokyo_area_code: Ota-ku
+  publisher: 大田区
+  robots_allowed: true
+  robots_reason: Allowed by robots.txt
+  tos_risk: Municipal open data via CKAN; verify license per dataset
+  recommended_status: APPROVED
+  extra:
+    package_name: t131113d2025000001
+    format: CSV
+    resource_id: b50f3bd7-b021-410c-af3c-b13ab7e1b749
+- channel: tokyo_opendata
+  source_key: opendata_t131121d2025000001_csv
+  title: 地域のイベント会場（貸出可能施設）一覧 (CSV)
+  adapter_type: open_data_csv
+  target_url: https://www.opendata.metro.tokyo.lg.jp/setagaya/131121_setagayaku_chiikinoeventspace.csv
+  tokyo_area_code: Setagaya-ku
+  publisher: 世田谷区
+  robots_allowed: true
+  robots_reason: Allowed by robots.txt
+  tos_risk: Municipal open data via CKAN; verify license per dataset
+  recommended_status: APPROVED
+  extra:
+    package_name: t131121d2025000001
+    format: CSV
+    resource_id: 84a2a81c-bdc2-4ab9-ac5e-06684651acea
+- channel: tokyo_opendata
+  source_key: opendata_t131148d2025000001_csv
+  title: 地域のイベント会場（貸出可能施設）一覧 (CSV)
+  adapter_type: open_data_csv
+  target_url: https://www.opendata.metro.tokyo.lg.jp/nakano/131148_nakanoku_chiikinoeventspace.csv
+  tokyo_area_code: Nakano-ku
+  publisher: 中野区
+  robots_allowed: true
+  robots_reason: Allowed by robots.txt
+  tos_risk: Municipal open data via CKAN; verify license per dataset
+  recommended_status: APPROVED
+  extra:
+    package_name: t131148d2025000001
+    format: CSV
+    resource_id: c753114b-80d1-42b0-a8d1-c39611c7107d
+- channel: tokyo_opendata
+  source_key: opendata_t131156d2025000001_csv
+  title: 地域のイベント会場（貸出可能施設）一覧 (CSV)
+  adapter_type: open_data_csv
+  target_url: https://www.opendata.metro.tokyo.lg.jp/suginami/131156_suginamiku_chiikinoeventspace.csv
+  tokyo_area_code: Suginami-ku
+  publisher: 杉並区
+  robots_allowed: true
+  robots_reason: Allowed by robots.txt
+  tos_risk: Municipal open data via CKAN; verify license per dataset
+  recommended_status: APPROVED
+  extra:
+    package_name: t131156d2025000001
+    format: CSV
+    resource_id: 364b2841-9cb4-4191-9b81-6ca7ba40337d
+- channel: tokyo_opendata
+  source_key: opendata_t131164d0000000006_csv
+  title: イベント一覧（地方公共団体にて開催されるイベントの一覧） (CSV)
+  adapter_type: open_data_csv
+  target_url: https://www.opendata.metro.tokyo.lg.jp/toyoshima/R4_event.csv
+  tokyo_area_code: Toshima-ku
+  publisher: 豊島区
+  robots_allowed: true
+  robots_reason: Allowed by robots.txt
+  tos_risk: Municipal open data via CKAN; verify license per dataset
+  recommended_status: APPROVED
+  extra:
+    package_name: t131164d0000000006
+    format: CSV
+    resource_id: 9237abd9-f802-46b9-8d4b-dfb1ae32fe17
+- channel: tokyo_opendata
+  source_key: opendata_t131164d2025000001_csv
+  title: 地域のイベント会場（貸出可能施設）一覧 (CSV)
+  adapter_type: open_data_csv
+  target_url: https://www.opendata.metro.tokyo.lg.jp/toshima/131164_toshimaku_chiikinoeventspace.csv
+  tokyo_area_code: Toshima-ku
+  publisher: 豊島区
+  robots_allowed: true
+  robots_reason: Allowed by robots.txt
+  tos_risk: Municipal open data via CKAN; verify license per dataset
+  recommended_status: APPROVED
+  extra:
+    package_name: t131164d2025000001
+    format: CSV
+    resource_id: 4a20a601-8dab-4001-9b0f-ddabc2b12fdd
+- channel: tokyo_opendata
+  source_key: opendata_t131181d2025000001_csv
+  title: 地域のイベント会場（貸出可能施設）一覧 (CSV)
+  adapter_type: open_data_csv
+  target_url: https://www.opendata.metro.tokyo.lg.jp/arakawa/131181_arakawaku_chiikinoeventspace.csv
+  tokyo_area_code: Arakawa-ku
+  publisher: 荒川区
+  robots_allowed: true
+  robots_reason: Allowed by robots.txt
+  tos_risk: Municipal open data via CKAN; verify license per dataset
+  recommended_status: APPROVED
+  extra:
+    package_name: t131181d2025000001
+    format: CSV
+    resource_id: 96d1aed6-5673-4ca5-8237-7c6a8a8de883
+- channel: tokyo_opendata
+  source_key: opendata_t131199d0000000141_csv
+  title: イベント情報（オープンデータ） (CSV)
+  adapter_type: open_data_csv
+  target_url: https://www.city.itabashi.tokyo.jp/_res/projects/default_project/_page_/001/010/229/20260210.csv
+  tokyo_area_code: Itabashi-ku
+  publisher: 板橋区
+  robots_allowed: true
+  robots_reason: Allowed by robots.txt
+  tos_risk: Municipal open data via CKAN; verify license per dataset
+  recommended_status: APPROVED
+  extra:
+    package_name: t131199d0000000141
+    format: CSV
+    resource_id: 41f51cf0-f8f2-4287-a895-3c23e085e974
+- channel: tokyo_opendata
+  source_key: opendata_t131199d2025000001_csv
+  title: 地域のイベント会場（貸出可能施設）一覧 (CSV)
+  adapter_type: open_data_csv
+  target_url: https://www.opendata.metro.tokyo.lg.jp/itabashi/131199_itabashiku_chiikinoeventspace.csv
+  tokyo_area_code: Itabashi-ku
+  publisher: 板橋区
+  robots_allowed: true
+  robots_reason: Allowed by robots.txt
+  tos_risk: Municipal open data via CKAN; verify license per dataset
+  recommended_status: APPROVED
+  extra:
+    package_name: t131199d2025000001
+    format: CSV
+    resource_id: 64dd3eae-27af-4b4d-b755-3702a3764648
+- channel: tokyo_opendata
+  source_key: opendata_t131229d2025000001_csv
+  title: 地域のイベント会場（貸出可能施設）一覧 (CSV)
+  adapter_type: open_data_csv
+  target_url: https://www.opendata.metro.tokyo.lg.jp/katsushika/131229_katsushikaku_chiikinoeventspace.csv
+  tokyo_area_code: Katsushika-ku
+  publisher: 葛飾区
+  robots_allowed: true
+  robots_reason: Allowed by robots.txt
+  tos_risk: Municipal open data via CKAN; verify license per dataset
+  recommended_status: APPROVED
+  extra:
+    package_name: t131229d2025000001
+    format: CSV
+    resource_id: f9e2d16c-e2d3-4f9d-9b35-dc5d32e802d8
+- channel: tokyo_opendata
+  source_key: opendata_t131237d2025000001_csv
+  title: 地域のイベント会場（貸出可能施設）一覧 (CSV)
+  adapter_type: open_data_csv
+  target_url: https://www.opendata.metro.tokyo.lg.jp/edogawa/131237_edogawaku_chiikinoeventspace.csv
+  tokyo_area_code: Edogawa-ku
+  publisher: 江戸川区
+  robots_allowed: true
+  robots_reason: Allowed by robots.txt
+  tos_risk: Municipal open data via CKAN; verify license per dataset
+  recommended_status: APPROVED
+  extra:
+    package_name: t131237d2025000001
+    format: CSV
+    resource_id: 094ea3a6-e0ff-47eb-bae0-514c4e779c0a
+- channel: tokyo_opendata
+  source_key: opendata_t131237d3100000008_csv
+  title: イベント一覧 (CSV)
+  adapter_type: open_data_csv
+  target_url: https://www.opendata.metro.tokyo.lg.jp/edogawa/131237_event.csv
+  tokyo_area_code: Edogawa-ku
+  publisher: 江戸川区
+  robots_allowed: true
+  robots_reason: Allowed by robots.txt
+  tos_risk: Municipal open data via CKAN; verify license per dataset
+  recommended_status: APPROVED
+  extra:
+    package_name: t131237d3100000008
+    format: CSV
+    resource_id: 592a63ac-b905-4641-84c2-53d39a33e08e
+- channel: tokyo_opendata
+  source_key: opendata_t132012d2025000001_csv
+  title: 地域のイベント会場（貸出可能施設）一覧 (CSV)
+  adapter_type: open_data_csv
+  target_url: https://www.opendata.metro.tokyo.lg.jp/hachioji/132012_hachioujishi_chiikinoeventspace.csv
+  tokyo_area_code: Hachioji-shi
+  publisher: 八王子市
+  robots_allowed: true
+  robots_reason: Allowed by robots.txt
+  tos_risk: Municipal open data via CKAN; verify license per dataset
+  recommended_status: APPROVED
+  extra:
+    package_name: t132012d2025000001
+    format: CSV
+    resource_id: 5d127d6e-1505-4889-8cf2-7e65818ff1e3
+- channel: tokyo_opendata
+  source_key: opendata_t132039d2025000001_csv
+  title: 地域のイベント会場（貸出可能施設）一覧 (CSV)
+  adapter_type: open_data_csv
+  target_url: https://www.opendata.metro.tokyo.lg.jp/musashino/132039_musashinoshi_chiikinoeventspace.csv
+  tokyo_area_code: Musashino-shi
+  publisher: 武蔵野市
+  robots_allowed: true
+  robots_reason: Allowed by robots.txt
+  tos_risk: Municipal open data via CKAN; verify license per dataset
+  recommended_status: APPROVED
+  extra:
+    package_name: t132039d2025000001
+    format: CSV
+    resource_id: 99062a83-d914-4edd-91f3-12677a34924b
+- channel: tokyo_opendata
+  source_key: opendata_t132055d0000000007_xlsx
+  title: 東京都青梅市におけるイベント一覧 (XLSX)
+  adapter_type: open_data_csv
+  target_url: https://www.opendata.metro.tokyo.lg.jp/ome/132055_event.xlsx
+  tokyo_area_code: Ome-shi
+  publisher: 青梅市
+  robots_allowed: true
+  robots_reason: Allowed by robots.txt
+  tos_risk: Municipal open data via CKAN; verify license per dataset
+  recommended_status: PENDING
+  extra:
+    package_name: t132055d0000000007
+    format: XLSX
+    resource_id: b92ce34a-999e-4c33-ad2e-d9f87a64ff3f
+- channel: tokyo_opendata
+  source_key: opendata_t132055d2025000001_csv
+  title: 地域のイベント会場（貸出可能施設）一覧 (CSV)
+  adapter_type: open_data_csv
+  target_url: https://www.opendata.metro.tokyo.lg.jp/ome/132055_omeshi_chiikinoeventspace.csv
+  tokyo_area_code: Ome-shi
+  publisher: 青梅市
+  robots_allowed: true
+  robots_reason: Allowed by robots.txt
+  tos_risk: Municipal open data via CKAN; verify license per dataset
+  recommended_status: APPROVED
+  extra:
+    package_name: t132055d2025000001
+    format: CSV
+    resource_id: 49268dda-44d1-46e4-854b-f2f7730993e7
+- channel: tokyo_opendata
+  source_key: opendata_t132063d2025000001_csv
+  title: 地域のイベント会場（貸出可能施設）一覧 (CSV)
+  adapter_type: open_data_csv
+  target_url: https://www.opendata.metro.tokyo.lg.jp/fuchu/132063_fuchushi_chiikinoeventspace.csv
+  tokyo_area_code: Fuchu-shi
+  publisher: 府中市
+  robots_allowed: true
+  robots_reason: Allowed by robots.txt
+  tos_risk: Municipal open data via CKAN; verify license per dataset
+  recommended_status: APPROVED
+  extra:
+    package_name: t132063d2025000001
+    format: CSV
+    resource_id: 374418b2-9054-4f21-8c01-fe89f2778ff5
+- channel: tokyo_opendata
+  source_key: opendata_t132071d2025000001_csv
+  title: 地域のイベント会場（貸出可能施設）一覧 (CSV)
+  adapter_type: open_data_csv
+  target_url: https://www.opendata.metro.tokyo.lg.jp/akishima/132071_akishimashi_chiikinoeventspace.csv
+  tokyo_area_code: Akishima-shi
+  publisher: 昭島市
+  robots_allowed: true
+  robots_reason: Allowed by robots.txt
+  tos_risk: Municipal open data via CKAN; verify license per dataset
+  recommended_status: APPROVED
+  extra:
+    package_name: t132071d2025000001
+    format: CSV
+    resource_id: 0691af25-b77c-410e-9d51-a5205c2ffc3e
+- channel: tokyo_opendata
+  source_key: opendata_t132080d2025000001_csv
+  title: 地域のイベント会場（貸出可能施設）一覧 (CSV)
+  adapter_type: open_data_csv
+  target_url: https://www.opendata.metro.tokyo.lg.jp/chofu/132080_chofushi_chiikinoeventspace.csv
+  tokyo_area_code: Chofu-shi
+  publisher: 調布市
+  robots_allowed: true
+  robots_reason: Allowed by robots.txt
+  tos_risk: Municipal open data via CKAN; verify license per dataset
+  recommended_status: APPROVED
+  extra:
+    package_name: t132080d2025000001
+    format: CSV
+    resource_id: 3db0201a-d107-406d-8a9d-3aa74f10078d
+- channel: tokyo_opendata
+  source_key: opendata_t132080d3100000418_xls
+  title: 観光施設・イベント一覧 (XLS)
+  adapter_type: open_data_csv
+  target_url: https://www.city.chofu.lg.jp/documents/4692/kankou.xls
+  tokyo_area_code: Chofu-shi
+  publisher: 調布市
+  robots_allowed: true
+  robots_reason: Allowed by robots.txt
+  tos_risk: Municipal open data via CKAN; verify license per dataset
+  recommended_status: PENDING
+  extra:
+    package_name: t132080d3100000418
+    format: XLS
+    resource_id: 1f902014-8869-45e6-8142-089dec96c4bc
+- channel: tokyo_opendata
+  source_key: opendata_t132098d0000000075_csv
+  title: イベント一覧 (CSV)
+  adapter_type: open_data_csv
+  target_url: https://www.city.machida.tokyo.jp/shisei/opendata/sangyo/event.files/132098_event.csv
+  tokyo_area_code: Machida-shi
+  publisher: 町田市
+  robots_allowed: true
+  robots_reason: Allowed by robots.txt
+  tos_risk: Municipal open data via CKAN; verify license per dataset
+  recommended_status: APPROVED
+  extra:
+    package_name: t132098d0000000075
+    format: CSV
+    resource_id: 70704079-bae8-4e1a-a435-ed3edd91490a
+- channel: tokyo_opendata
+  source_key: opendata_t132101d0000000029_csv
+  title: イベント一覧 (CSV)
+  adapter_type: open_data_csv
+  target_url: https://www.opendata.metro.tokyo.lg.jp/koganei/12_event.csv
+  tokyo_area_code: Koganei-shi
+  publisher: 小金井市
+  robots_allowed: true
+  robots_reason: Allowed by robots.txt
+  tos_risk: Municipal open data via CKAN; verify license per dataset
+  recommended_status: APPROVED
+  extra:
+    package_name: t132101d0000000029
+    format: CSV
+    resource_id: 0dc0fc26-a9c9-4e0e-b568-3c5065ea8d7f
+- channel: tokyo_opendata
+  source_key: opendata_t132101d2025000001_csv
+  title: 地域のイベント会場（貸出可能施設）一覧 (CSV)
+  adapter_type: open_data_csv
+  target_url: https://www.opendata.metro.tokyo.lg.jp/koganei/132101_koganeishi_chiikinoeventspace.csv
+  tokyo_area_code: Koganei-shi
+  publisher: 小金井市
+  robots_allowed: true
+  robots_reason: Allowed by robots.txt
+  tos_risk: Municipal open data via CKAN; verify license per dataset
+  recommended_status: APPROVED
+  extra:
+    package_name: t132101d2025000001
+    format: CSV
+    resource_id: 0a9465a5-46d8-4d76-9833-67261195686e
+- channel: tokyo_opendata
+  source_key: opendata_t132136d2025000001_csv
+  title: 地域のイベント会場（貸出可能施設）一覧 (CSV)
+  adapter_type: open_data_csv
+  target_url: https://www.opendata.metro.tokyo.lg.jp/higashimurayama/132136_higashimurayamashi_chiikinoeventspace.csv
+  tokyo_area_code: Higashimurayama-shi
+  publisher: 東村山市
+  robots_allowed: true
+  robots_reason: Allowed by robots.txt
+  tos_risk: Municipal open data via CKAN; verify license per dataset
+  recommended_status: APPROVED
+  extra:
+    package_name: t132136d2025000001
+    format: CSV
+    resource_id: 6618ad59-0b40-4432-b7f8-bdbc3c737d84
+- channel: tokyo_opendata
+  source_key: opendata_t132136d3100000015_csv
+  title: 東村山市イベント一覧 (CSV)
+  adapter_type: open_data_csv
+  target_url: https://www.opendata.metro.tokyo.lg.jp/higashimurayama/20240619_event.csv
+  tokyo_area_code: Higashimurayama-shi
+  publisher: 東村山市
+  robots_allowed: true
+  robots_reason: Allowed by robots.txt
+  tos_risk: Municipal open data via CKAN; verify license per dataset
+  recommended_status: APPROVED
+  extra:
+    package_name: t132136d3100000015
+    format: CSV
+    resource_id: b9f7eec3-51cc-45d7-b5cd-dcc1cb135ed3
+- channel: tokyo_opendata
+  source_key: opendata_t132144d2025000001_csv
+  title: 地域のイベント会場（貸出可能施設）一覧 (CSV)
+  adapter_type: open_data_csv
+  target_url: https://www.opendata.metro.tokyo.lg.jp/kokubunji/132144_kokubunjishi_chiikinoeventspace.csv
+  tokyo_area_code: Kokubunji-shi
+  publisher: 国分寺市
+  robots_allowed: true
+  robots_reason: Allowed by robots.txt
+  tos_risk: Municipal open data via CKAN; verify license per dataset
+  recommended_status: APPROVED
+  extra:
+    package_name: t132144d2025000001
+    format: CSV
+    resource_id: 20a613ec-18df-4b0f-bb69-561952a756eb
+- channel: tokyo_opendata
+  source_key: opendata_t132152d2025000001_csv
+  title: 地域のイベント会場（貸出可能施設）一覧 (CSV)
+  adapter_type: open_data_csv
+  target_url: https://www.opendata.metro.tokyo.lg.jp/kunitachi/132152_kunitachishi_chiikinoeventspace.csv
+  tokyo_area_code: Kunitachi-shi
+  publisher: 国立市
+  robots_allowed: true
+  robots_reason: Allowed by robots.txt
+  tos_risk: Municipal open data via CKAN; verify license per dataset
+  recommended_status: APPROVED
+  extra:
+    package_name: t132152d2025000001
+    format: CSV
+    resource_id: b7a49ba9-fdd8-4a3a-a002-266c944e29f4
+- channel: tokyo_opendata
+  source_key: opendata_t132187d0000000001_csv
+  title: イベント一覧 (CSV)
+  adapter_type: open_data_csv
+  target_url: https://www.city.fussa.tokyo.jp/_res/projects/default_project/_page_/001/019/098/20240822_12.csv
+  tokyo_area_code: Fussa-shi
+  publisher: 福生市
+  robots_allowed: true
+  robots_reason: Allowed by robots.txt
+  tos_risk: Municipal open data via CKAN; verify license per dataset
+  recommended_status: APPROVED
+  extra:
+    package_name: t132187d0000000001
+    format: CSV
+    resource_id: db0d61bd-9f43-42ba-9051-501b6d8cc350
+- channel: tokyo_opendata
+  source_key: opendata_t132187d2025000001_csv
+  title: 地域のイベント会場（貸出可能施設）一覧 (CSV)
+  adapter_type: open_data_csv
+  target_url: https://www.opendata.metro.tokyo.lg.jp/fussa/132187_fussashi_chiikinoeventspace.csv
+  tokyo_area_code: Fussa-shi
+  publisher: 福生市
+  robots_allowed: true
+  robots_reason: Allowed by robots.txt
+  tos_risk: Municipal open data via CKAN; verify license per dataset
+  recommended_status: APPROVED
+  extra:
+    package_name: t132187d2025000001
+    format: CSV
+    resource_id: d2672601-b3b9-4348-a6aa-f129faf328ab
+- channel: tokyo_opendata
+  source_key: opendata_t132195d0000000001_csv
+  title: イベント一覧 (CSV)
+  adapter_type: open_data_csv
+  target_url: https://www.opendata.metro.tokyo.lg.jp/komae/132195_event.csv
+  tokyo_area_code: Komae-shi
+  publisher: 狛江市
+  robots_allowed: true
+  robots_reason: Allowed by robots.txt
+  tos_risk: Municipal open data via CKAN; verify license per dataset
+  recommended_status: APPROVED
+  extra:
+    package_name: t132195d0000000001
+    format: CSV
+    resource_id: 33d656b0-be7c-467a-85fb-a2dbf6a49431
+- channel: tokyo_opendata
+  source_key: opendata_t132195d0000000160_csv
+  title: 狛江市環境保全実施計画に基づく進捗状況報告書（令和３年度版） (CSV)
+  adapter_type: open_data_csv
+  target_url: https://www.opendata.metro.tokyo.lg.jp/komae/132195_R3kansin65.csv
+  tokyo_area_code: Komae-shi
+  publisher: 狛江市
+  robots_allowed: true
+  robots_reason: Allowed by robots.txt
+  tos_risk: Municipal open data via CKAN; verify license per dataset
+  recommended_status: APPROVED
+  extra:
+    package_name: t132195d0000000160
+    format: CSV
+    resource_id: 3f69882d-b846-49cc-8eb3-ed8053f99ebb
+- channel: tokyo_opendata
+  source_key: opendata_t132195d0000000221_csv
+  title: 狛江市環境基本計画・第２期狛江市環境保全実施計画2023年度進捗状況報告書 (CSV)
+  adapter_type: open_data_csv
+  target_url: https://www.opendata.metro.tokyo.lg.jp/komae/R05/132195_R5kansin64.csv
+  tokyo_area_code: Komae-shi
+  publisher: 狛江市
+  robots_allowed: true
+  robots_reason: Allowed by robots.txt
+  tos_risk: Municipal open data via CKAN; verify license per dataset
+  recommended_status: APPROVED
+  extra:
+    package_name: t132195d0000000221
+    format: CSV
+    resource_id: adc31558-9a84-4afe-a33f-2ffc5aa027d9
+- channel: tokyo_opendata
+  source_key: opendata_t132195d2025000001_csv
+  title: 地域のイベント会場（貸出可能施設）一覧 (CSV)
+  adapter_type: open_data_csv
+  target_url: https://www.opendata.metro.tokyo.lg.jp/komae/132195_komaeshi_chiikinoeventspace.csv
+  tokyo_area_code: Komae-shi
+  publisher: 狛江市
+  robots_allowed: true
+  robots_reason: Allowed by robots.txt
+  tos_risk: Municipal open data via CKAN; verify license per dataset
+  recommended_status: APPROVED
+  extra:
+    package_name: t132195d2025000001
+    format: CSV
+    resource_id: abfc0c17-d538-4e53-9401-88059b4c7276
+- channel: tokyo_opendata
+  source_key: opendata_t132209d2025000001_csv
+  title: 地域のイベント会場（貸出可能施設）一覧 (CSV)
+  adapter_type: open_data_csv
+  target_url: https://www.opendata.metro.tokyo.lg.jp/higashiyamato/132209_higashiyamatoshi_chiikinoeventspace.csv
+  tokyo_area_code: Higashiyamato-shi
+  publisher: 東大和市
+  robots_allowed: true
+  robots_reason: Allowed by robots.txt
+  tos_risk: Municipal open data via CKAN; verify license per dataset
+  recommended_status: APPROVED
+  extra:
+    package_name: t132209d2025000001
+    format: CSV
+    resource_id: c1295fda-5217-43ee-acc3-110b6ec22be3
+- channel: tokyo_opendata
+  source_key: opendata_t132217d2025000001_csv
+  title: 地域のイベント会場（貸出可能施設）一覧 (CSV)
+  adapter_type: open_data_csv
+  target_url: https://www.opendata.metro.tokyo.lg.jp/kiyose/132217_kiyoseshi_chiikinoeventspace.csv
+  tokyo_area_code: Kiyose-shi
+  publisher: 清瀬市
+  robots_allowed: true
+  robots_reason: Allowed by robots.txt
+  tos_risk: Municipal open data via CKAN; verify license per dataset
+  recommended_status: APPROVED
+  extra:
+    package_name: t132217d2025000001
+    format: CSV
+    resource_id: 5658295b-f35a-4ecd-a0bb-8c3a7e40376d
+- channel: tokyo_opendata
+  source_key: opendata_t132225d2025000001_csv
+  title: 地域のイベント会場（貸出可能施設）一覧 (CSV)
+  adapter_type: open_data_csv
+  target_url: https://www.opendata.metro.tokyo.lg.jp/higashikurume/132225_higashikurumeshi_chiikinoeventspace.csv
+  tokyo_area_code: Higashikurume-shi
+  publisher: 東久留米市
+  robots_allowed: true
+  robots_reason: Allowed by robots.txt
+  tos_risk: Municipal open data via CKAN; verify license per dataset
+  recommended_status: APPROVED
+  extra:
+    package_name: t132225d2025000001
+    format: CSV
+    resource_id: f5a4a4a4-a49e-4ab1-ac3b-d5f7a6b4c212
+- channel: tokyo_opendata
+  source_key: opendata_t132233d2025000001_csv
+  title: 地域のイベント会場（貸出可能施設）一覧 (CSV)
+  adapter_type: open_data_csv
+  target_url: https://www.opendata.metro.tokyo.lg.jp/musashimurayama/132233_musashimurayamashi_chiikinoeventspace.csv
+  tokyo_area_code: Musashimurayama-shi
+  publisher: 武蔵村山市
+  robots_allowed: true
+  robots_reason: Allowed by robots.txt
+  tos_risk: Municipal open data via CKAN; verify license per dataset
+  recommended_status: APPROVED
+  extra:
+    package_name: t132233d2025000001
+    format: CSV
+    resource_id: fbf5ce2b-3a51-42d5-a317-53ad50a3658b
+- channel: tokyo_opendata
+  source_key: opendata_t132250d2025000001_csv
+  title: 地域のイベント会場（貸出可能施設）一覧 (CSV)
+  adapter_type: open_data_csv
+  target_url: https://www.opendata.metro.tokyo.lg.jp/inagi/132250_inagishi_chiikinoeventspace.csv
+  tokyo_area_code: Inagi-shi
+  publisher: 稲城市
+  robots_allowed: true
+  robots_reason: Allowed by robots.txt
+  tos_risk: Municipal open data via CKAN; verify license per dataset
+  recommended_status: APPROVED
+  extra:
+    package_name: t132250d2025000001
+    format: CSV
+    resource_id: 35605647-f5a1-4be6-ad5c-fdd00a88fb51
+- channel: tokyo_opendata
+  source_key: opendata_t132276d0000000001_csv
+  title: 羽村市イベント一覧 (CSV)
+  adapter_type: open_data_csv
+  target_url: https://www.opendata.metro.tokyo.jp/suisyoudataset/132276_event.csv
+  tokyo_area_code: Hamura-shi
+  publisher: 羽村市
+  robots_allowed: true
+  robots_reason: Allowed by robots.txt
+  tos_risk: Municipal open data via CKAN; verify license per dataset
+  recommended_status: APPROVED
+  extra:
+    package_name: t132276d0000000001
+    format: CSV
+    resource_id: ee3ff9a4-76f1-4080-a3b7-b4edd5ba8e86
+- channel: tokyo_opendata
+  source_key: opendata_t132284d2025000001_csv
+  title: 地域のイベント会場（貸出可能施設）一覧 (CSV)
+  adapter_type: open_data_csv
+  target_url: https://www.opendata.metro.tokyo.lg.jp/akiruno/132284_akirunoshi_chiikinoeventspace.csv
+  tokyo_area_code: Akiruno-shi
+  publisher: あきる野市
+  robots_allowed: true
+  robots_reason: Allowed by robots.txt
+  tos_risk: Municipal open data via CKAN; verify license per dataset
+  recommended_status: APPROVED
+  extra:
+    package_name: t132284d2025000001
+    format: CSV
+    resource_id: a5639eb2-e053-4ae9-beb1-56f8f141a354
+- channel: tokyo_opendata
+  source_key: opendata_t132292d3000000006_xlsx
+  title: イベント一覧 (XLSX)
+  adapter_type: open_data_csv
+  target_url: https://www.opendata.metro.tokyo.lg.jp/nishitokyo/132292_event.xlsx
+  tokyo_area_code: Nishitokyo-shi
+  publisher: 西東京市
+  robots_allowed: true
+  robots_reason: Allowed by robots.txt
+  tos_risk: Municipal open data via CKAN; verify license per dataset
+  recommended_status: PENDING
+  extra:
+    package_name: t132292d3000000006
+    format: XLSX
+    resource_id: ab9c1d71-094f-4bc9-9817-22308bba9387
+- channel: tokyo_opendata
+  source_key: opendata_t133035d2025000001_csv
+  title: 地域のイベント会場（貸出可能施設）一覧 (CSV)
+  adapter_type: open_data_csv
+  target_url: https://www.opendata.metro.tokyo.lg.jp/mizuho/133035_mizuhomachi_chiikinoeventspace.csv
+  tokyo_area_code: null
+  publisher: 瑞穂町
+  robots_allowed: true
+  robots_reason: Allowed by robots.txt
+  tos_risk: Municipal open data via CKAN; verify license per dataset
+  recommended_status: APPROVED
+  extra:
+    package_name: t133035d2025000001
+    format: CSV
+    resource_id: 2e83693b-3a5e-4466-a0d2-cfea14350f54
+- channel: tokyo_opendata
+  source_key: opendata_t133051d2025000001_csv
+  title: 地域のイベント会場（貸出可能施設）一覧 (CSV)
+  adapter_type: open_data_csv
+  target_url: https://www.opendata.metro.tokyo.lg.jp/hinode/133051_hinodemachi_chiikinoeventspace.csv
+  tokyo_area_code: null
+  publisher: 日の出町
+  robots_allowed: true
+  robots_reason: Allowed by robots.txt
+  tos_risk: Municipal open data via CKAN; verify license per dataset
+  recommended_status: APPROVED
+  extra:
+    package_name: t133051d2025000001
+    format: CSV
+    resource_id: 5a49ce9c-cf5d-4726-bf7a-21eafbfe51f2
+- channel: tokyo_opendata
+  source_key: opendata_t133621d2025000001_csv
+  title: 地域のイベント会場（貸出可能施設）一覧 (CSV)
+  adapter_type: open_data_csv
+  target_url: https://www.opendata.metro.tokyo.lg.jp/toshimamura/133621_toshimamura_chiikinoeventspace.csv
+  tokyo_area_code: null
+  publisher: 利島村
+  robots_allowed: true
+  robots_reason: Allowed by robots.txt
+  tos_risk: Municipal open data via CKAN; verify license per dataset
+  recommended_status: APPROVED
+  extra:
+    package_name: t133621d2025000001
+    format: CSV
+    resource_id: 097b1a42-426d-434a-b732-01487bbf827c
+- channel: tokyo_opendata
+  source_key: opendata_t134015d2025000001_csv
+  title: 地域のイベント会場（貸出可能施設）一覧 (CSV)
+  adapter_type: open_data_csv
+  target_url: https://www.opendata.metro.tokyo.lg.jp/hachijo/134015_hachijomachi_chiikinoeventspace.csv
+  tokyo_area_code: null
+  publisher: 八丈町
+  robots_allowed: true
+  robots_reason: Allowed by robots.txt
+  tos_risk: Municipal open data via CKAN; verify license per dataset
+  recommended_status: APPROVED
+  extra:
+    package_name: t134015d2025000001
+    format: CSV
+    resource_id: 3803fd58-6c3a-4808-b7a6-76640be34ffa
+- channel: tokyo_opendata
+  source_key: opendata_t134210d2025000001_csv
+  title: 地域のイベント会場（貸出可能施設）一覧 (CSV)
+  adapter_type: open_data_csv
+  target_url: https://www.opendata.metro.tokyo.lg.jp/ogasawara/134210_ogasawaramura_chiikinoeventspace.csv
+  tokyo_area_code: null
+  publisher: 小笠原村
+  robots_allowed: true
+  robots_reason: Allowed by robots.txt
+  tos_risk: Municipal open data via CKAN; verify license per dataset
+  recommended_status: APPROVED
+  extra:
+    package_name: t134210d2025000001
+    format: CSV
+    resource_id: 6ca32972-0d55-4cb0-a25e-2949598b4ba4
+- channel: tokyo_opendata
+  source_key: tokyo_metro_event_csv
+  title: 東京都イベント一覧 (recommended dataset CSV)
+  adapter_type: open_data_csv
+  target_url: https://www.opendata.metro.tokyo.lg.jp/suisyoudataset/130001_event.csv
+  tokyo_area_code: null
+  publisher: Tokyo Metropolitan Government
+  robots_allowed: true
+  robots_reason: Allowed by robots.txt
+  tos_risk: CC-BY open data; preferred channel
+  recommended_status: APPROVED
+  extra:
+    dataset: t000003d0000000027
+- channel: yahoo_rss
+  source_key: yahoo_news_domestic_category
+  title: Yahoo!ニュース 国内カテゴリ RSS
+  adapter_type: rss
+  target_url: https://news.yahoo.co.jp/rss/categories/domestic.xml
+  tokyo_area_code: null
+  publisher: Yahoo! JAPAN News
+  robots_allowed: true
+  robots_reason: Allowed by robots.txt
+  tos_risk: 'Yahoo!ニュース RSS注意事項: 個人利用のみ。ウェブサイト/アプリ等のプログラム作成・公開、再配信は不可 (https://news.yahoo.co.jp/rss).
+    Robots allow ≠ ToS allow.'
+  recommended_status: RESTRICTED
+  extra:
+    tos_url: https://news.yahoo.co.jp/rss
+- channel: yahoo_rss
+  source_key: yahoo_news_local_category
+  title: Yahoo!ニュース 地域カテゴリ RSS
+  adapter_type: rss
+  target_url: https://news.yahoo.co.jp/rss/categories/local.xml
+  tokyo_area_code: null
+  publisher: Yahoo! JAPAN News
+  robots_allowed: true
+  robots_reason: Allowed by robots.txt
+  tos_risk: 'Yahoo!ニュース RSS注意事項: 個人利用のみ。ウェブサイト/アプリ等のプログラム作成・公開、再配信は不可 (https://news.yahoo.co.jp/rss).
+    Robots allow ≠ ToS allow.'
+  recommended_status: RESTRICTED
+  extra:
+    tos_url: https://news.yahoo.co.jp/rss
+- channel: yahoo_rss
+  source_key: yahoo_news_local_topics
+  title: Yahoo!ニュース・トピックス 地域 RSS
+  adapter_type: rss
+  target_url: https://news.yahoo.co.jp/rss/topics/local.xml
+  tokyo_area_code: null
+  publisher: Yahoo! JAPAN News
+  robots_allowed: true
+  robots_reason: Allowed by robots.txt
+  tos_risk: 'Yahoo!ニュース RSS注意事項: 個人利用のみ。ウェブサイト/アプリ等のプログラム作成・公開、再配信は不可 (https://news.yahoo.co.jp/rss).
+    Robots allow ≠ ToS allow.'
+  recommended_status: RESTRICTED
+  extra:
+    tos_url: https://news.yahoo.co.jp/rss

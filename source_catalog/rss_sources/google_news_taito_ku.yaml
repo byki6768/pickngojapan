@@ -1,0 +1,38 @@
+# APPROVED — Phase 2 Tokyo-49 Google News RSS (discovery only).
+# Human APPROVED 2026-12-07 (Cursor chat: 모두 승인합니다).
+source_key: google_news_taito_ku
+name: Google News RSS — 台東区 (Taito-ku)
+tokyo_area_code: Taito-ku
+publisher: Google News (Japan)
+adapter_type: rss
+channel: google_news
+target_url: "https://news.google.com/rss/search?q=%E5%8F%B0%E6%9D%B1%E5%8C%BA+%28%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88+OR+%E5%82%AC%E3%81%97+OR+%E5%B1%95%E7%A4%BA+OR+%E3%81%BE%E3%81%A4%E3%82%8A+OR+%E3%83%95%E3%82%A7%E3%82%B9%29&hl=ja&gl=JP&ceid=JP:ja"
+priority: 40
+permission_status: RESTRICTED
+is_active: false
+crawl_interval_hours: 24
+crawl_mode: discovery_rss
+allowed_fields:
+  - title
+  - start_date
+  - end_date
+  - venue_name
+  - source_url
+  - summary
+# image_url intentionally excluded (S-009)
+
+notes: |
+  News RSS is used to discover official event URLs, not to republish article bodies.
+  Dates from pubDate are provisional until official pages are confirmed.
+
+human_review:
+  reviewed_by: project_owner
+  reviewed_at: "2026-12-07"
+  decision: APPROVED
+  notes: |
+    Human approved Google News 49 + PR TIMES in Cursor chat.
+    crawl_mode=discovery_rss; no image mirroring.
+
+robots_block_note: |
+  news.google.com robots.txt Disallow:/ for PickNGoTokyoBot/1.0.
+  Collector will not bypass robots (AGENTS.md). Marked RESTRICTED 2026-12-07.

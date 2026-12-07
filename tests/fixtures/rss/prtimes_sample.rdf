@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<rdf:RDF xml:language="ja" xmlns="http://purl.org/rss/1.0/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+  <channel rdf:about="https://prtimes.jp/index.rdf">
+    <title>PR TIMES</title>
+    <link>https://prtimes.jp</link>
+  </channel>
+  <item rdf:about="https://prtimes.jp/main/html/rd/p/000000001.000000001.html">
+    <title>渋谷で冬のイベント開催</title>
+    <link>https://prtimes.jp/main/html/rd/p/000000001.000000001.html</link>
+    <description>参加型マルシェ</description>
+    <dc:date>2026-12-08T10:00:00+09:00</dc:date>
+    <date>2026-12-08</date>
+  </item>
+</rdf:RDF>

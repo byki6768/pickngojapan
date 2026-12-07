@@ -1,0 +1,23 @@
+# Alternate channel materialization (2026-12-07)
+source_key: opendata_t000003d0000000027_csv
+name: "東京都イベント一覧 (CSV)"
+tokyo_area_code: null
+publisher: "東京都総務局"
+adapter_type: open_data_csv
+target_url: "https://www.opendata.metro.tokyo.lg.jp/suisyoudataset/130001_event.csv"
+priority: 95
+permission_status: APPROVED
+is_active: true
+crawl_interval_hours: 72
+allowed_fields:
+  - title
+  - start_date
+  - end_date
+  - venue_name
+  - source_url
+  - summary
+robots_allowed: true
+tos_risk: "Municipal open data via CKAN; verify license per dataset"
+notes: |
+  channel=tokyo_opendata
+  robots_reason=Allowed by robots.txt
