@@ -1,7 +1,8 @@
+import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 /// Auth via Supabase: email/password, phone-as-ID+password (no SMS),
-/// Google OAuth (ready when keys exist), and guest anonymous (72h).
+/// Google OAuth, and guest anonymous (72h).
 class AuthService {
   AuthService({SupabaseClient? client})
       : _client = client ?? Supabase.instance.client;
@@ -228,12 +229,25 @@ class AuthService {
   }
 
   /// Google OAuth — requires Dashboard Google provider + redirect URLs.
-  Future<bool> signInWithGoogle() {
-    return _client.auth.signInWithOAuth(
+  /// On web this navigates away; session is restored on return.
+  Future<void> signInWithGoogle({required String localeCode}) async {
+    final redirectTo = kIsWeb ? Uri.base.origin : null;
+    final launched = await _client.auth.signInWithOAuth(
       OAuthProvider.google,
-      redirectTo: Uri.base.origin,
+      redirectTo: redirectTo,
       authScreenLaunchMode: LaunchMode.platformDefault,
+      queryParams: {
+        'access_type': 'online',
+        'prompt': 'select_account',
+      },
     );
+    if (!launched) {
+      throw StateError('Google sign-in could not be started');
+    }
+    // Web redirects immediately; native may return with a session.
+    if (currentSession != null) {
+      await ensureAppUserRow(localeCode: localeCode);
+    }
   }
 
   Future<void> changePassword({

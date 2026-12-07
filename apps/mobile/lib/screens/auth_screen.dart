@@ -93,6 +93,24 @@ class _AuthScreenState extends State<AuthScreen> {
     }
   }
 
+  Future<void> _startGoogleSignIn() async {
+    setState(() {
+      _busy = true;
+      _error = null;
+    });
+    try {
+      await widget.authService.signInWithGoogle(localeCode: widget.localeCode);
+      // Web OAuth redirects away before a session exists locally.
+      if (widget.authService.currentSession != null) {
+        widget.onAuthenticated();
+      }
+    } catch (error) {
+      if (mounted) setState(() => _error = _friendlyError(error));
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
   String _friendlyError(Object error) {
     final raw = error.toString();
     final lower = raw.toLowerCase();
@@ -241,9 +259,7 @@ class _AuthScreenState extends State<AuthScreen> {
           label: widget.t('googleLogin'),
           backgroundColor: AppTokens.googleButton,
           icon: const Icon(Icons.g_mobiledata, size: 28),
-          // Wired in AuthService; enable after Google provider keys are set.
-          enabled: false,
-          onPressed: null,
+          onPressed: _busy ? null : _startGoogleSignIn,
         ),
         const SizedBox(height: AppTokens.spaceSm),
         InkOutlineButton(

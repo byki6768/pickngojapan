@@ -83,6 +83,20 @@ class _PickNGoTokyoAppState extends State<PickNGoTokyoApp> {
       _areaService = AreaService();
       _eventService = EventService();
       _userDataService = UserDataService();
+      // OAuth return / refresh: skip intro when a session already exists.
+      if (Supabase.instance.client.auth.currentSession != null) {
+        _step = _AppStep.lobby;
+        _authService.ensureAppUserRow(localeCode: _locale.code);
+      }
+      Supabase.instance.client.auth.onAuthStateChange.listen((data) {
+        final session = data.session;
+        if (session == null) return;
+        _authService.ensureAppUserRow(localeCode: _locale.code);
+        if (!mounted) return;
+        if (_step == _AppStep.auth || _step == _AppStep.intro) {
+          setState(() => _step = _AppStep.lobby);
+        }
+      });
     }
   }
 
