@@ -11,15 +11,10 @@ abstract final class AppBreakpoints {
   /// Aligned with aiAssistant desktop shell threshold.
   static const double desktopMinWidth = 1024;
 
-  /// Soft floor so tiny square-ish windows stay portrait; phones in landscape
-  /// (often ~640–900 logical px wide) must still classify as landscape.
-  static const double landscapeMinWidth = 480;
-
   static AppLayoutKind of(Size size) {
     if (size.width >= desktopMinWidth) return AppLayoutKind.desktop;
-    // Prefer orientation over a high width gate so phone landscape is not
-    // misclassified as portrait (previous 600px floor hid landscape UX).
-    if (size.width > size.height && size.width >= landscapeMinWidth) {
+    // Any wider-than-tall viewport under desktop is phone/tablet landscape.
+    if (size.width > size.height) {
       return AppLayoutKind.mobileLandscape;
     }
     return AppLayoutKind.mobilePortrait;

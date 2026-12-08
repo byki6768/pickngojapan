@@ -380,6 +380,7 @@ class _RoutePlannerScreenState extends State<RoutePlannerScreen> {
         ? lodgingOptions
         : lodgingOptions.where((o) => selectedLodgingIds.contains(o.id)).toList();
 
+    final isPortrait = kind == AppLayoutKind.mobilePortrait;
     final itinerary = RouteStopItinerary(
       key: ValueKey('itinerary-${candidate.index}'),
       stops: candidate.stops,
@@ -391,6 +392,7 @@ class _RoutePlannerScreenState extends State<RoutePlannerScreen> {
       onSelectionChanged: (ids) {
         setState(() => _selectedStopIdsByCandidate[candidate.index] = ids);
       },
+      shrinkWrap: isPortrait,
     );
 
     final lodgingPanel = LodgingSearchPanel(
@@ -401,22 +403,23 @@ class _RoutePlannerScreenState extends State<RoutePlannerScreen> {
       onSelectionChanged: (ids) {
         setState(() => _selectedLodgingIdsByCandidate[candidate.index] = ids);
       },
+      shrinkWrap: isPortrait,
     );
 
-    // Always expand: parent places these maps inside Expanded; a fixed
-    // height (e.g. 260) overflows when the header consumes vertical space.
     final visitMap = HybridEventMap(
       area: widget.primaryArea,
       stops: candidate.stops,
       lodgingOptions: const [],
-      expand: true,
+      expand: !isPortrait,
+      height: 220,
     );
 
     final lodgingMap = HybridEventMap(
       area: widget.primaryArea,
       stops: const [],
       lodgingOptions: lodgingForMap.isEmpty ? lodgingOptions : lodgingForMap,
-      expand: true,
+      expand: !isPortrait,
+      height: 220,
       showVisitConnectors: false,
     );
 
@@ -429,20 +432,38 @@ class _RoutePlannerScreenState extends State<RoutePlannerScreen> {
     final header = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(_themeLabel(candidate.theme), style: Theme.of(context).textTheme.titleMedium),
-        Text(hint, style: Theme.of(context).textTheme.bodySmall),
-        const SizedBox(height: 6),
+        Text(
+          _themeLabel(candidate.theme),
+          style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                fontWeight: FontWeight.w700,
+              ),
+        ),
+        if (!isPortrait)
+          Text(hint, style: Theme.of(context).textTheme.bodySmall),
+        const SizedBox(height: 4),
         SegmentedButton<_CandidatePane>(
+          style: const ButtonStyle(
+            visualDensity: VisualDensity.compact,
+            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+          ),
           segments: [
             ButtonSegment(
               value: _CandidatePane.visits,
-              label: Text(t('openGoogleMaps')),
-              icon: const Icon(Icons.directions, size: 18),
+              label: Text(
+                t(isPortrait ? 'openGoogleMapsShort' : 'openGoogleMaps'),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+              icon: const Icon(Icons.directions, size: 16),
             ),
             ButtonSegment(
               value: _CandidatePane.lodging,
-              label: Text(t('openLodgingSearch')),
-              icon: const Icon(Icons.hotel, size: 18),
+              label: Text(
+                t(isPortrait ? 'openLodgingSearchShort' : 'openLodgingSearch'),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+              icon: const Icon(Icons.hotel, size: 16),
             ),
           ],
           selected: {_pane},
@@ -459,15 +480,17 @@ class _RoutePlannerScreenState extends State<RoutePlannerScreen> {
                 child: OutlinedButton.icon(
                   onPressed: () => _openGoogleMaps(candidate),
                   style: OutlinedButton.styleFrom(
-                    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 8),
-                    minimumSize: const Size(0, 36),
+                    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
+                    minimumSize: const Size(0, 34),
                     tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                     visualDensity: VisualDensity.compact,
-                    textStyle: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600),
+                    textStyle: const TextStyle(fontSize: 10, fontWeight: FontWeight.w600),
                   ),
-                  icon: const Icon(Icons.open_in_new, size: 14),
+                  icon: const Icon(Icons.open_in_new, size: 13),
                   label: Text(
-                    t('openGoogleMapsExternal'),
+                    t(isPortrait
+                        ? 'openGoogleMapsExternalShort'
+                        : 'openGoogleMapsExternal'),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
@@ -479,15 +502,15 @@ class _RoutePlannerScreenState extends State<RoutePlannerScreen> {
               child: FilledButton.icon(
                 onPressed: () => _openFullSchedule(candidate, dateFmt),
                 style: FilledButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 8),
-                  minimumSize: const Size(0, 36),
+                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
+                  minimumSize: const Size(0, 34),
                   tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                   visualDensity: VisualDensity.compact,
-                  textStyle: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700),
+                  textStyle: const TextStyle(fontSize: 10, fontWeight: FontWeight.w700),
                 ),
-                icon: const Icon(Icons.calendar_month, size: 14),
+                icon: const Icon(Icons.calendar_month, size: 13),
                 label: Text(
-                  t('buildFullSchedule'),
+                  t(isPortrait ? 'buildFullScheduleShort' : 'buildFullSchedule'),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
@@ -498,36 +521,24 @@ class _RoutePlannerScreenState extends State<RoutePlannerScreen> {
       ],
     );
 
-    if (kind == AppLayoutKind.mobilePortrait) {
-      final portraitMapHeight =
-          (MediaQuery.sizeOf(context).height * 0.34).clamp(260.0, 360.0);
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+    if (isPortrait) {
+      // Whole column scrolls so every visit stop is reachable under the map.
+      return ListView(
+        padding: EdgeInsets.zero,
         children: [
           header,
           const SizedBox(height: 6),
-          SizedBox(
-            height: portraitMapHeight,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Text(
-                  t('routeMap'),
-                  style: Theme.of(context).textTheme.titleSmall,
-                ),
-                const SizedBox(height: 4),
-                Expanded(child: map),
-                Text(
-                  t('centroidNote'),
-                  style: Theme.of(context).textTheme.bodySmall,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ],
-            ),
+          Text(t('routeMap'), style: Theme.of(context).textTheme.titleSmall),
+          const SizedBox(height: 4),
+          map,
+          Text(
+            t('centroidNote'),
+            style: Theme.of(context).textTheme.bodySmall,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
           ),
-          const SizedBox(height: 6),
-          Expanded(child: sidePanel),
+          const SizedBox(height: 10),
+          sidePanel,
         ],
       );
     }
@@ -637,25 +648,69 @@ class _RoutePlannerScreenState extends State<RoutePlannerScreen> {
                 if (!hasCandidates)
                   Expanded(child: SingleChildScrollView(child: _controls(t, dateFmt)))
                 else ...[
-                  Wrap(
-                    spacing: 8,
-                    runSpacing: 8,
-                    children: [
-                      for (var i = 0; i < _candidates.length; i++)
-                        ChoiceChip(
-                          label: Text('${t('candidate')} ${_candidates[i].index}'),
-                          selected: i == _selectedCandidate,
-                          onSelected: (_) => setState(() => _selectedCandidate = i),
+                  if (kind == AppLayoutKind.mobilePortrait)
+                    Row(
+                      children: [
+                        Expanded(
+                          child: SingleChildScrollView(
+                            scrollDirection: Axis.horizontal,
+                            child: Row(
+                              children: [
+                                for (var i = 0; i < _candidates.length; i++) ...[
+                                  if (i > 0) const SizedBox(width: 6),
+                                  ChoiceChip(
+                                    visualDensity: VisualDensity.compact,
+                                    label: Text(
+                                      '${t('candidate')} ${_candidates[i].index}',
+                                    ),
+                                    selected: i == _selectedCandidate,
+                                    onSelected: (_) =>
+                                        setState(() => _selectedCandidate = i),
+                                  ),
+                                ],
+                              ],
+                            ),
+                          ),
                         ),
-                    ],
-                  ),
-                  const SizedBox(height: 8),
-                  FilledButton(
-                    onPressed: _canLetsGo ? _letsGo : null,
-                    child: Text(
-                      '${t('letsGo')} (${_candidates.length}/${RoutePlannerService.maxCandidates})',
+                        const SizedBox(width: 6),
+                        FilledButton(
+                          style: FilledButton.styleFrom(
+                            visualDensity: VisualDensity.compact,
+                            padding: const EdgeInsets.symmetric(horizontal: 10),
+                            minimumSize: const Size(0, 36),
+                          ),
+                          onPressed: _canLetsGo ? _letsGo : null,
+                          child: Text(
+                            '${t('letsGo')} (${_candidates.length}/${RoutePlannerService.maxCandidates})',
+                            style: const TextStyle(fontSize: 12),
+                          ),
+                        ),
+                      ],
+                    )
+                  else ...[
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        for (var i = 0; i < _candidates.length; i++)
+                          ChoiceChip(
+                            label: Text(
+                              '${t('candidate')} ${_candidates[i].index}',
+                            ),
+                            selected: i == _selectedCandidate,
+                            onSelected: (_) =>
+                                setState(() => _selectedCandidate = i),
+                          ),
+                      ],
                     ),
-                  ),
+                    const SizedBox(height: 8),
+                    FilledButton(
+                      onPressed: _canLetsGo ? _letsGo : null,
+                      child: Text(
+                        '${t('letsGo')} (${_candidates.length}/${RoutePlannerService.maxCandidates})',
+                      ),
+                    ),
+                  ],
                   if (_error != null)
                     Text(
                       _error!,

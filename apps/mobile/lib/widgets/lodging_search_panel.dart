@@ -12,12 +12,14 @@ class LodgingSearchPanel extends StatefulWidget {
     required this.t,
     required this.selectedIds,
     required this.onSelectionChanged,
+    this.shrinkWrap = false,
   });
 
   final List<LodgingOption> options;
   final String Function(String key) t;
   final Set<String> selectedIds;
   final ValueChanged<Set<String>> onSelectionChanged;
+  final bool shrinkWrap;
 
   @override
   State<LodgingSearchPanel> createState() => _LodgingSearchPanelState();
@@ -65,8 +67,92 @@ class _LodgingSearchPanelState extends State<LodgingSearchPanel> {
   @override
   Widget build(BuildContext context) {
     final t = widget.t;
+    final list = widget.options.isEmpty
+        ? Text(t('noLodgingOptions'))
+        : ListView.separated(
+            itemCount: widget.options.length,
+            shrinkWrap: widget.shrinkWrap,
+            physics: widget.shrinkWrap
+                ? const NeverScrollableScrollPhysics()
+                : null,
+            padding: EdgeInsets.only(bottom: widget.shrinkWrap ? 24 : 0),
+            separatorBuilder: (_, _) => const SizedBox(height: 4),
+            itemBuilder: (context, index) {
+              final option = widget.options[index];
+              final checked = widget.selectedIds.contains(option.id);
+              return Material(
+                color: checked ? AppTokens.selectedRow : AppTokens.surface,
+                borderRadius: BorderRadius.circular(AppTokens.radiusSm),
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(8, 6, 4, 4),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      CircleAvatar(
+                        radius: 12,
+                        backgroundColor: AppTokens.lodgingMarker,
+                        child: Text(
+                          'H${index + 1}',
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 10,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: InkWell(
+                          onTap: () => _openSearch(context, option),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                '${t(option.titleKey)} · ${option.areaLabel}',
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .bodyMedium
+                                    ?.copyWith(fontWeight: FontWeight.w600),
+                              ),
+                              Text(
+                                option.guideNote,
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .bodySmall
+                                    ?.copyWith(color: AppTokens.muted),
+                              ),
+                              Text(
+                                t('openLodgingSearch'),
+                                style: const TextStyle(
+                                  color: AppTokens.secondary,
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                      Checkbox(
+                        value: checked,
+                        visualDensity: VisualDensity.compact,
+                        materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                        onChanged: (v) => _toggle(option.id, v),
+                      ),
+                    ],
+                  ),
+                ),
+              );
+            },
+          );
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: widget.shrinkWrap ? MainAxisSize.min : MainAxisSize.max,
       children: [
         Row(
           children: [
@@ -90,85 +176,7 @@ class _LodgingSearchPanelState extends State<LodgingSearchPanel> {
           style: Theme.of(context).textTheme.bodySmall?.copyWith(color: AppTokens.muted),
         ),
         const SizedBox(height: 8),
-        Expanded(
-          child: widget.options.isEmpty
-              ? Text(t('noLodgingOptions'))
-              : ListView.separated(
-                  itemCount: widget.options.length,
-                  separatorBuilder: (_, _) => const SizedBox(height: 4),
-                  itemBuilder: (context, index) {
-                    final option = widget.options[index];
-                    final checked = widget.selectedIds.contains(option.id);
-                    return Material(
-                      color: checked ? AppTokens.selectedRow : AppTokens.surface,
-                      borderRadius: BorderRadius.circular(AppTokens.radiusSm),
-                      child: Padding(
-                        padding: const EdgeInsets.fromLTRB(8, 6, 4, 4),
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            CircleAvatar(
-                              radius: 12,
-                              backgroundColor: AppTokens.lodgingMarker,
-                              child: Text(
-                                'H${index + 1}',
-                                style: const TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 10,
-                                  fontWeight: FontWeight.w700,
-                                ),
-                              ),
-                            ),
-                            const SizedBox(width: 8),
-                            Expanded(
-                              child: InkWell(
-                                onTap: () => _openSearch(context, option),
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      '${t(option.titleKey)} · ${option.areaLabel}',
-                                      maxLines: 2,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .bodyMedium
-                                          ?.copyWith(fontWeight: FontWeight.w600),
-                                    ),
-                                    Text(
-                                      option.guideNote,
-                                      maxLines: 2,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .bodySmall
-                                          ?.copyWith(color: AppTokens.muted),
-                                    ),
-                                    Text(
-                                      t('openLodgingSearch'),
-                                      style: const TextStyle(
-                                        color: AppTokens.secondary,
-                                        fontSize: 11,
-                                        fontWeight: FontWeight.w600,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ),
-                            Checkbox(
-                              value: checked,
-                              visualDensity: VisualDensity.compact,
-                              materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                              onChanged: (v) => _toggle(option.id, v),
-                            ),
-                          ],
-                        ),
-                      ),
-                    );
-                  },
-                ),
-        ),
+        if (widget.shrinkWrap) list else Expanded(child: list),
       ],
     );
   }

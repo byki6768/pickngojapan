@@ -6,7 +6,7 @@
     "background_color": "#0F4C5C",
     "theme_color": "#0F4C5C",
     "description": "Find Kanto events and build visit plans.",
-    "orientation": "portrait-primary",
+    "orientation": "any",
     "prefer_related_applications": false,
     "icons": [
         {

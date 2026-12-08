@@ -959,23 +959,20 @@ class _ItineraryStepState extends State<_ItineraryStep> {
         : lodgingOptions
             .where((o) => _selectedLodgingIds.contains(o.id))
             .toList();
-    // Screen-relative map height (not leftover Expanded space) so a tall
-    // header cannot shrink OSM to a few-pixel strip on phones.
-    final screenH = MediaQuery.sizeOf(context).height;
-    final portraitMapHeight =
-        (screenH * 0.34).clamp(260.0, 360.0);
 
     final visitMap = HybridEventMap(
       area: widget.areas.first,
       stops: _stops,
       lodgingOptions: const [],
-      expand: true,
+      expand: !isPortrait,
+      height: 220,
     );
     final lodgingMap = HybridEventMap(
       area: widget.areas.first,
       stops: const [],
       lodgingOptions: lodgingForMap.isEmpty ? lodgingOptions : lodgingForMap,
-      expand: true,
+      expand: !isPortrait,
+      height: 220,
       showVisitConnectors: false,
     );
     final map = _pane == _AiCandidatePane.visits ? visitMap : lodgingMap;
@@ -988,6 +985,7 @@ class _ItineraryStepState extends State<_ItineraryStep> {
       t: t,
       dateFmt: dateFmt,
       onStopsChanged: _onStopsChanged,
+      shrinkWrap: isPortrait,
     );
     final lodgingPanel = LodgingSearchPanel(
       key: const ValueKey('ai-lodging'),
@@ -997,6 +995,7 @@ class _ItineraryStepState extends State<_ItineraryStep> {
       onSelectionChanged: (ids) {
         setState(() => _selectedLodgingIds = ids);
       },
+      shrinkWrap: isPortrait,
     );
     final sidePanel =
         _pane == _AiCandidatePane.visits ? itinerary : lodgingPanel;
@@ -1009,7 +1008,6 @@ class _ItineraryStepState extends State<_ItineraryStep> {
       onGoNow: widget.onGoNow,
     );
 
-    // Portrait keeps chrome minimal so the map block fits above the fold.
     final header = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -1057,23 +1055,28 @@ class _ItineraryStepState extends State<_ItineraryStep> {
       ],
     );
 
-    Widget mapBlock({required double? height}) {
-      final body = Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(t('routeMap'), style: Theme.of(context).textTheme.titleSmall),
-          const SizedBox(height: 4),
-          Expanded(child: map),
-          Text(
-            t('centroidNote'),
-            style: Theme.of(context).textTheme.bodySmall,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-          ),
-        ],
+    if (isPortrait) {
+      return ResponsivePage(
+        scrollable: true,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            header,
+            const SizedBox(height: 6),
+            Text(t('routeMap'), style: Theme.of(context).textTheme.titleSmall),
+            const SizedBox(height: 4),
+            map,
+            Text(
+              t('centroidNote'),
+              style: Theme.of(context).textTheme.bodySmall,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+            ),
+            const SizedBox(height: 10),
+            sidePanel,
+          ],
+        ),
       );
-      if (height == null) return body;
-      return SizedBox(height: height, child: body);
     }
 
     return ResponsivePage(
@@ -1083,21 +1086,35 @@ class _ItineraryStepState extends State<_ItineraryStep> {
         children: [
           header,
           const SizedBox(height: 6),
-          if (isPortrait) ...[
-            mapBlock(height: portraitMapHeight),
-            const SizedBox(height: 6),
-            Expanded(child: sidePanel),
-          ] else
-            Expanded(
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Expanded(flex: mapFlex, child: mapBlock(height: null)),
-                  const SizedBox(width: AppTokens.spaceMd),
-                  Expanded(flex: listFlex, child: sidePanel),
-                ],
-              ),
+          Expanded(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Expanded(
+                  flex: mapFlex,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Text(
+                        t('routeMap'),
+                        style: Theme.of(context).textTheme.titleSmall,
+                      ),
+                      const SizedBox(height: 4),
+                      Expanded(child: map),
+                      Text(
+                        t('centroidNote'),
+                        style: Theme.of(context).textTheme.bodySmall,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: AppTokens.spaceMd),
+                Expanded(flex: listFlex, child: sidePanel),
+              ],
             ),
+          ),
         ],
       ),
     );

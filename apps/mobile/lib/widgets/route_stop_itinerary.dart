@@ -22,6 +22,7 @@ class RouteStopItinerary extends StatefulWidget {
     required this.dateFmt,
     required this.onStopsChanged,
     this.onSelectionChanged,
+    this.shrinkWrap = false,
   });
 
   final List<RouteStop> stops;
@@ -31,6 +32,9 @@ class RouteStopItinerary extends StatefulWidget {
   final DateFormat dateFmt;
   final RouteStopsChange onStopsChanged;
   final ValueChanged<Set<String>>? onSelectionChanged;
+
+  /// When true, list sizes to its children for an outer scroll view.
+  final bool shrinkWrap;
 
   @override
   State<RouteStopItinerary> createState() => _RouteStopItineraryState();
@@ -155,8 +159,112 @@ class _RouteStopItineraryState extends State<RouteStopItinerary> {
     // Restore must stay enabled whenever anything was deleted, even with no checks.
     final actionEnabled = actionIsDelete || _hasRemoved;
 
+    final list = ordered.isEmpty
+        ? Text(t('noStopsLeft'))
+        : ListView.builder(
+            padding: EdgeInsets.only(
+              right: 8,
+              bottom: widget.shrinkWrap ? 24 : 8,
+            ),
+            shrinkWrap: widget.shrinkWrap,
+            physics: widget.shrinkWrap
+                ? const NeverScrollableScrollPhysics()
+                : null,
+            itemCount: ordered.length,
+            itemBuilder: (context, index) {
+              final stop = ordered[index];
+              final isLast = index == ordered.length - 1;
+              final url = stop.event.sourceUrl;
+              final id = stop.event.id;
+              final checked = _selectedIds.contains(id);
+              return Column(
+                children: [
+                  Material(
+                    color: checked ? AppTokens.selectedRow : AppTokens.surface,
+                    borderRadius: BorderRadius.circular(AppTokens.radiusSm),
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(8, 6, 4, 4),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          CircleAvatar(
+                            radius: 12,
+                            backgroundColor: AppTokens.visitMarker,
+                            child: Text(
+                              '${index + 1}',
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontSize: 11,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: InkWell(
+                              onTap: url == null || url.isEmpty
+                                  ? null
+                                  : () => _openUrl(context, url),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    stop.event.localizedTitle(widget.localeCode),
+                                    maxLines: 2,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .bodyMedium
+                                        ?.copyWith(fontWeight: FontWeight.w600),
+                                  ),
+                                  Text(
+                                    '${t('day')} ${stop.dayIndex + 1} · ${widget.dateFmt.format(stop.event.startDate)}'
+                                    '${stop.event.venueNameJa == null || stop.event.venueNameJa!.isEmpty ? '' : ' · ${stop.event.venueNameJa}'}',
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .bodySmall
+                                        ?.copyWith(color: AppTokens.muted),
+                                  ),
+                                  if (url != null && url.isNotEmpty)
+                                    Text(
+                                      t('openOfficialPage'),
+                                      style: const TextStyle(
+                                        color: AppTokens.secondary,
+                                        fontSize: 11,
+                                        fontWeight: FontWeight.w600,
+                                      ),
+                                    ),
+                                ],
+                              ),
+                            ),
+                          ),
+                          Checkbox(
+                            value: checked,
+                            visualDensity: VisualDensity.compact,
+                            materialTapTargetSize:
+                                MaterialTapTargetSize.shrinkWrap,
+                            onChanged: (value) => _toggle(id, value),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  if (!isLast)
+                    Icon(
+                      Icons.arrow_downward,
+                      size: 14,
+                      color: AppTokens.primary.withValues(alpha: 0.45),
+                    ),
+                ],
+              );
+            },
+          );
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: widget.shrinkWrap ? MainAxisSize.min : MainAxisSize.max,
       children: [
         Row(
           children: [
@@ -189,99 +297,7 @@ class _RouteStopItineraryState extends State<RouteStopItinerary> {
           ],
         ),
         const SizedBox(height: 8),
-        Expanded(
-          child: ordered.isEmpty
-              ? Text(t('noStopsLeft'))
-              : ListView.builder(
-                  padding: const EdgeInsets.only(right: 8),
-                  itemCount: ordered.length,
-                  itemBuilder: (context, index) {
-                    final stop = ordered[index];
-                    final isLast = index == ordered.length - 1;
-                    final url = stop.event.sourceUrl;
-                    final id = stop.event.id;
-                    final checked = _selectedIds.contains(id);
-                    return Column(
-                      children: [
-                        Material(
-                          color: checked ? AppTokens.selectedRow : AppTokens.surface,
-                          borderRadius: BorderRadius.circular(AppTokens.radiusSm),
-                          child: Padding(
-                            padding: const EdgeInsets.fromLTRB(8, 6, 4, 4),
-                            child: Row(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                CircleAvatar(
-                                  radius: 12,
-                                  backgroundColor: AppTokens.visitMarker,
-                                  child: Text(
-                                    '${index + 1}',
-                                    style: const TextStyle(
-                                      color: Colors.white,
-                                      fontSize: 11,
-                                      fontWeight: FontWeight.w700,
-                                    ),
-                                  ),
-                                ),
-                                const SizedBox(width: 8),
-                                Expanded(
-                                  child: InkWell(
-                                    onTap: url == null || url.isEmpty
-                                        ? null
-                                        : () => _openUrl(context, url),
-                                    child: Column(
-                                      crossAxisAlignment: CrossAxisAlignment.start,
-                                      children: [
-                                        Text(
-                                          stop.event.localizedTitle(widget.localeCode),
-                                          maxLines: 2,
-                                          overflow: TextOverflow.ellipsis,
-                                          style: Theme.of(context).textTheme.bodyMedium
-                                              ?.copyWith(fontWeight: FontWeight.w600),
-                                        ),
-                                        Text(
-                                          '${t('day')} ${stop.dayIndex + 1} · ${widget.dateFmt.format(stop.event.startDate)}'
-                                          '${stop.event.venueNameJa == null || stop.event.venueNameJa!.isEmpty ? '' : ' · ${stop.event.venueNameJa}'}',
-                                          maxLines: 1,
-                                          overflow: TextOverflow.ellipsis,
-                                          style: Theme.of(context).textTheme.bodySmall
-                                              ?.copyWith(color: AppTokens.muted),
-                                        ),
-                                        if (url != null && url.isNotEmpty)
-                                          Text(
-                                            t('openOfficialPage'),
-                                            style: const TextStyle(
-                                              color: AppTokens.secondary,
-                                              fontSize: 11,
-                                              fontWeight: FontWeight.w600,
-                                            ),
-                                          ),
-                                      ],
-                                    ),
-                                  ),
-                                ),
-                                Checkbox(
-                                  value: checked,
-                                  visualDensity: VisualDensity.compact,
-                                  materialTapTargetSize:
-                                      MaterialTapTargetSize.shrinkWrap,
-                                  onChanged: (value) => _toggle(id, value),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                        if (!isLast)
-                          Icon(
-                            Icons.arrow_downward,
-                            size: 14,
-                            color: AppTokens.primary.withValues(alpha: 0.45),
-                          ),
-                      ],
-                    );
-                  },
-                ),
-        ),
+        if (widget.shrinkWrap) list else Expanded(child: list),
       ],
     );
   }
