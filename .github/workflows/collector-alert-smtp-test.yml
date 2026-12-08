@@ -1,0 +1,57 @@
+# Manual SMTP / alert wiring check. Does not crawl sources.
+# Required secrets: SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASSWORD
+# Optional: SMTP_FROM, ALERT_EMAIL_TO
+
+name: collector-alert-smtp-test
+
+on:
+  workflow_dispatch:
+
+jobs:
+  send-test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: services/collector
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install collector
+        run: pip install -e ".[dev]"
+
+      - name: Send test alert email
+        env:
+          ALERT_EMAIL_TO: ${{ secrets.ALERT_EMAIL_TO }}
+          ALERT_WEBHOOK_URL: ${{ secrets.ALERT_WEBHOOK_URL }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          SMTP_FROM: ${{ secrets.SMTP_FROM }}
+        run: |
+          python - <<'PY'
+          from pickngo_collector.observability.failure_alert import (
+              build_notifiers_from_env,
+              notify_final_failure,
+          )
+
+          notifiers = build_notifiers_from_env()
+          print("notifier_count", len(notifiers))
+          print("notifier_types", [type(n).__name__ for n in notifiers])
+          if not notifiers:
+              raise SystemExit("No SMTP/webhook notifiers configured from secrets")
+          ok = notify_final_failure(
+              job_name="collector-alert-smtp-test",
+              attempts=1,
+              detail="SMTP wiring test from GitHub Actions. Safe to ignore.",
+          )
+          if not ok:
+              raise SystemExit("notify_final_failure returned False")
+          print("smtp_test_ok")
+          PY
