@@ -58,11 +58,25 @@ def test_pilots_are_human_approved_and_active() -> None:
 def test_source_registry_records_approved_pilots() -> None:
     path = repo_root() / "source_catalog" / "source_registry.yaml"
     data = yaml.safe_load(path.read_text(encoding="utf-8"))
-    assert data["cadence"]["rss_atom_light_check"] == "daily"
-    assert data["cadence"]["website_full_recheck"] == "every_3_days"
+    assert data["cadence"]["rss_atom_light_check"] == "every_2_days_0410_jst"
+    assert data["cadence"]["website_full_recheck"] == "every_5_days_0410_jst"
+    assert data["cadence"]["open_data_csv_recheck"] == "every_5_days_0410_jst"
+    assert data["cadence"]["gemini_daily_discovery"] == "every_2_days_0410_jst"
+    assert data["cadence"]["retry_attempts"] == 6
+    assert data["cadence"]["retry_interval_minutes"] == 30
+    assert data["cadence"]["default_http_min_interval_seconds"] == 8.0
+    assert data["cadence"]["alert_email"] == "byki6768@gmail.com"
     assert data["supabase"]["project_url"] == "https://tkbgiirndrzozjyhszmg.supabase.co"
-    assert len(data["sources"]) == 3
-    assert all(ref["permission_status"] == "APPROVED" for ref in data["sources"])
-    assert all(ref["is_active"] is True for ref in data["sources"])
+    # Registry now also lists RSS / Open Data / Gemini rows (not pilots-only).
+    assert len(data["sources"]) >= 3
+    pilot_keys = {
+        "shinjuku_ku_official_site",
+        "shibuya_ku_official_portal",
+        "hachioji_shi_official_site",
+    }
+    by_key = {row["source_key"]: row for row in data["sources"]}
+    for key in pilot_keys:
+        assert by_key[key]["permission_status"] == "APPROVED"
+        assert by_key[key]["is_active"] is True
     assert len(data["pilot_refs"]) == 3
     assert all(ref["permission_status"] == "APPROVED" for ref in data["pilot_refs"])

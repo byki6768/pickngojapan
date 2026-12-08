@@ -38,7 +38,8 @@ Grounding stays within free RPD headroom when capped at 2 prompts/day.
 
 ## Cron
 
-`.github/workflows/collector-gemini-daily.yml` — `0 16 * * *` (01:00 JST) + `workflow_dispatch`.
+`.github/workflows/collector-gemini-daily.yml` — `10 19 */2 * *` (every 2 days, 04:10 JST) + `workflow_dispatch`.  
+On failure: retry every 30 minutes up to 6 attempts, then wait for the next every-2-days 04:10 JST window.
 
 Secrets: `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `GEMINI_API_KEY`.
 

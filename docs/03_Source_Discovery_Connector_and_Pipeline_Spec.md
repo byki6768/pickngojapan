@@ -19,7 +19,7 @@
 모든 HTTP 수집 요청은 `RobotsComplianceChecker`를 통과해야 한다.
 
 1. 도메인별 `robots.txt`를 캐싱·파싱하며, `401`/`403` 응답 시 보수적으로 수집 금지(Disallow)로 간주한다.
-2. `robots.txt`에 명시된 `Crawl-delay` 또는 최소 **1.5초 이상**의 요청 간격(Domain Rate Limit)을 준수한다.
+2. `robots.txt`에 명시된 `Crawl-delay` 또는 최소 **8.0초 이상**의 요청 간격(Domain Rate Limit)을 준수한다.
 3. 투명한 비영리 식별 헤더(`User-Agent: PickNGoTokyoBot/1.0`)를 전송한다.
 
 ---

@@ -8,7 +8,7 @@ Google News RSS remains **RESTRICTED** (robots Disallow `/rss`). Alternate
 channels: Tokyo Open Data / municipal event CSV (`open_data_csv`) APPROVED;
 Yahoo RSS catalogued **RESTRICTED** (ToS). Live `fetch()` requires
 `permission_status=APPROVED`, `is_active=true`, and robots allow for
-`PickNGoTokyoBot/1.0` (min 1.5s delay).
+`PickNGoTokyoBot/1.0` (min 8.0s delay).
 
 ### Secrets (server-side only)
 
@@ -35,6 +35,7 @@ Never put these in Flutter clients. Google News RSS needs **no** API key.
   --source-id-map ..\..\tmp\source_id_map.json `
   --json-out-dir ..\..\tmp\ingest\opendata `
   --sql-out-dir ..\..\tmp\ingest\opendata
+# Bulk ingest forces ENABLE_GEMINI_LIVE=false unless you pass --gemini-live.
 ```
 
 ### Gemini daily discovery (ADR-007 amended)
@@ -46,7 +47,17 @@ Never put these in Flutter clients. Google News RSS needs **no** API key.
   --json-out ..\..\tmp\ingest\gemini\daily.json
 ```
 
-Cron: `.github/workflows/collector-gemini-daily.yml` (daily 01:00 JST).  
+### Scheduled cadence (politeness policy 2026-12-08)
+
+| Job | Workflow | Window |
+| :--- | :--- | :--- |
+| RSS / Atom (PR TIMES) | `collector-rss-daily.yml` | every **2 days 04:10 JST** |
+| Gemini discovery | `collector-gemini-daily.yml` | every **2 days 04:10 JST** |
+| HTML pilots + Open Data CSV | `collector-site-opendata.yml` | every **5 days 04:10 JST** |
+
+Each job retries **6× / 30 min** on failure, then waits for the next window.  
+Final failure emails `ALERT_EMAIL_TO` (default `byki6768@gmail.com`) when SMTP secrets are set.
+
 Docs: `docs/gemini_daily_discovery.md`, `docs/adr/ADR-007_gemini_boundaries.md`.
 
 Docs: `docs/google_news_robots_findings.md`, `docs/phase2_49_area_working_note.md`.

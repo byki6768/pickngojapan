@@ -12,7 +12,7 @@ globs:
 - Load crawl targets from `crawl_sources` / `source_catalog`; never hardcode production source URLs.
 - Every network fetch must pass `RobotsComplianceChecker` (`compliance.py`):
   - Cache and honor `robots.txt` (treat 401/403 as full disallow)
-  - Respect Crawl-delay or enforce >= 1.5s domain spacing
+  - Respect Crawl-delay or enforce >= 8.0s domain spacing
   - Send `User-Agent: PickNGoTokyoBot/1.0`
 - Implement connectors against the shared interface: `discover`, `fetch`, `parse`, `normalize`.
 - Adapter preference order: open_data_api → jsonld → ics → rss → html → sitemap → browser → ai_assisted.

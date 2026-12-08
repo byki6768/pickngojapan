@@ -5,15 +5,23 @@
 version: 1
 
 cadence:
-  # S-003 decision (confirmed 2026-12-06)
-  rss_atom_light_check: daily
-  website_full_recheck: every_3_days
-  default_site_crawl_interval_hours: 72
-  default_rss_crawl_interval_hours: 24
+  # Politeness schedule (human policy 2026-12-08, tightened same day)
+  # Windows start at 04:10 JST; on failure retry every 30 minutes up to 6 attempts,
+  # then wait for the next scheduled window.
+  rss_atom_light_check: every_2_days_0410_jst
+  website_full_recheck: every_5_days_0410_jst
+  open_data_csv_recheck: every_5_days_0410_jst
+  gemini_daily_discovery: every_2_days_0410_jst
+  default_site_crawl_interval_hours: 120
+  default_rss_crawl_interval_hours: 48
+  default_http_min_interval_seconds: 8.0
+  retry_attempts: 6
+  retry_interval_minutes: 30
+  alert_email: byki6768@gmail.com
   notes: >
-    RSS/Atom feeds use a daily light check to reduce item loss.
-    Official municipal/venue HTML calendars use a 3-day recheck aligned
-    with the sliding-window collector batch.
+    RSS/Atom and Gemini discovery run every 2 days from 04:10 JST.
+    Official municipal HTML calendars and Open Data CSVs run every 5 days from 04:10 JST.
+    HTTP fetches use >= 8.0s spacing (or higher Crawl-delay when declared).
 
 supabase:
   # Public project URL only — never commit anon/service-role keys.

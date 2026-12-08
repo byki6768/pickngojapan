@@ -25,7 +25,9 @@ def test_allows_events_path_and_reads_crawl_delay() -> None:
     denied = checker.can_fetch("https://example.com/private/secret")
     assert allowed.allowed is True
     assert denied.allowed is False
-    assert checker.effective_delay_seconds("example.com") == 2.0
+    # Crawl-delay 2s is raised to the 8.0s politeness floor.
+    assert checker.effective_delay_seconds("example.com") == 8.0
+
 
 
 def test_http_403_is_treated_as_full_disallow() -> None:
@@ -41,7 +43,7 @@ def test_http_403_is_treated_as_full_disallow() -> None:
 
 
 def test_wait_if_needed_respects_min_interval_without_sleep_when_now_provided() -> None:
-    checker = RobotsComplianceChecker(min_interval_seconds=1.5)
+    checker = RobotsComplianceChecker(min_interval_seconds=8.0)
     checker.load_robots_text(
         "https://rate.example/robots.txt",
         "User-agent: *\nAllow: /\n",
@@ -50,7 +52,7 @@ def test_wait_if_needed_respects_min_interval_without_sleep_when_now_provided() 
     )
     checker.mark_requested("https://rate.example/page", at=100.0)
     waited = checker.wait_if_needed("https://rate.example/page2", now=100.2)
-    assert waited == pytest.approx(1.3)
+    assert waited == pytest.approx(7.8)
 
 
 def test_fixtures_directory_exists() -> None:

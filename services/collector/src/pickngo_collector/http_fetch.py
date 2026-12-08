@@ -2,12 +2,14 @@
 
 from __future__ import annotations
 
+import os
 from dataclasses import dataclass
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 from pickngo_collector.compliance import (
     DEFAULT_USER_AGENT,
+    MIN_REQUEST_INTERVAL_SECONDS,
     HttpGetResponse,
     RobotsComplianceChecker,
 )
@@ -47,7 +49,16 @@ class UrllibHttpGetter:
 def build_compliance_checker(
     http_getter: UrllibHttpGetter | None = None,
 ) -> RobotsComplianceChecker:
-    return RobotsComplianceChecker(http_getter=http_getter or UrllibHttpGetter())
+    raw = os.environ.get("MIN_REQUEST_INTERVAL_SECONDS", "").strip()
+    try:
+        min_interval = float(raw) if raw else MIN_REQUEST_INTERVAL_SECONDS
+    except ValueError:
+        min_interval = MIN_REQUEST_INTERVAL_SECONDS
+    min_interval = max(min_interval, MIN_REQUEST_INTERVAL_SECONDS)
+    return RobotsComplianceChecker(
+        http_getter=http_getter or UrllibHttpGetter(),
+        min_interval_seconds=min_interval,
+    )
 
 
 def fetch_approved_url(

@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from datetime import date
+
 from pickngo_collector.connectors.base import ConnectorConfig
 from pickngo_collector.connectors.hachioji_calendar import parse_hachioji_calendar
 from pickngo_collector.connectors.html_connector import HtmlConnector
@@ -46,7 +48,8 @@ def test_pipeline_canonicalizes_hachioji_fixture() -> None:
         is_active=True,
     )
     connector = HtmlConnector(config)
-    result = EventPipeline().run_from_raw(
+    # Pin "today" so Source Replay stays stable as the calendar advances.
+    result = EventPipeline(today=date(2026, 12, 8)).run_from_raw(
         source_key=config.source_key,
         adapter_type="html",
         raw_payload=_fixture(),

@@ -26,7 +26,7 @@ Do **not** introduce always-on paid backend servers, paid Google Maps Dynamic Ma
 ## 3. Config-Driven Collection & Compliance
 
 - Read crawl targets from Supabase `crawl_sources` (and `source_catalog/` manifests). Never hardcode source URLs in application logic.
-- Every HTTP fetch must pass `RobotsComplianceChecker` in `compliance.py` (`User-Agent: PickNGoTokyoBot/1.0`, respect `robots.txt`, min 1.5s delay / Crawl-delay).
+- Every HTTP fetch must pass `RobotsComplianceChecker` in `compliance.py` (`User-Agent: PickNGoTokyoBot/1.0`, respect `robots.txt`, min 8.0s delay / Crawl-delay).
 - Cross-source merges must go through `deduplicator.py`.
 - Record every run in `crawl_logs`.
 - New sources start as `PENDING`. Agents must **never** self-approve ToS / set `permission_status = APPROVED`.

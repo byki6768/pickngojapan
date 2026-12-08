@@ -1,21 +1,15 @@
-# Path B+ scheduled pilot ingest (3-day site cadence, S-003).
-# Required GitHub Actions secrets:
-#   SUPABASE_URL
-#   SUPABASE_SERVICE_ROLE_KEY
-# Optional:
-#   CRAWL_SOURCE_ID_MAP_JSON  e.g. {"hachioji_shi_official_site":"<uuid>",...}
+# Superseded for schedule by collector-site-opendata.yml (HTML + Open Data, 04:10 JST / 5 days).
+# Kept for manual pilot-only emergency runs via workflow_dispatch.
 
 name: collector-pilot-ingest
 
 on:
-  schedule:
-    # 03:00 JST every 3 days ≈ 18:00 UTC on days */3
-    - cron: "0 18 */3 * *"
   workflow_dispatch:
 
 jobs:
   ingest:
     runs-on: ubuntu-latest
+    timeout-minutes: 240
     defaults:
       run:
         working-directory: services/collector
@@ -31,37 +25,57 @@ jobs:
       - name: Install collector
         run: pip install -e ".[dev]"
 
-      - name: Unit tests (fixture replay)
-        run: python -m pytest ../../tests/unit -q
-
       - name: Resolve source id map
-        id: ids
         env:
           CRAWL_SOURCE_ID_MAP_JSON: ${{ secrets.CRAWL_SOURCE_ID_MAP_JSON }}
-        run: |
-          python - <<'PY'
-          import json, os, pathlib
-          raw = os.environ.get("CRAWL_SOURCE_ID_MAP_JSON", "").strip()
-          path = pathlib.Path("../../tmp/source_id_map.json")
-          path.parent.mkdir(parents=True, exist_ok=True)
-          if raw:
-              path.write_text(raw, encoding="utf-8")
-              print("using secret CRAWL_SOURCE_ID_MAP_JSON")
-          else:
-              path.write_text("{}", encoding="utf-8")
-              print("CRAWL_SOURCE_ID_MAP_JSON missing; upsert will be skipped without ids")
-          PY
-
-      - name: Ingest approved pilots
-        env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: |
+          python - <<'PY'
+          import json, os, pathlib, urllib.request
+          path = pathlib.Path("../../tmp/source_id_map.json")
+          path.parent.mkdir(parents=True, exist_ok=True)
+          id_map = {}
+          raw = os.environ.get("CRAWL_SOURCE_ID_MAP_JSON", "").strip()
+          if raw:
+              id_map.update(json.loads(raw))
+          url = os.environ["SUPABASE_URL"].rstrip("/")
+          key = os.environ["SUPABASE_SERVICE_ROLE_KEY"]
+          req = urllib.request.Request(
+              f"{url}/rest/v1/crawl_sources?select=source_key,id&adapter_type=eq.html&is_active=eq.true",
+              headers={"apikey": key, "Authorization": f"Bearer {key}"},
+          )
+          with urllib.request.urlopen(req, timeout=30) as resp:
+              rows = json.loads(resp.read().decode())
+          for row in rows:
+              id_map[row["source_key"]] = row["id"]
+          path.write_text(json.dumps(id_map), encoding="utf-8")
+          PY
+
+      - name: Ingest HTML pilots with retries
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          MIN_REQUEST_INTERVAL_SECONDS: "8.0"
+          ENABLE_GSI_GEOCODE: "true"
+          ENABLE_GEMINI_LIVE: "false"
+          ALERT_EMAIL_TO: ${{ secrets.ALERT_EMAIL_TO }}
+          ALERT_WEBHOOK_URL: ${{ secrets.ALERT_WEBHOOK_URL }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          SMTP_FROM: ${{ secrets.SMTP_FROM }}
+        run: |
           mkdir -p ../../tmp/ingest
-          python scripts/run_pilot_ingest.py \
-            --source-id-map ../../tmp/source_id_map.json \
-            --json-out-dir ../../tmp/ingest \
-            --sql-out-dir ../../tmp/ingest
+          python scripts/ci_run_with_retries.py \
+            --job-name collector-pilot-ingest \
+            --attempts 6 \
+            --delay-seconds 1800 \
+            -- python scripts/run_area_ingest.py \
+              --adapter-type html \
+              --source-id-map ../../tmp/source_id_map.json \
+              --json-out-dir ../../tmp/ingest
 
       - name: Upload ingest artifacts
         if: always()

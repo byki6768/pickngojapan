@@ -11,7 +11,8 @@ from urllib.parse import urlparse
 from urllib.robotparser import RobotFileParser
 
 DEFAULT_USER_AGENT = "PickNGoTokyoBot/1.0"
-MIN_REQUEST_INTERVAL_SECONDS = 1.5
+# Site-politeness default (human policy 2026-12-08): at least 8 seconds between requests.
+MIN_REQUEST_INTERVAL_SECONDS = 8.0
 
 
 class HttpGetResponse(Protocol):
@@ -72,7 +73,7 @@ class RobotsComplianceChecker:
     _last_request_at: dict[str, float] = field(default_factory=dict)
 
     def is_bootstrap_ready(self) -> bool:
-        return bool(self.user_agent) and self.min_interval_seconds >= 1.5
+        return bool(self.user_agent) and self.min_interval_seconds >= 8.0
 
     def request_headers(self) -> dict[str, str]:
         return {"User-Agent": self.user_agent}

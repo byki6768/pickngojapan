@@ -121,7 +121,7 @@ Pick-N-Go의 핵심 경쟁력은 개별 웹사이트마다 일회성 크롤러�
 일본은 저작권과 스크래핑 에티켓에 매우 엄격하므로, Source Discovery Specification과 ADR-006은 **"웹페이지가 공개되어 기술적으로 접근 가능하다는 사실(Reachability)이 저장·재배포·번역·AI 가공·이미지 사용의 법적 허용(Permission)을 의미하지 않는다"**는 대원칙을 세웠다.
 
 1. **SSRF 방어 및 안전 점검**: 관리자가 신규 URL을 입력하면 Discovery 엔진은 사설 IP, 루프백, 클라우드 메타데이터 대역 접근과 비정상 리다이렉트를 차단한 뒤 `robots.txt`, 이용약관, RSS/Sitemap/JSON-LD 존재 여부를 안전하게 스캔한다.
-2. **현지 크롤링 에티켓 (`compliance.py`)**: `RobotsComplianceChecker`가 도메인별 `robots.txt`를 캐싱·검증하고(401/403 응답 시 보수적으로 전면 차단 간주), 사이트가 명시한 `Crawl-delay` 또는 최소 1.5초 이상의 요청 간격을 준수하며 투명한 비영리 `User-Agent`(`PickNGoTokyoBot/1.0`)를 전송한다.
+2. **현지 크롤링 에티켓 (`compliance.py`)**: `RobotsComplianceChecker`가 도메인별 `robots.txt`를 캐싱·검증하고(401/403 응답 시 보수적으로 전면 차단 간주), 사이트가 명시한 `Crawl-delay` 또는 최소 8.0초 이상의 요청 간격을 준수하며 투명한 비영리 `User-Agent`(`PickNGoTokyoBot/1.0`)를 전송한다.
 3. **인간 승인 게이트(Human-in-the-Loop)**: AI 에이전트나 Discovery 도구가 출처의 이용약관을 스스로 승인할 수 없다. 모든 신규 출처는 `PENDING` 상태로 등록되어 사람의 권한 검토(`approved`, `restricted`, `blocked`)와 허용 필드 확인을 거친 후에만 스케줄러에 활성화된다.
 
 ## 4. 이벤트 데이터 파이프라인, 중복 제거 및 60일/3일 수명주기

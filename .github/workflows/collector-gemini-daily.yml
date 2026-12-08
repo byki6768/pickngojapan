@@ -1,18 +1,21 @@
-# Daily Gemini Tokyo event discovery (ADR-007 amended 2026-12-07).
+# Gemini Tokyo event discovery (ADR-007 amended) every 2 days.
+# Starts 04:10 JST; on failure retries every 30 minutes up to 6 attempts,
+# then waits for the next every-2-days 04:10 JST window.
 # Required secrets: SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, GEMINI_API_KEY
-# Optional: CRAWL_SOURCE_ID_MAP_JSON including gemini_tokyo_daily_discovery
+# Optional: CRAWL_SOURCE_ID_MAP_JSON, SMTP_*, ALERT_EMAIL_TO, ALERT_WEBHOOK_URL
 
 name: collector-gemini-daily
 
 on:
   schedule:
-    # 01:00 JST = 16:00 UTC previous calendar day
-    - cron: "0 16 * * *"
+    # 04:10 JST = 19:10 UTC; day-of-month */2 ≈ every 2 days
+    - cron: "10 19 */2 * *"
   workflow_dispatch:
 
 jobs:
   discover:
     runs-on: ubuntu-latest
+    timeout-minutes: 240
     defaults:
       run:
         working-directory: services/collector
@@ -47,7 +50,6 @@ jobs:
           if raw:
               id_map.update(json.loads(raw))
               print("loaded secret map keys=", sorted(id_map))
-          # Always ensure gemini_tokyo_daily_discovery is present (secret map may be older).
           url = os.environ["SUPABASE_URL"].rstrip("/")
           key = os.environ["SUPABASE_SERVICE_ROLE_KEY"]
           req = urllib.request.Request(
@@ -65,7 +67,7 @@ jobs:
           print("gemini_id_present", bool(id_map.get("gemini_tokyo_daily_discovery")))
           PY
 
-      - name: Run Gemini daily discovery
+      - name: Run Gemini daily discovery with retries
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
@@ -73,18 +75,29 @@ jobs:
           GEMINI_MODEL: gemini-flash-lite-latest
           GEMINI_MODEL_FALLBACK: gemini-flash-lite-latest,gemini-flash-latest,gemini-3.1-flash-lite
           GEMINI_DISCOVERY_ENABLED: "true"
-          # Grounding preferred; client falls back to model-only on 429/tool errors.
           GEMINI_DISCOVERY_USE_GROUNDING: "true"
           GEMINI_DISCOVERY_MAX_PROMPTS_PER_DAY: "2"
           GEMINI_DISCOVERY_MAX_GROUNDED_PROMPTS_PER_DAY: "2"
           GEMINI_DISCOVERY_MAX_EVENTS_PER_RUN: "200"
           ENABLE_GEMINI_LIVE: "false"
           ENABLE_GSI_GEOCODE: "true"
+          MIN_REQUEST_INTERVAL_SECONDS: "8.0"
+          ALERT_EMAIL_TO: ${{ secrets.ALERT_EMAIL_TO }}
+          ALERT_WEBHOOK_URL: ${{ secrets.ALERT_WEBHOOK_URL }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          SMTP_FROM: ${{ secrets.SMTP_FROM }}
         run: |
           mkdir -p ../../tmp/ingest/gemini
-          python scripts/run_gemini_daily_discovery.py \
-            --source-id-map ../../tmp/source_id_map.json \
-            --json-out ../../tmp/ingest/gemini/daily.json
+          python scripts/ci_run_with_retries.py \
+            --job-name collector-gemini-daily \
+            --attempts 6 \
+            --delay-seconds 1800 \
+            -- python scripts/run_gemini_daily_discovery.py \
+              --source-id-map ../../tmp/source_id_map.json \
+              --json-out ../../tmp/ingest/gemini/daily.json
 
       - name: Upload artifacts
         if: always()

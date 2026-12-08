@@ -11,7 +11,9 @@ class _FakeClient(GeminiModelFailoverClient):
         self.fail_models = fail_models
         self.calls: list[str] = []
 
-    def _call_model(self, *, model: str, prompt: str) -> str:  # noqa: ARG002
+    def _call_model(
+        self, *, model: str, prompt: str, use_google_search: bool = False
+    ) -> str:  # noqa: ARG002
         self.calls.append(model)
         if model in self.fail_models:
             raise RuntimeError(f"HTTP 429 model={model}: RESOURCE_EXHAUSTED quota")

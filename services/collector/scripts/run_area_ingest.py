@@ -289,6 +289,12 @@ def main() -> int:
         help="Limit to these source_key values (repeatable). Default: all APPROVED+active.",
     )
     parser.add_argument(
+        "--adapter-type",
+        action="append",
+        dest="adapter_types",
+        help="Limit to adapter types (repeatable), e.g. rss / html / open_data_csv.",
+    )
+    parser.add_argument(
         "--include-pending",
         action="store_true",
         help="Dry-list PENDING sources only (does not fetch). Useful for approval review.",
@@ -301,7 +307,22 @@ def main() -> int:
         action="store_true",
         help="Print runnable sources and exit.",
     )
+    parser.add_argument(
+        "--gemini-live",
+        action="store_true",
+        help=(
+            "Opt in to per-candidate Gemini enrichment. "
+            "Bulk RSS / Open Data ingest defaults to offline heuristics "
+            "(ADR-007), even if ENABLE_GEMINI_LIVE=true in .env."
+        ),
+    )
     args = parser.parse_args()
+
+    # Bulk ingest must not call Gemini per row by default (cost + latency).
+    if args.gemini_live:
+        os.environ["ENABLE_GEMINI_LIVE"] = "true"
+    else:
+        os.environ["ENABLE_GEMINI_LIVE"] = "false"
 
     all_sources = _iter_source_yaml()
     if args.include_pending and args.list_only:
@@ -318,6 +339,8 @@ def main() -> int:
     for source in all_sources:
         key = source["source_key"]
         if args.source_keys and key not in args.source_keys:
+            continue
+        if args.adapter_types and source.get("adapter_type") not in args.adapter_types:
             continue
         if source.get("permission_status") == "APPROVED" and source.get("is_active"):
             selected.append(source)
