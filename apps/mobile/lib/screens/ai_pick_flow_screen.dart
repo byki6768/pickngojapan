@@ -950,6 +950,7 @@ class _ItineraryStepState extends State<_ItineraryStep> {
         ? t('routePlannerTitle')
         : _stops.first.event.localizedTitle(localeCode);
     final kind = AppBreakpoints.ofContext(context);
+    final isPortrait = kind == AppLayoutKind.mobilePortrait;
     final mapFlex = kind == AppLayoutKind.desktop ? 62 : 58;
     final listFlex = kind == AppLayoutKind.desktop ? 38 : 42;
     final lodgingOptions = widget.candidate.lodging.options;
@@ -998,35 +999,64 @@ class _ItineraryStepState extends State<_ItineraryStep> {
     final sidePanel =
         _pane == _AiCandidatePane.visits ? itinerary : lodgingPanel;
 
+    final compactActions = _ItineraryActionRow(
+      t: t,
+      showMapsExternal: _pane == _AiCandidatePane.visits,
+      onOpenMaps: widget.onGoNow,
+      onPlanSchedule: widget.onPlanSchedule,
+      onGoNow: widget.onGoNow,
+    );
+
     final header = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         _AiStageHeader(
           stepNumber: 4,
           title: title,
-          subtitle: '${t(widget.prefs.durationL10nKey())} · ${widget.prefs.vibeTag()}',
+          subtitle:
+              '${t(widget.prefs.durationL10nKey())} · ${widget.prefs.vibeTag()}',
+          compact: !isPortrait,
         ),
-        Wrap(
-          spacing: 6,
-          children: [
-            _Tag(widget.prefs.vibeTag()),
-            _Tag(t(widget.prefs.durationL10nKey())),
-          ],
-        ),
-        const SizedBox(height: 6),
-        Text(hint, style: Theme.of(context).textTheme.bodySmall),
-        const SizedBox(height: 6),
+        if (isPortrait) ...[
+          Wrap(
+            spacing: 6,
+            children: [
+              _Tag(widget.prefs.vibeTag()),
+              _Tag(t(widget.prefs.durationL10nKey())),
+            ],
+          ),
+          const SizedBox(height: 4),
+          Text(
+            hint,
+            style: Theme.of(context).textTheme.bodySmall,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+          ),
+          const SizedBox(height: 4),
+        ],
         SegmentedButton<_AiCandidatePane>(
+          style: const ButtonStyle(
+            visualDensity: VisualDensity.compact,
+            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+          ),
           segments: [
             ButtonSegment(
               value: _AiCandidatePane.visits,
-              label: Text(t('openGoogleMaps')),
-              icon: const Icon(Icons.directions, size: 18),
+              label: Text(
+                t('openGoogleMaps'),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+              icon: const Icon(Icons.directions, size: 16),
             ),
             ButtonSegment(
               value: _AiCandidatePane.lodging,
-              label: Text(t('openLodgingSearch')),
-              icon: const Icon(Icons.hotel, size: 18),
+              label: Text(
+                t('openLodgingSearch'),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+              icon: const Icon(Icons.hotel, size: 16),
             ),
           ],
           selected: {_pane},
@@ -1036,32 +1066,7 @@ class _ItineraryStepState extends State<_ItineraryStep> {
           },
         ),
         const SizedBox(height: 6),
-        Wrap(
-          spacing: 8,
-          runSpacing: 6,
-          children: [
-            if (_pane == _AiCandidatePane.visits)
-              OutlinedButton.icon(
-                onPressed: widget.onGoNow,
-                icon: const Icon(Icons.open_in_new),
-                label: Text(t('openGoogleMapsExternal')),
-              ),
-            FilledButton.icon(
-              onPressed: widget.onPlanSchedule,
-              icon: const Icon(Icons.calendar_month),
-              label: Text(t('buildFullSchedule')),
-            ),
-            FilledButton.icon(
-              style: FilledButton.styleFrom(
-                backgroundColor: AppTokens.aiOrange,
-                foregroundColor: Colors.white,
-              ),
-              onPressed: widget.onGoNow,
-              icon: const Icon(Icons.directions),
-              label: Text(t('aiGoNow')),
-            ),
-          ],
-        ),
+        compactActions,
       ],
     );
 
@@ -1088,14 +1093,21 @@ class _ItineraryStepState extends State<_ItineraryStep> {
           header,
           const SizedBox(height: AppTokens.spaceSm),
           Expanded(
-            child: kind == AppLayoutKind.mobilePortrait
-                ? Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      Expanded(flex: 45, child: mapColumn),
-                      const SizedBox(height: 6),
-                      Expanded(flex: 55, child: sidePanel),
-                    ],
+            child: isPortrait
+                ? LayoutBuilder(
+                    builder: (context, constraints) {
+                      // Keep a usable OSM viewport; header used to starve Expanded.
+                      final mapBlock = (constraints.maxHeight * 0.55)
+                          .clamp(220.0, 340.0);
+                      return Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          SizedBox(height: mapBlock, child: mapColumn),
+                          const SizedBox(height: 6),
+                          Expanded(child: sidePanel),
+                        ],
+                      );
+                    },
                   )
                 : Row(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1112,29 +1124,131 @@ class _ItineraryStepState extends State<_ItineraryStep> {
   }
 }
 
+/// Compact single-row actions for itinerary Step 4 (Maps / Schedule / Go Now).
+class _ItineraryActionRow extends StatelessWidget {
+  const _ItineraryActionRow({
+    required this.t,
+    required this.showMapsExternal,
+    required this.onOpenMaps,
+    required this.onPlanSchedule,
+    required this.onGoNow,
+  });
+
+  final String Function(String) t;
+  final bool showMapsExternal;
+  final VoidCallback onOpenMaps;
+  final VoidCallback onPlanSchedule;
+  final VoidCallback onGoNow;
+
+  ButtonStyle get _compactOutlined => OutlinedButton.styleFrom(
+        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 8),
+        minimumSize: const Size(0, 36),
+        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+        visualDensity: VisualDensity.compact,
+        textStyle: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600),
+      );
+
+  ButtonStyle get _compactFilled => FilledButton.styleFrom(
+        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 8),
+        minimumSize: const Size(0, 36),
+        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+        visualDensity: VisualDensity.compact,
+        textStyle: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700),
+      );
+
+  @override
+  Widget build(BuildContext context) {
+    final children = <Widget>[
+      if (showMapsExternal)
+        Expanded(
+          child: OutlinedButton.icon(
+            onPressed: onOpenMaps,
+            style: _compactOutlined,
+            icon: const Icon(Icons.open_in_new, size: 14),
+            label: Text(
+              t('openGoogleMapsExternal'),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
+        ),
+      Expanded(
+        child: FilledButton.icon(
+          onPressed: onPlanSchedule,
+          style: _compactFilled,
+          icon: const Icon(Icons.calendar_month, size: 14),
+          label: Text(
+            t('buildFullSchedule'),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
+        ),
+      ),
+      Expanded(
+        child: FilledButton.icon(
+          onPressed: onGoNow,
+          style: _compactFilled.copyWith(
+            backgroundColor: const WidgetStatePropertyAll(AppTokens.aiOrange),
+            foregroundColor: const WidgetStatePropertyAll(Colors.white),
+          ),
+          icon: const Icon(Icons.directions, size: 14),
+          label: Text(
+            t('aiGoNow'),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
+        ),
+      ),
+    ];
+
+    return Row(
+      children: [
+        for (var i = 0; i < children.length; i++) ...[
+          if (i > 0) const SizedBox(width: 6),
+          children[i],
+        ],
+      ],
+    );
+  }
+}
+
 class _AiStageHeader extends StatelessWidget {
   const _AiStageHeader({
     required this.stepNumber,
     required this.title,
     required this.subtitle,
     this.alignCenter = false,
+    this.compact = false,
   });
 
   final int stepNumber;
   final String title;
   final String subtitle;
   final bool alignCenter;
+  final bool compact;
 
   @override
   Widget build(BuildContext context) {
     final crossAxisAlignment =
         alignCenter ? CrossAxisAlignment.center : CrossAxisAlignment.start;
     final textAlign = alignCenter ? TextAlign.center : TextAlign.start;
+    final titleStyle = compact
+        ? Theme.of(context).textTheme.titleMedium?.copyWith(
+              fontWeight: FontWeight.w800,
+              color: stepNumber == 1 ? AppTokens.aiOrange : AppTokens.ink,
+            )
+        : Theme.of(context).textTheme.headlineSmall?.copyWith(
+              fontWeight: FontWeight.w800,
+              color: stepNumber == 1 ? AppTokens.aiOrange : AppTokens.ink,
+            );
     return Column(
       crossAxisAlignment: crossAxisAlignment,
       children: [
         Container(
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+          padding: EdgeInsets.symmetric(
+            horizontal: compact ? 8 : 10,
+            vertical: compact ? 3 : 5,
+          ),
           decoration: BoxDecoration(
             color: AppTokens.aiTeal.withValues(alpha: 0.14),
             borderRadius: BorderRadius.circular(AppTokens.radiusXl),
@@ -1149,24 +1263,25 @@ class _AiStageHeader extends StatelessWidget {
             ),
           ),
         ),
-        const SizedBox(height: 10),
+        SizedBox(height: compact ? 4 : 10),
         Text(
           title,
           textAlign: textAlign,
-          style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                fontWeight: FontWeight.w800,
-                color: stepNumber == 1 ? AppTokens.aiOrange : AppTokens.ink,
-              ),
+          maxLines: compact ? 1 : 2,
+          overflow: TextOverflow.ellipsis,
+          style: titleStyle,
         ),
-        const SizedBox(height: 4),
-        Text(
-          subtitle,
-          textAlign: textAlign,
-          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                color: AppTokens.aiTeal,
-                fontWeight: FontWeight.w600,
-              ),
-        ),
+        if (!compact) ...[
+          const SizedBox(height: 4),
+          Text(
+            subtitle,
+            textAlign: textAlign,
+            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                  color: AppTokens.aiTeal,
+                  fontWeight: FontWeight.w600,
+                ),
+          ),
+        ],
       ],
     );
   }

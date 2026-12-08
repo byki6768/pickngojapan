@@ -39,11 +39,21 @@ class ResponsivePage extends StatelessWidget {
         };
 
     if (!scrollable) {
-      return Align(
-        alignment: Alignment.topCenter,
-        child: ConstrainedBox(
-          constraints: BoxConstraints(maxWidth: maxWidth),
-          child: Padding(padding: resolvedPadding, child: child),
+      // Fill the body so nested Expanded (maps / lists) receive a real height.
+      // A bare Align can leave flex children with near-zero space on phones.
+      return SizedBox.expand(
+        child: Align(
+          alignment: Alignment.topCenter,
+          child: ConstrainedBox(
+            constraints: BoxConstraints(
+              maxWidth: maxWidth,
+              maxHeight: double.infinity,
+            ),
+            child: Padding(
+              padding: resolvedPadding,
+              child: SizedBox.expand(child: child),
+            ),
+          ),
         ),
       );
     }

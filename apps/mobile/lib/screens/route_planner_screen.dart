@@ -452,20 +452,46 @@ class _RoutePlannerScreenState extends State<RoutePlannerScreen> {
           },
         ),
         const SizedBox(height: 6),
-        Wrap(
-          spacing: 8,
-          runSpacing: 6,
+        Row(
           children: [
-            if (_pane == _CandidatePane.visits)
-              OutlinedButton.icon(
-                onPressed: () => _openGoogleMaps(candidate),
-                icon: const Icon(Icons.open_in_new),
-                label: Text(t('openGoogleMapsExternal')),
+            if (_pane == _CandidatePane.visits) ...[
+              Expanded(
+                child: OutlinedButton.icon(
+                  onPressed: () => _openGoogleMaps(candidate),
+                  style: OutlinedButton.styleFrom(
+                    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 8),
+                    minimumSize: const Size(0, 36),
+                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                    visualDensity: VisualDensity.compact,
+                    textStyle: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600),
+                  ),
+                  icon: const Icon(Icons.open_in_new, size: 14),
+                  label: Text(
+                    t('openGoogleMapsExternal'),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
               ),
-            FilledButton.icon(
-              onPressed: () => _openFullSchedule(candidate, dateFmt),
-              icon: const Icon(Icons.calendar_month),
-              label: Text(t('buildFullSchedule')),
+              const SizedBox(width: 6),
+            ],
+            Expanded(
+              child: FilledButton.icon(
+                onPressed: () => _openFullSchedule(candidate, dateFmt),
+                style: FilledButton.styleFrom(
+                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 8),
+                  minimumSize: const Size(0, 36),
+                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  visualDensity: VisualDensity.compact,
+                  textStyle: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700),
+                ),
+                icon: const Icon(Icons.calendar_month, size: 14),
+                label: Text(
+                  t('buildFullSchedule'),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
             ),
           ],
         ),
@@ -478,17 +504,41 @@ class _RoutePlannerScreenState extends State<RoutePlannerScreen> {
         children: [
           header,
           const SizedBox(height: 6),
-          Text(t('routeMap'), style: Theme.of(context).textTheme.titleSmall),
-          const SizedBox(height: 4),
-          Expanded(flex: 45, child: map),
-          Text(
-            t('centroidNote'),
-            style: Theme.of(context).textTheme.bodySmall,
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
+          Expanded(
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                final mapBlock =
+                    (constraints.maxHeight * 0.55).clamp(220.0, 340.0);
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    SizedBox(
+                      height: mapBlock,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Text(
+                            t('routeMap'),
+                            style: Theme.of(context).textTheme.titleSmall,
+                          ),
+                          const SizedBox(height: 4),
+                          Expanded(child: map),
+                          Text(
+                            t('centroidNote'),
+                            style: Theme.of(context).textTheme.bodySmall,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 6),
+                    Expanded(child: sidePanel),
+                  ],
+                );
+              },
+            ),
           ),
-          const SizedBox(height: 6),
-          Expanded(flex: 55, child: sidePanel),
         ],
       );
     }
