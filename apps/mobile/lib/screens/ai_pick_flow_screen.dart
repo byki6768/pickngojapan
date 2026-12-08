@@ -951,7 +951,7 @@ class _ItineraryStepState extends State<_ItineraryStep> {
         : _stops.first.event.localizedTitle(localeCode);
     final kind = AppBreakpoints.ofContext(context);
     final isPhone = kind != AppLayoutKind.desktop;
-    final mapHeight = kind == AppLayoutKind.mobileLandscape ? 160.0 : 220.0;
+    final mapHeight = kind == AppLayoutKind.mobileLandscape ? 120.0 : 180.0;
     final mapFlex = 62;
     final listFlex = 38;
     final lodgingOptions = widget.candidate.lodging.options;
@@ -965,7 +965,7 @@ class _ItineraryStepState extends State<_ItineraryStep> {
       area: widget.areas.first,
       stops: _stops,
       lodgingOptions: const [],
-      expand: !isPhone,
+      expand: false,
       height: mapHeight,
       interactive: false,
     );
@@ -973,7 +973,7 @@ class _ItineraryStepState extends State<_ItineraryStep> {
       area: widget.areas.first,
       stops: const [],
       lodgingOptions: lodgingForMap.isEmpty ? lodgingOptions : lodgingForMap,
-      expand: !isPhone,
+      expand: false,
       height: mapHeight,
       interactive: false,
       showVisitConnectors: false,
@@ -988,7 +988,7 @@ class _ItineraryStepState extends State<_ItineraryStep> {
       t: t,
       dateFmt: dateFmt,
       onStopsChanged: _onStopsChanged,
-      shrinkWrap: isPhone,
+      shrinkWrap: false,
     );
     final lodgingPanel = LodgingSearchPanel(
       key: const ValueKey('ai-lodging'),
@@ -998,7 +998,7 @@ class _ItineraryStepState extends State<_ItineraryStep> {
       onSelectionChanged: (ids) {
         setState(() => _selectedLodgingIds = ids);
       },
-      shrinkWrap: isPhone,
+      shrinkWrap: false,
     );
     final sidePanel =
         _pane == _AiCandidatePane.visits ? itinerary : lodgingPanel;
@@ -1060,25 +1060,23 @@ class _ItineraryStepState extends State<_ItineraryStep> {
 
     if (isPhone) {
       return ResponsivePage(
-        scrollable: true,
+        scrollable: false,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
-          mainAxisSize: MainAxisSize.min,
           children: [
             header,
-            const SizedBox(height: 6),
+            const SizedBox(height: 4),
             Text(t('routeMap'), style: Theme.of(context).textTheme.titleSmall),
             const SizedBox(height: 4),
             map,
             Text(
               t('centroidNote'),
               style: Theme.of(context).textTheme.bodySmall,
-              maxLines: 2,
+              maxLines: 1,
               overflow: TextOverflow.ellipsis,
             ),
-            const SizedBox(height: 10),
-            sidePanel,
-            const SizedBox(height: 24),
+            const SizedBox(height: 6),
+            Expanded(child: sidePanel),
           ],
         ),
       );

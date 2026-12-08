@@ -74,7 +74,7 @@ class _LodgingSearchPanelState extends State<LodgingSearchPanel> {
             shrinkWrap: widget.shrinkWrap,
             physics: widget.shrinkWrap
                 ? const NeverScrollableScrollPhysics()
-                : null,
+                : const AlwaysScrollableScrollPhysics(),
             padding: EdgeInsets.only(bottom: widget.shrinkWrap ? 24 : 0),
             separatorBuilder: (_, _) => const SizedBox(height: 4),
             itemBuilder: (context, index) {

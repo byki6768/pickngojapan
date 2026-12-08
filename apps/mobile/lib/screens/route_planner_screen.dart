@@ -1,4 +1,3 @@
-import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -381,11 +380,11 @@ class _RoutePlannerScreenState extends State<RoutePlannerScreen> {
         ? lodgingOptions
         : lodgingOptions.where((o) => selectedLodgingIds.contains(o.id)).toList();
 
-    // Phone landscape is short: page scroll (not a locked Expanded row) so
-    // visit order can move vertically. Desktop keeps map | list side-by-side.
+    // Phone: fixed map (outside scroll) + Expanded visit ListView.
+    // Embedding FlutterMap in a page scroll view corrupts extent on mobile web.
     final isPhone = kind != AppLayoutKind.desktop;
     final useShortLabels = isPhone;
-    final mapHeight = kind == AppLayoutKind.mobileLandscape ? 160.0 : 220.0;
+    final mapHeight = kind == AppLayoutKind.mobileLandscape ? 120.0 : 180.0;
     final itinerary = RouteStopItinerary(
       key: ValueKey('itinerary-${candidate.index}'),
       stops: candidate.stops,
@@ -397,7 +396,7 @@ class _RoutePlannerScreenState extends State<RoutePlannerScreen> {
       onSelectionChanged: (ids) {
         setState(() => _selectedStopIdsByCandidate[candidate.index] = ids);
       },
-      shrinkWrap: isPhone,
+      shrinkWrap: false,
     );
 
     final lodgingPanel = LodgingSearchPanel(
@@ -408,14 +407,14 @@ class _RoutePlannerScreenState extends State<RoutePlannerScreen> {
       onSelectionChanged: (ids) {
         setState(() => _selectedLodgingIdsByCandidate[candidate.index] = ids);
       },
-      shrinkWrap: isPhone,
+      shrinkWrap: false,
     );
 
     final visitMap = HybridEventMap(
       area: widget.primaryArea,
       stops: candidate.stops,
       lodgingOptions: const [],
-      expand: !isPhone,
+      expand: false,
       height: mapHeight,
       interactive: false,
     );
@@ -424,7 +423,7 @@ class _RoutePlannerScreenState extends State<RoutePlannerScreen> {
       area: widget.primaryArea,
       stops: const [],
       lodgingOptions: lodgingForMap.isEmpty ? lodgingOptions : lodgingForMap,
-      expand: !isPhone,
+      expand: false,
       height: mapHeight,
       interactive: false,
       showVisitConnectors: false,
@@ -529,26 +528,23 @@ class _RoutePlannerScreenState extends State<RoutePlannerScreen> {
     );
 
     if (isPhone) {
-      // Column only — parent SingleChildScrollView owns scrolling.
-      // Do not put FlutterMap inside a nested ListView (breaks scroll extent on web).
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        mainAxisSize: MainAxisSize.min,
         children: [
           header,
-          const SizedBox(height: 6),
+          const SizedBox(height: 4),
           Text(t('routeMap'), style: Theme.of(context).textTheme.titleSmall),
           const SizedBox(height: 4),
           map,
           Text(
             t('centroidNote'),
             style: Theme.of(context).textTheme.bodySmall,
-            maxLines: 2,
+            maxLines: 1,
             overflow: TextOverflow.ellipsis,
           ),
-          const SizedBox(height: 10),
-          sidePanel,
-          const SizedBox(height: 24),
+          const SizedBox(height: 6),
+          // Only the visit/lodging list scrolls — map stays pinned above.
+          Expanded(child: sidePanel),
         ],
       );
     }
@@ -669,91 +665,76 @@ class _RoutePlannerScreenState extends State<RoutePlannerScreen> {
             child: !hasCandidates
                 ? SingleChildScrollView(child: _controls(t, dateFmt))
                 : kind != AppLayoutKind.desktop
-                    ? ScrollConfiguration(
-                        behavior: ScrollConfiguration.of(context).copyWith(
-                          physics: const AlwaysScrollableScrollPhysics(),
-                          dragDevices: {
-                            PointerDeviceKind.touch,
-                            PointerDeviceKind.mouse,
-                            PointerDeviceKind.trackpad,
-                            PointerDeviceKind.stylus,
-                          },
-                        ),
-                        child: SingleChildScrollView(
-                          physics: const AlwaysScrollableScrollPhysics(),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                    ? Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Row(
                             children: [
-                              Row(
-                                children: [
-                                  Expanded(
-                                    child: SingleChildScrollView(
-                                      scrollDirection: Axis.horizontal,
-                                      child: Row(
-                                        children: [
-                                          for (var i = 0;
-                                              i < _candidates.length;
-                                              i++) ...[
-                                            if (i > 0) const SizedBox(width: 6),
-                                            ChoiceChip(
-                                              visualDensity:
-                                                  VisualDensity.compact,
-                                              label: Text(
-                                                '${t('candidate')} ${_candidates[i].index}',
-                                              ),
-                                              selected:
-                                                  i == _selectedCandidate,
-                                              onSelected: (_) => setState(
-                                                () =>
-                                                    _selectedCandidate = i,
-                                              ),
-                                            ),
-                                          ],
-                                        ],
-                                      ),
-                                    ),
+                              Expanded(
+                                child: SingleChildScrollView(
+                                  scrollDirection: Axis.horizontal,
+                                  child: Row(
+                                    children: [
+                                      for (var i = 0;
+                                          i < _candidates.length;
+                                          i++) ...[
+                                        if (i > 0) const SizedBox(width: 6),
+                                        ChoiceChip(
+                                          visualDensity: VisualDensity.compact,
+                                          label: Text(
+                                            '${t('candidate')} ${_candidates[i].index}',
+                                          ),
+                                          selected: i == _selectedCandidate,
+                                          onSelected: (_) => setState(
+                                            () => _selectedCandidate = i,
+                                          ),
+                                        ),
+                                      ],
+                                    ],
                                   ),
-                                  const SizedBox(width: 6),
-                                  FilledButton(
-                                    style: FilledButton.styleFrom(
-                                      visualDensity: VisualDensity.compact,
-                                      padding: const EdgeInsets.symmetric(
-                                        horizontal: 10,
-                                      ),
-                                      minimumSize: const Size(0, 36),
-                                    ),
-                                    onPressed: _canLetsGo ? _letsGo : null,
-                                    child: Text(
-                                      '${t('letsGo')} (${_candidates.length}/${RoutePlannerService.maxCandidates})',
-                                      style: const TextStyle(fontSize: 12),
-                                    ),
-                                  ),
-                                ],
+                                ),
                               ),
-                              if (_error != null)
-                                Padding(
-                                  padding: const EdgeInsets.only(top: 8),
-                                  child: Text(
-                                    _error!,
-                                    style: TextStyle(
-                                      color: Theme.of(context)
-                                          .colorScheme
-                                          .error,
-                                    ),
+                              const SizedBox(width: 6),
+                              FilledButton(
+                                style: FilledButton.styleFrom(
+                                  visualDensity: VisualDensity.compact,
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 10,
                                   ),
+                                  minimumSize: const Size(0, 36),
                                 ),
-                              const SizedBox(height: 8),
-                              if (selected != null)
-                                _candidateBody(
-                                  selected,
-                                  dateFmt,
-                                  t,
-                                  localeCode,
-                                  kind,
+                                onPressed: _canLetsGo ? _letsGo : null,
+                                child: Text(
+                                  '${t('letsGo')} (${_candidates.length}/${RoutePlannerService.maxCandidates})',
+                                  style: const TextStyle(fontSize: 12),
                                 ),
+                              ),
                             ],
                           ),
-                        ),
+                          if (_error != null)
+                            Padding(
+                              padding: const EdgeInsets.only(top: 8),
+                              child: Text(
+                                _error!,
+                                style: TextStyle(
+                                  color:
+                                      Theme.of(context).colorScheme.error,
+                                ),
+                              ),
+                            ),
+                          const SizedBox(height: 8),
+                          Expanded(
+                            child: selected == null
+                                ? const SizedBox.shrink()
+                                : _candidateBody(
+                                    selected,
+                                    dateFmt,
+                                    t,
+                                    localeCode,
+                                    kind,
+                                  ),
+                          ),
+                        ],
                       )
                     : Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,

@@ -169,7 +169,7 @@ class _RouteStopItineraryState extends State<RouteStopItinerary> {
             shrinkWrap: widget.shrinkWrap,
             physics: widget.shrinkWrap
                 ? const NeverScrollableScrollPhysics()
-                : null,
+                : const AlwaysScrollableScrollPhysics(),
             itemCount: ordered.length,
             itemBuilder: (context, index) {
               final stop = ordered[index];
