@@ -19,6 +19,7 @@ class HybridEventMap extends StatelessWidget {
     this.height = 420,
     this.expand = false,
     this.showVisitConnectors = true,
+    this.interactive,
   });
 
   final TokyoArea area;
@@ -27,6 +28,10 @@ class HybridEventMap extends StatelessWidget {
   final double height;
   final bool expand;
   final bool showVisitConnectors;
+
+  /// When null, follows [expand]: fixed-height maps inside page scroll views
+  /// must not steal vertical drags from the parent ListView.
+  final bool? interactive;
 
   static const double _markerBox = 24;
   static const double _markerFont = 11;
@@ -140,7 +145,8 @@ class HybridEventMap extends StatelessWidget {
       LatLng(area.latitude, area.longitude),
     ];
 
-    final map = ClipRRect(
+    final allowInteraction = interactive ?? expand;
+    Widget map = ClipRRect(
       borderRadius: BorderRadius.circular(AppTokens.radiusMd),
       child: FlutterMap(
         options: MapOptions(
@@ -153,6 +159,9 @@ class HybridEventMap extends StatelessWidget {
                   maxZoom: 15,
                 )
               : null,
+          interactionOptions: InteractionOptions(
+            flags: allowInteraction ? InteractiveFlag.all : InteractiveFlag.none,
+          ),
         ),
         children: [
           TileLayer(
@@ -187,6 +196,10 @@ class HybridEventMap extends StatelessWidget {
         ],
       ),
     );
+    // IgnorePointer lets parent scroll views win vertical drag on mobile/web.
+    if (!allowInteraction) {
+      map = IgnorePointer(child: map);
+    }
 
     final captionParts = <String>[
       '© OpenStreetMap contributors',

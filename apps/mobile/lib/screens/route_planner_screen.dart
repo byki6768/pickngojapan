@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -523,23 +524,37 @@ class _RoutePlannerScreenState extends State<RoutePlannerScreen> {
 
     if (isPortrait) {
       // Whole column scrolls so every visit stop is reachable under the map.
-      return ListView(
-        padding: EdgeInsets.zero,
-        children: [
-          header,
-          const SizedBox(height: 6),
-          Text(t('routeMap'), style: Theme.of(context).textTheme.titleSmall),
-          const SizedBox(height: 4),
-          map,
-          Text(
-            t('centroidNote'),
-            style: Theme.of(context).textTheme.bodySmall,
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-          ),
-          const SizedBox(height: 10),
-          sidePanel,
-        ],
+      // Map uses interactive:false (via expand:false) so it does not steal drags.
+      return ScrollConfiguration(
+        behavior: ScrollConfiguration.of(context).copyWith(
+          physics: const AlwaysScrollableScrollPhysics(),
+          dragDevices: {
+            PointerDeviceKind.touch,
+            PointerDeviceKind.mouse,
+            PointerDeviceKind.trackpad,
+            PointerDeviceKind.stylus,
+          },
+        ),
+        child: ListView(
+          primary: true,
+          physics: const AlwaysScrollableScrollPhysics(),
+          padding: const EdgeInsets.only(bottom: 32),
+          children: [
+            header,
+            const SizedBox(height: 6),
+            Text(t('routeMap'), style: Theme.of(context).textTheme.titleSmall),
+            const SizedBox(height: 4),
+            map,
+            Text(
+              t('centroidNote'),
+              style: Theme.of(context).textTheme.bodySmall,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+            ),
+            const SizedBox(height: 10),
+            sidePanel,
+          ],
+        ),
       );
     }
 
