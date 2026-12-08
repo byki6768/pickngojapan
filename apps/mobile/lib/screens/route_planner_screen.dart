@@ -381,7 +381,11 @@ class _RoutePlannerScreenState extends State<RoutePlannerScreen> {
         ? lodgingOptions
         : lodgingOptions.where((o) => selectedLodgingIds.contains(o.id)).toList();
 
-    final isPortrait = kind == AppLayoutKind.mobilePortrait;
+    // Phone landscape is short: page scroll (not a locked Expanded row) so
+    // visit order can move vertically. Desktop keeps map | list side-by-side.
+    final isPhone = kind != AppLayoutKind.desktop;
+    final useShortLabels = isPhone;
+    final mapHeight = kind == AppLayoutKind.mobileLandscape ? 160.0 : 220.0;
     final itinerary = RouteStopItinerary(
       key: ValueKey('itinerary-${candidate.index}'),
       stops: candidate.stops,
@@ -393,7 +397,7 @@ class _RoutePlannerScreenState extends State<RoutePlannerScreen> {
       onSelectionChanged: (ids) {
         setState(() => _selectedStopIdsByCandidate[candidate.index] = ids);
       },
-      shrinkWrap: isPortrait,
+      shrinkWrap: isPhone,
     );
 
     final lodgingPanel = LodgingSearchPanel(
@@ -404,23 +408,25 @@ class _RoutePlannerScreenState extends State<RoutePlannerScreen> {
       onSelectionChanged: (ids) {
         setState(() => _selectedLodgingIdsByCandidate[candidate.index] = ids);
       },
-      shrinkWrap: isPortrait,
+      shrinkWrap: isPhone,
     );
 
     final visitMap = HybridEventMap(
       area: widget.primaryArea,
       stops: candidate.stops,
       lodgingOptions: const [],
-      expand: !isPortrait,
-      height: 220,
+      expand: !isPhone,
+      height: mapHeight,
+      interactive: false,
     );
 
     final lodgingMap = HybridEventMap(
       area: widget.primaryArea,
       stops: const [],
       lodgingOptions: lodgingForMap.isEmpty ? lodgingOptions : lodgingForMap,
-      expand: !isPortrait,
-      height: 220,
+      expand: !isPhone,
+      height: mapHeight,
+      interactive: false,
       showVisitConnectors: false,
     );
 
@@ -439,7 +445,7 @@ class _RoutePlannerScreenState extends State<RoutePlannerScreen> {
                 fontWeight: FontWeight.w700,
               ),
         ),
-        if (!isPortrait)
+        if (kind == AppLayoutKind.desktop)
           Text(hint, style: Theme.of(context).textTheme.bodySmall),
         const SizedBox(height: 4),
         SegmentedButton<_CandidatePane>(
@@ -451,7 +457,7 @@ class _RoutePlannerScreenState extends State<RoutePlannerScreen> {
             ButtonSegment(
               value: _CandidatePane.visits,
               label: Text(
-                t(isPortrait ? 'openGoogleMapsShort' : 'openGoogleMaps'),
+                t(useShortLabels ? 'openGoogleMapsShort' : 'openGoogleMaps'),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
               ),
@@ -460,7 +466,7 @@ class _RoutePlannerScreenState extends State<RoutePlannerScreen> {
             ButtonSegment(
               value: _CandidatePane.lodging,
               label: Text(
-                t(isPortrait ? 'openLodgingSearchShort' : 'openLodgingSearch'),
+                t(useShortLabels ? 'openLodgingSearchShort' : 'openLodgingSearch'),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
               ),
@@ -489,7 +495,7 @@ class _RoutePlannerScreenState extends State<RoutePlannerScreen> {
                   ),
                   icon: const Icon(Icons.open_in_new, size: 13),
                   label: Text(
-                    t(isPortrait
+                    t(useShortLabels
                         ? 'openGoogleMapsExternalShort'
                         : 'openGoogleMapsExternal'),
                     maxLines: 1,
@@ -511,7 +517,7 @@ class _RoutePlannerScreenState extends State<RoutePlannerScreen> {
                 ),
                 icon: const Icon(Icons.calendar_month, size: 13),
                 label: Text(
-                  t(isPortrait ? 'buildFullScheduleShort' : 'buildFullSchedule'),
+                  t(useShortLabels ? 'buildFullScheduleShort' : 'buildFullSchedule'),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
@@ -522,9 +528,8 @@ class _RoutePlannerScreenState extends State<RoutePlannerScreen> {
       ],
     );
 
-    if (isPortrait) {
-      // Whole column scrolls so every visit stop is reachable under the map.
-      // Map uses interactive:false (via expand:false) so it does not steal drags.
+    if (isPhone) {
+      // Portrait + landscape phone: one vertical ListView (map does not steal drags).
       return ScrollConfiguration(
         behavior: ScrollConfiguration.of(context).copyWith(
           physics: const AlwaysScrollableScrollPhysics(),
@@ -558,8 +563,6 @@ class _RoutePlannerScreenState extends State<RoutePlannerScreen> {
       );
     }
 
-    final mapFlex = kind == AppLayoutKind.desktop ? 62 : 58;
-    final listFlex = kind == AppLayoutKind.desktop ? 38 : 42;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -570,19 +573,33 @@ class _RoutePlannerScreenState extends State<RoutePlannerScreen> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Expanded(
-                flex: mapFlex,
+                flex: 62,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     Text(t('routeMap'), style: Theme.of(context).textTheme.titleSmall),
                     const SizedBox(height: 4),
-                    Expanded(child: map),
+                    Expanded(
+                      child: HybridEventMap(
+                        area: widget.primaryArea,
+                        stops: _pane == _CandidatePane.visits
+                            ? candidate.stops
+                            : const [],
+                        lodgingOptions: _pane == _CandidatePane.visits
+                            ? const []
+                            : (lodgingForMap.isEmpty
+                                ? lodgingOptions
+                                : lodgingForMap),
+                        expand: true,
+                        showVisitConnectors: _pane == _CandidatePane.visits,
+                      ),
+                    ),
                     Text(t('centroidNote'), style: Theme.of(context).textTheme.bodySmall),
                   ],
                 ),
               ),
               const SizedBox(width: AppTokens.spaceMd),
-              Expanded(flex: listFlex, child: sidePanel),
+              Expanded(flex: 38, child: sidePanel),
             ],
           ),
         ),
@@ -663,7 +680,7 @@ class _RoutePlannerScreenState extends State<RoutePlannerScreen> {
                 if (!hasCandidates)
                   Expanded(child: SingleChildScrollView(child: _controls(t, dateFmt)))
                 else ...[
-                  if (kind == AppLayoutKind.mobilePortrait)
+                  if (kind != AppLayoutKind.desktop)
                     Row(
                       children: [
                         Expanded(

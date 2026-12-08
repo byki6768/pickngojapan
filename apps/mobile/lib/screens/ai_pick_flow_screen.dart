@@ -950,9 +950,10 @@ class _ItineraryStepState extends State<_ItineraryStep> {
         ? t('routePlannerTitle')
         : _stops.first.event.localizedTitle(localeCode);
     final kind = AppBreakpoints.ofContext(context);
-    final isPortrait = kind == AppLayoutKind.mobilePortrait;
-    final mapFlex = kind == AppLayoutKind.desktop ? 62 : 58;
-    final listFlex = kind == AppLayoutKind.desktop ? 38 : 42;
+    final isPhone = kind != AppLayoutKind.desktop;
+    final mapHeight = kind == AppLayoutKind.mobileLandscape ? 160.0 : 220.0;
+    final mapFlex = 62;
+    final listFlex = 38;
     final lodgingOptions = widget.candidate.lodging.options;
     final lodgingForMap = _selectedLodgingIds.isEmpty
         ? lodgingOptions
@@ -964,15 +965,17 @@ class _ItineraryStepState extends State<_ItineraryStep> {
       area: widget.areas.first,
       stops: _stops,
       lodgingOptions: const [],
-      expand: !isPortrait,
-      height: 220,
+      expand: !isPhone,
+      height: mapHeight,
+      interactive: false,
     );
     final lodgingMap = HybridEventMap(
       area: widget.areas.first,
       stops: const [],
       lodgingOptions: lodgingForMap.isEmpty ? lodgingOptions : lodgingForMap,
-      expand: !isPortrait,
-      height: 220,
+      expand: !isPhone,
+      height: mapHeight,
+      interactive: false,
       showVisitConnectors: false,
     );
     final map = _pane == _AiCandidatePane.visits ? visitMap : lodgingMap;
@@ -985,7 +988,7 @@ class _ItineraryStepState extends State<_ItineraryStep> {
       t: t,
       dateFmt: dateFmt,
       onStopsChanged: _onStopsChanged,
-      shrinkWrap: isPortrait,
+      shrinkWrap: isPhone,
     );
     final lodgingPanel = LodgingSearchPanel(
       key: const ValueKey('ai-lodging'),
@@ -995,7 +998,7 @@ class _ItineraryStepState extends State<_ItineraryStep> {
       onSelectionChanged: (ids) {
         setState(() => _selectedLodgingIds = ids);
       },
-      shrinkWrap: isPortrait,
+      shrinkWrap: isPhone,
     );
     final sidePanel =
         _pane == _AiCandidatePane.visits ? itinerary : lodgingPanel;
@@ -1055,7 +1058,7 @@ class _ItineraryStepState extends State<_ItineraryStep> {
       ],
     );
 
-    if (isPortrait) {
+    if (isPhone) {
       return ResponsivePage(
         scrollable: true,
         child: Column(
@@ -1100,7 +1103,22 @@ class _ItineraryStepState extends State<_ItineraryStep> {
                         style: Theme.of(context).textTheme.titleSmall,
                       ),
                       const SizedBox(height: 4),
-                      Expanded(child: map),
+                      Expanded(
+                        child: HybridEventMap(
+                          area: widget.areas.first,
+                          stops: _pane == _AiCandidatePane.visits
+                              ? _stops
+                              : const [],
+                          lodgingOptions: _pane == _AiCandidatePane.visits
+                              ? const []
+                              : (lodgingForMap.isEmpty
+                                  ? lodgingOptions
+                                  : lodgingForMap),
+                          expand: true,
+                          showVisitConnectors:
+                              _pane == _AiCandidatePane.visits,
+                        ),
+                      ),
                       Text(
                         t('centroidNote'),
                         style: Theme.of(context).textTheme.bodySmall,
