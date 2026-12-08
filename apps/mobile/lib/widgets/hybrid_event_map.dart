@@ -230,7 +230,12 @@ class HybridEventMap extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
       children: [
-        SizedBox(height: height, child: map),
+        // Hard height + clip so FlutterMap cannot inflate parent scroll extent.
+        SizedBox(
+          height: height,
+          width: double.infinity,
+          child: ClipRect(child: map),
+        ),
         const SizedBox(height: 2),
         caption,
       ],

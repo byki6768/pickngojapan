@@ -73,18 +73,18 @@ class ResponsivePage extends StatelessWidget {
           return Scrollbar(
             thumbVisibility: true,
             child: SingleChildScrollView(
-              primary: true,
+              // Avoid primary:true — nested FlutterMap broke PrimaryScrollController
+              // metrics and left a huge blank gap above itinerary content on mobile web.
+              primary: false,
               physics: const AlwaysScrollableScrollPhysics(),
               padding: resolvedPadding,
-              child: Align(
-                alignment: Alignment.topCenter,
-                child: ConstrainedBox(
-                  constraints: BoxConstraints(
-                    maxWidth: maxWidth.isFinite ? maxWidth : constraints.maxWidth,
-                    minWidth: 0,
-                  ),
-                  child: child,
+              child: ConstrainedBox(
+                constraints: BoxConstraints(
+                  maxWidth:
+                      maxWidth.isFinite ? maxWidth : constraints.maxWidth,
+                  minWidth: 0,
                 ),
+                child: child,
               ),
             ),
           );

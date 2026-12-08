@@ -529,37 +529,27 @@ class _RoutePlannerScreenState extends State<RoutePlannerScreen> {
     );
 
     if (isPhone) {
-      // Portrait + landscape phone: one vertical ListView (map does not steal drags).
-      return ScrollConfiguration(
-        behavior: ScrollConfiguration.of(context).copyWith(
-          physics: const AlwaysScrollableScrollPhysics(),
-          dragDevices: {
-            PointerDeviceKind.touch,
-            PointerDeviceKind.mouse,
-            PointerDeviceKind.trackpad,
-            PointerDeviceKind.stylus,
-          },
-        ),
-        child: ListView(
-          primary: true,
-          physics: const AlwaysScrollableScrollPhysics(),
-          padding: const EdgeInsets.only(bottom: 32),
-          children: [
-            header,
-            const SizedBox(height: 6),
-            Text(t('routeMap'), style: Theme.of(context).textTheme.titleSmall),
-            const SizedBox(height: 4),
-            map,
-            Text(
-              t('centroidNote'),
-              style: Theme.of(context).textTheme.bodySmall,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-            ),
-            const SizedBox(height: 10),
-            sidePanel,
-          ],
-        ),
+      // Column only — parent SingleChildScrollView owns scrolling.
+      // Do not put FlutterMap inside a nested ListView (breaks scroll extent on web).
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          header,
+          const SizedBox(height: 6),
+          Text(t('routeMap'), style: Theme.of(context).textTheme.titleSmall),
+          const SizedBox(height: 4),
+          map,
+          Text(
+            t('centroidNote'),
+            style: Theme.of(context).textTheme.bodySmall,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+          ),
+          const SizedBox(height: 10),
+          sidePanel,
+          const SizedBox(height: 24),
+        ],
       );
     }
 
@@ -672,91 +662,146 @@ class _RoutePlannerScreenState extends State<RoutePlannerScreen> {
           ),
           body: Padding(
             padding: EdgeInsets.all(
-              kind == AppLayoutKind.mobilePortrait ? AppTokens.spaceMd : AppTokens.spaceLg,
+              kind == AppLayoutKind.mobilePortrait
+                  ? AppTokens.spaceMd
+                  : AppTokens.spaceLg,
             ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                if (!hasCandidates)
-                  Expanded(child: SingleChildScrollView(child: _controls(t, dateFmt)))
-                else ...[
-                  if (kind != AppLayoutKind.desktop)
-                    Row(
-                      children: [
-                        Expanded(
-                          child: SingleChildScrollView(
-                            scrollDirection: Axis.horizontal,
-                            child: Row(
-                              children: [
-                                for (var i = 0; i < _candidates.length; i++) ...[
-                                  if (i > 0) const SizedBox(width: 6),
-                                  ChoiceChip(
-                                    visualDensity: VisualDensity.compact,
-                                    label: Text(
-                                      '${t('candidate')} ${_candidates[i].index}',
+            child: !hasCandidates
+                ? SingleChildScrollView(child: _controls(t, dateFmt))
+                : kind != AppLayoutKind.desktop
+                    ? ScrollConfiguration(
+                        behavior: ScrollConfiguration.of(context).copyWith(
+                          physics: const AlwaysScrollableScrollPhysics(),
+                          dragDevices: {
+                            PointerDeviceKind.touch,
+                            PointerDeviceKind.mouse,
+                            PointerDeviceKind.trackpad,
+                            PointerDeviceKind.stylus,
+                          },
+                        ),
+                        child: SingleChildScrollView(
+                          physics: const AlwaysScrollableScrollPhysics(),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              Row(
+                                children: [
+                                  Expanded(
+                                    child: SingleChildScrollView(
+                                      scrollDirection: Axis.horizontal,
+                                      child: Row(
+                                        children: [
+                                          for (var i = 0;
+                                              i < _candidates.length;
+                                              i++) ...[
+                                            if (i > 0) const SizedBox(width: 6),
+                                            ChoiceChip(
+                                              visualDensity:
+                                                  VisualDensity.compact,
+                                              label: Text(
+                                                '${t('candidate')} ${_candidates[i].index}',
+                                              ),
+                                              selected:
+                                                  i == _selectedCandidate,
+                                              onSelected: (_) => setState(
+                                                () =>
+                                                    _selectedCandidate = i,
+                                              ),
+                                            ),
+                                          ],
+                                        ],
+                                      ),
                                     ),
-                                    selected: i == _selectedCandidate,
-                                    onSelected: (_) =>
-                                        setState(() => _selectedCandidate = i),
+                                  ),
+                                  const SizedBox(width: 6),
+                                  FilledButton(
+                                    style: FilledButton.styleFrom(
+                                      visualDensity: VisualDensity.compact,
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 10,
+                                      ),
+                                      minimumSize: const Size(0, 36),
+                                    ),
+                                    onPressed: _canLetsGo ? _letsGo : null,
+                                    child: Text(
+                                      '${t('letsGo')} (${_candidates.length}/${RoutePlannerService.maxCandidates})',
+                                      style: const TextStyle(fontSize: 12),
+                                    ),
                                   ),
                                 ],
-                              ],
-                            ),
+                              ),
+                              if (_error != null)
+                                Padding(
+                                  padding: const EdgeInsets.only(top: 8),
+                                  child: Text(
+                                    _error!,
+                                    style: TextStyle(
+                                      color: Theme.of(context)
+                                          .colorScheme
+                                          .error,
+                                    ),
+                                  ),
+                                ),
+                              const SizedBox(height: 8),
+                              if (selected != null)
+                                _candidateBody(
+                                  selected,
+                                  dateFmt,
+                                  t,
+                                  localeCode,
+                                  kind,
+                                ),
+                            ],
                           ),
                         ),
-                        const SizedBox(width: 6),
-                        FilledButton(
-                          style: FilledButton.styleFrom(
-                            visualDensity: VisualDensity.compact,
-                            padding: const EdgeInsets.symmetric(horizontal: 10),
-                            minimumSize: const Size(0, 36),
+                      )
+                    : Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Wrap(
+                            spacing: 8,
+                            runSpacing: 8,
+                            children: [
+                              for (var i = 0; i < _candidates.length; i++)
+                                ChoiceChip(
+                                  label: Text(
+                                    '${t('candidate')} ${_candidates[i].index}',
+                                  ),
+                                  selected: i == _selectedCandidate,
+                                  onSelected: (_) => setState(
+                                    () => _selectedCandidate = i,
+                                  ),
+                                ),
+                            ],
                           ),
-                          onPressed: _canLetsGo ? _letsGo : null,
-                          child: Text(
-                            '${t('letsGo')} (${_candidates.length}/${RoutePlannerService.maxCandidates})',
-                            style: const TextStyle(fontSize: 12),
-                          ),
-                        ),
-                      ],
-                    )
-                  else ...[
-                    Wrap(
-                      spacing: 8,
-                      runSpacing: 8,
-                      children: [
-                        for (var i = 0; i < _candidates.length; i++)
-                          ChoiceChip(
-                            label: Text(
-                              '${t('candidate')} ${_candidates[i].index}',
+                          const SizedBox(height: 8),
+                          FilledButton(
+                            onPressed: _canLetsGo ? _letsGo : null,
+                            child: Text(
+                              '${t('letsGo')} (${_candidates.length}/${RoutePlannerService.maxCandidates})',
                             ),
-                            selected: i == _selectedCandidate,
-                            onSelected: (_) =>
-                                setState(() => _selectedCandidate = i),
                           ),
-                      ],
-                    ),
-                    const SizedBox(height: 8),
-                    FilledButton(
-                      onPressed: _canLetsGo ? _letsGo : null,
-                      child: Text(
-                        '${t('letsGo')} (${_candidates.length}/${RoutePlannerService.maxCandidates})',
+                          if (_error != null)
+                            Text(
+                              _error!,
+                              style: TextStyle(
+                                color: Theme.of(context).colorScheme.error,
+                              ),
+                            ),
+                          const SizedBox(height: 8),
+                          Expanded(
+                            child: selected == null
+                                ? const SizedBox.shrink()
+                                : _candidateBody(
+                                    selected,
+                                    dateFmt,
+                                    t,
+                                    localeCode,
+                                    kind,
+                                  ),
+                          ),
+                        ],
                       ),
-                    ),
-                  ],
-                  if (_error != null)
-                    Text(
-                      _error!,
-                      style: TextStyle(color: Theme.of(context).colorScheme.error),
-                    ),
-                  const SizedBox(height: 8),
-                  Expanded(
-                    child: selected == null
-                        ? const SizedBox.shrink()
-                        : _candidateBody(selected, dateFmt, t, localeCode, kind),
-                  ),
-                ],
-              ],
-            ),
           ),
         );
       },

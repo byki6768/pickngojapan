@@ -1063,6 +1063,7 @@ class _ItineraryStepState extends State<_ItineraryStep> {
         scrollable: true,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
+          mainAxisSize: MainAxisSize.min,
           children: [
             header,
             const SizedBox(height: 6),
@@ -1077,6 +1078,7 @@ class _ItineraryStepState extends State<_ItineraryStep> {
             ),
             const SizedBox(height: 10),
             sidePanel,
+            const SizedBox(height: 24),
           ],
         ),
       );
