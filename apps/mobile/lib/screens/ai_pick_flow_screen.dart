@@ -959,9 +959,11 @@ class _ItineraryStepState extends State<_ItineraryStep> {
         : lodgingOptions
             .where((o) => _selectedLodgingIds.contains(o.id))
             .toList();
-    final hint = _pane == _AiCandidatePane.visits
-        ? t('hybridRouteHint')
-        : t('lodgingHybridHint');
+    // Screen-relative map height (not leftover Expanded space) so a tall
+    // header cannot shrink OSM to a few-pixel strip on phones.
+    final screenH = MediaQuery.sizeOf(context).height;
+    final portraitMapHeight =
+        (screenH * 0.34).clamp(260.0, 360.0);
 
     final visitMap = HybridEventMap(
       area: widget.areas.first,
@@ -1007,6 +1009,7 @@ class _ItineraryStepState extends State<_ItineraryStep> {
       onGoNow: widget.onGoNow,
     );
 
+    // Portrait keeps chrome minimal so the map block fits above the fold.
     final header = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -1015,25 +1018,9 @@ class _ItineraryStepState extends State<_ItineraryStep> {
           title: title,
           subtitle:
               '${t(widget.prefs.durationL10nKey())} · ${widget.prefs.vibeTag()}',
-          compact: !isPortrait,
+          compact: true,
         ),
-        if (isPortrait) ...[
-          Wrap(
-            spacing: 6,
-            children: [
-              _Tag(widget.prefs.vibeTag()),
-              _Tag(t(widget.prefs.durationL10nKey())),
-            ],
-          ),
-          const SizedBox(height: 4),
-          Text(
-            hint,
-            style: Theme.of(context).textTheme.bodySmall,
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-          ),
-          const SizedBox(height: 4),
-        ],
+        const SizedBox(height: 4),
         SegmentedButton<_AiCandidatePane>(
           style: const ButtonStyle(
             visualDensity: VisualDensity.compact,
@@ -1043,7 +1030,7 @@ class _ItineraryStepState extends State<_ItineraryStep> {
             ButtonSegment(
               value: _AiCandidatePane.visits,
               label: Text(
-                t('openGoogleMaps'),
+                t('openGoogleMapsShort'),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
               ),
@@ -1052,7 +1039,7 @@ class _ItineraryStepState extends State<_ItineraryStep> {
             ButtonSegment(
               value: _AiCandidatePane.lodging,
               label: Text(
-                t('openLodgingSearch'),
+                t('openLodgingSearchShort'),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
               ),
@@ -1070,20 +1057,24 @@ class _ItineraryStepState extends State<_ItineraryStep> {
       ],
     );
 
-    final mapColumn = Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Text(t('routeMap'), style: Theme.of(context).textTheme.titleSmall),
-        const SizedBox(height: 4),
-        Expanded(child: map),
-        Text(
-          t('centroidNote'),
-          style: Theme.of(context).textTheme.bodySmall,
-          maxLines: 2,
-          overflow: TextOverflow.ellipsis,
-        ),
-      ],
-    );
+    Widget mapBlock({required double? height}) {
+      final body = Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(t('routeMap'), style: Theme.of(context).textTheme.titleSmall),
+          const SizedBox(height: 4),
+          Expanded(child: map),
+          Text(
+            t('centroidNote'),
+            style: Theme.of(context).textTheme.bodySmall,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
+        ],
+      );
+      if (height == null) return body;
+      return SizedBox(height: height, child: body);
+    }
 
     return ResponsivePage(
       scrollable: false,
@@ -1091,33 +1082,22 @@ class _ItineraryStepState extends State<_ItineraryStep> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           header,
-          const SizedBox(height: AppTokens.spaceSm),
-          Expanded(
-            child: isPortrait
-                ? LayoutBuilder(
-                    builder: (context, constraints) {
-                      // Keep a usable OSM viewport; header used to starve Expanded.
-                      final mapBlock = (constraints.maxHeight * 0.55)
-                          .clamp(220.0, 340.0);
-                      return Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          SizedBox(height: mapBlock, child: mapColumn),
-                          const SizedBox(height: 6),
-                          Expanded(child: sidePanel),
-                        ],
-                      );
-                    },
-                  )
-                : Row(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      Expanded(flex: mapFlex, child: mapColumn),
-                      const SizedBox(width: AppTokens.spaceMd),
-                      Expanded(flex: listFlex, child: sidePanel),
-                    ],
-                  ),
-          ),
+          const SizedBox(height: 6),
+          if (isPortrait) ...[
+            mapBlock(height: portraitMapHeight),
+            const SizedBox(height: 6),
+            Expanded(child: sidePanel),
+          ] else
+            Expanded(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Expanded(flex: mapFlex, child: mapBlock(height: null)),
+                  const SizedBox(width: AppTokens.spaceMd),
+                  Expanded(flex: listFlex, child: sidePanel),
+                ],
+              ),
+            ),
         ],
       ),
     );
@@ -1141,19 +1121,19 @@ class _ItineraryActionRow extends StatelessWidget {
   final VoidCallback onGoNow;
 
   ButtonStyle get _compactOutlined => OutlinedButton.styleFrom(
-        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 8),
-        minimumSize: const Size(0, 36),
+        padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
+        minimumSize: const Size(0, 34),
         tapTargetSize: MaterialTapTargetSize.shrinkWrap,
         visualDensity: VisualDensity.compact,
-        textStyle: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600),
+        textStyle: const TextStyle(fontSize: 10, fontWeight: FontWeight.w600),
       );
 
   ButtonStyle get _compactFilled => FilledButton.styleFrom(
-        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 8),
-        minimumSize: const Size(0, 36),
+        padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
+        minimumSize: const Size(0, 34),
         tapTargetSize: MaterialTapTargetSize.shrinkWrap,
         visualDensity: VisualDensity.compact,
-        textStyle: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700),
+        textStyle: const TextStyle(fontSize: 10, fontWeight: FontWeight.w700),
       );
 
   @override
@@ -1164,9 +1144,9 @@ class _ItineraryActionRow extends StatelessWidget {
           child: OutlinedButton.icon(
             onPressed: onOpenMaps,
             style: _compactOutlined,
-            icon: const Icon(Icons.open_in_new, size: 14),
+            icon: const Icon(Icons.open_in_new, size: 13),
             label: Text(
-              t('openGoogleMapsExternal'),
+              t('openGoogleMapsExternalShort'),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
             ),
@@ -1176,9 +1156,9 @@ class _ItineraryActionRow extends StatelessWidget {
         child: FilledButton.icon(
           onPressed: onPlanSchedule,
           style: _compactFilled,
-          icon: const Icon(Icons.calendar_month, size: 14),
+          icon: const Icon(Icons.calendar_month, size: 13),
           label: Text(
-            t('buildFullSchedule'),
+            t('buildFullScheduleShort'),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
           ),
@@ -1191,7 +1171,7 @@ class _ItineraryActionRow extends StatelessWidget {
             backgroundColor: const WidgetStatePropertyAll(AppTokens.aiOrange),
             foregroundColor: const WidgetStatePropertyAll(Colors.white),
           ),
-          icon: const Icon(Icons.directions, size: 14),
+          icon: const Icon(Icons.directions, size: 13),
           label: Text(
             t('aiGoNow'),
             maxLines: 1,
@@ -1204,7 +1184,7 @@ class _ItineraryActionRow extends StatelessWidget {
     return Row(
       children: [
         for (var i = 0; i < children.length; i++) ...[
-          if (i > 0) const SizedBox(width: 6),
+          if (i > 0) const SizedBox(width: 4),
           children[i],
         ],
       ],

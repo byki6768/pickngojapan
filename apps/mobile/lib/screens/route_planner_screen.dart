@@ -499,46 +499,35 @@ class _RoutePlannerScreenState extends State<RoutePlannerScreen> {
     );
 
     if (kind == AppLayoutKind.mobilePortrait) {
+      final portraitMapHeight =
+          (MediaQuery.sizeOf(context).height * 0.34).clamp(260.0, 360.0);
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           header,
           const SizedBox(height: 6),
-          Expanded(
-            child: LayoutBuilder(
-              builder: (context, constraints) {
-                final mapBlock =
-                    (constraints.maxHeight * 0.55).clamp(220.0, 340.0);
-                return Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    SizedBox(
-                      height: mapBlock,
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          Text(
-                            t('routeMap'),
-                            style: Theme.of(context).textTheme.titleSmall,
-                          ),
-                          const SizedBox(height: 4),
-                          Expanded(child: map),
-                          Text(
-                            t('centroidNote'),
-                            style: Theme.of(context).textTheme.bodySmall,
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(height: 6),
-                    Expanded(child: sidePanel),
-                  ],
-                );
-              },
+          SizedBox(
+            height: portraitMapHeight,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(
+                  t('routeMap'),
+                  style: Theme.of(context).textTheme.titleSmall,
+                ),
+                const SizedBox(height: 4),
+                Expanded(child: map),
+                Text(
+                  t('centroidNote'),
+                  style: Theme.of(context).textTheme.bodySmall,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ],
             ),
           ),
+          const SizedBox(height: 6),
+          Expanded(child: sidePanel),
         ],
       );
     }
